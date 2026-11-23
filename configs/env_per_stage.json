@@ -870,6 +870,39 @@
    "docker_image": null,
    "digest_confirmed": false,
    "evidence": []
+  },
+  "t163p_rfs": {
+   "family": "v173",
+   "device": "gpu",
+   "python": "3.13.16",
+   "torch": null,
+   "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+   "digest_confirmed": true,
+   "evidence": [
+    "flag-2027-nb-163-rfs-p.log",
+    "kernel-metadata.json (pulled)"
+   ]
+  },
+  "e163i_rfs": {
+   "family": "v173",
+   "device": "gpu",
+   "python": "3.13.16",
+   "torch": null,
+   "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+   "digest_confirmed": true,
+   "evidence": [
+    "flag-2027-nb-163i-rfs-eval.log",
+    "kernel-metadata.json (pulled)"
+   ]
+  },
+  "a_uprime": {
+   "family": "unknown",
+   "device": "cpu",
+   "python": null,
+   "torch": null,
+   "docker_image": null,
+   "digest_confirmed": false,
+   "evidence": []
   }
  }
 }

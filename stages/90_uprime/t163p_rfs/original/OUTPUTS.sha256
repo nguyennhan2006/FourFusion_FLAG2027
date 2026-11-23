@@ -1,0 +1,7 @@
+# sha256 of the exported dataset ngnnguynchn/flag2027-rfs-art-p as downloaded from Kaggle on 22/11/2026 (files created 2026-11-03 19:24 UTC by this run, never versioned again); the manifest_final.json of the Evaluation run e163i_rfs lists the same final_params / lora_C1 / projector_Q
+fef9c75354dcab47eb38345be715ae637cb138df0fbd30439883b30fc82e088a  rfs_art/final_params.npz
+859a0312fc3b6b2f7746464b7279bc5375c3fcc7174885eea0cfd625977581c2  rfs_art/fuse_report.json
+b97372e3504a131d0a969e478a855868095c67db4b3c0c133ef770c00e40991c  rfs_art/lora_C1.pt
+5b99ea48978ee0b45e2ba12e78aefb954fb275bdc3d0ed9fde17dd1405cf53fd  rfs_art/manifest_final.json
+b0218d3f9f657427acf833c140fdec0f7b355347a3d41c53a32dc4ab7db1872e  rfs_art/projector_Q.pt
+97be1d64b930ec1581b63dbf1386ec74a2fab55a7023b0875b5a5afd8f052bc0  rfs_art/split.json

@@ -17,4 +17,11 @@ The runner (`FF_MODE=assemble`) uses the same flat layout: stages `a_factor`, `a
 | `xjfdump_v4.parquet` | 681 816 | `9f0a5af468d1f973e1ff33264ff10239cf21f1813a0f370740e8c2d8e02f7a09` | `Experiment/XJF-01/out/dumpv4/sp/out/safe04/xjfdump_v4.parquet` (output of `phantrnhuyntrn/flag-2027-nb-219-fusenet-dumpv4`) |
 | `consts.json` (optional) | 136 | `356242de47674dfb0c3a245bf3c504ee9f37417e6928040313b155d6bade6324` | `Experiment/XJF-01/out/consts.json` |
 
+**Second system U′ (submission 1048977), `assembly/assemble_uprime.py`:** `f1s_eval.zip` above and one more file, also in the same
+flat layout:
+
+| file | bytes | sha256 | copy kept by the team |
+|---|---:|---|---|
+| `rfs_eval.zip` | 32 014 | `eee9be58fd0321bc8e6b055fe6641e3ac86e7a886a57464c80ce236836e6a92d` | `Experiment/EVALPATH-U/eval_out/rfs_eval.zip` (output `FLAG_RF_E2E/submission.zip` of `ngnnguynchn/flag-2027-nb-163i-rfs-eval`; the Kaggle output, downloaded again on 22/11/2026, has the same bytes) |
+
 None of these files holds media, features or dev data. They hold per-pair scores of our models (pair ids of the organisers' Evaluation lists), our fuser weights, and scores of our models on pairs of the organisers' train persons (`xjfdump_v4.parquet`: person ids `idNNN` of the train set). They are kept out of this public repository, in the data folder shared with the organisers (the data_map rows `scores/1354_inputs` and `notebooks/ff/dp_score` are marked `private: true`); `sigma.json`, which holds only the two constants, may be public.

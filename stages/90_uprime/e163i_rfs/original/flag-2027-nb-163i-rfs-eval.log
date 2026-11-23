@@ -1,0 +1,111 @@
+[{"stream_name":"stderr","time":7.650909207,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.650963179,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.650967814,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.650974195,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.267381068,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.267417812,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.267421466,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.26742418,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.415063969,"data":"[boot] FLAG_163i_rfs_infer | python 3.13.16 | start 2026-11-11 08:54:01\n"}
+,{"stream_name":"stdout","time":9.41738716,"data":"[cell] config\n"}
+,{"stream_name":"stdout","time":9.41833612,"data":"Output: /kaggle/working/FLAG_RF_E2E\n"}
+,{"stream_name":"stdout","time":9.469210323,"data":"[cell] setup+core+checkpoints\n"}
+,{"stream_name":"stdout","time":38.452343339,"data":"Device: cuda | Code SHA256: 3cad7b8a83d3817c3178e867cd6e7782bd2c77d48539a7051dbcef78066c8f3a\n"}
+,{"stream_name":"stdout","time":267.336641894,"data":"Tải imagebind_huge\n"}
+,{"stream_name":"stdout","time":293.404805186,"data":"Tải resnet221_lm\n"}
+,{"stream_name":"stdout","time":295.252315907,"data":"Tải vgg_face\n"}
+,{"stream_name":"stdout","time":309.812296928,"data":"Tải voxblink2_samresnet100_ft\n"}
+,{"stream_name":"stdout","time":312.176273727,"data":"Data: /kaggle/input/datasets/ngnnguynchn/flag2027-evalphase-p | artifacts: /kaggle/input/datasets/ngnnguynchn/flag2027-rfs-art-p | reference ZIP: None\n"}
+,{"stream_name":"stdout","time":312.193169783,"data":"[cell] scorer\n"}
+,{"stream_name":"stdout","time":312.356366819,"data":"[cell] pairs+extract\n"}
+,{"stream_name":"stdout","time":316.004063786,"data":"  no_gender/English: 392 cặp\n"}
+,{"stream_name":"stdout","time":319.484536977,"data":"  no_gender/Bangla: 802 cặp\n"}
+,{"stream_name":"stdout","time":321.435199858,"data":"  gender/English: 416 cặp\n"}
+,{"stream_name":"stdout","time":323.599808056,"data":"  gender/Bangla: 716 cặp\n"}
+,{"stream_name":"stderr","time":357.616387519,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":357.616416363,"data":"\n"}
+,{"stream_name":"stderr","time":357.616422248,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":612.60892334,"data":"[transformers] \u001b[1mCLIPVisionModelWithProjection LOAD REPORT\u001b[0m from: openai/clip-vit-large-patch14\n"}
+,{"stream_name":"stderr","time":612.609003242,"data":"Key                                                          | Status     |  | \n"}
+,{"stream_name":"stderr","time":612.609009352,"data":"-------------------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":612.609016166,"data":"text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609023585,"data":"text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609052762,"data":"text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609057696,"data":"text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609061904,"data":"text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609066126,"data":"text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609070271,"data":"text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609073885,"data":"text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609077539,"data":"text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609081148,"data":"text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609084769,"data":"text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609088345,"data":"text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609091947,"data":"text_model.final_layer_norm.bias                             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609095479,"data":"text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609099125,"data":"text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609102703,"data":"text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609106266,"data":"text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609109774,"data":"text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609113395,"data":"text_projection.weight                                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609116929,"data":"text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.60912055,"data":"text_model.final_layer_norm.weight                           | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.60912622,"data":"logit_scale                                                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609134163,"data":"\n"}
+,{"stream_name":"stderr","time":612.609149556,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":612.609155381,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":612.609159731,"data":"\n"}
+,{"stream_name":"stderr","time":612.609163749,"data":"[transformers] \u001b[1mCLIPVisionModelWithProjection LOAD REPORT\u001b[0m from: openai/clip-vit-large-patch14\n"}
+,{"stream_name":"stderr","time":612.609167926,"data":"Key                                                          | Status     |  | \n"}
+,{"stream_name":"stderr","time":612.609171494,"data":"-------------------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":612.609174946,"data":"text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609183096,"data":"text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609186756,"data":"text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609190347,"data":"text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609193902,"data":"text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609197465,"data":"text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609200945,"data":"text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609204529,"data":"text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609208121,"data":"text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.60921163,"data":"text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609215144,"data":"text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609218744,"data":"text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609228506,"data":"text_model.final_layer_norm.bias                             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609231575,"data":"text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609246845,"data":"text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.6092504,"data":"text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609254985,"data":"text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609259431,"data":"text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609263561,"data":"text_projection.weight                                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609278454,"data":"text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609282337,"data":"text_model.final_layer_norm.weight                           | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609286146,"data":"logit_scale                                                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":612.609289458,"data":"\n"}
+,{"stream_name":"stderr","time":612.609292747,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":612.609295959,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":615.475530051,"data":"    16/2098\n"}
+,{"stream_name":"stdout","time":679.876118503,"data":"    816/2098\n"}
+,{"stream_name":"stdout","time":742.292505511,"data":"    1616/2098\n"}
+,{"stream_name":"stdout","time":958.598077235,"data":"    1000/2326 voices (822 unique)\n"}
+,{"stream_name":"stdout","time":1085.264568809,"data":"    2000/2326 voices (1417 unique)\n"}
+,{"stream_name":"stdout","time":1180.265083737,"data":"    16/1588\n"}
+,{"stream_name":"stdout","time":1201.761954205,"data":"    816/1588\n"}
+,{"stream_name":"stdout","time":1228.862605591,"data":"    16/1588\n"}
+,{"stream_name":"stdout","time":1369.569787244,"data":"    816/1588\n"}
+,{"stream_name":"stdout","time":1520.951077741,"data":"    16/1588\n"}
+,{"stream_name":"stdout","time":1672.030817283,"data":"    816/1588\n"}
+,{"stream_name":"stdout","time":1830.055793936,"data":"    16/2098\n"}
+,{"stream_name":"stdout","time":1844.60862344,"data":"    816/2098\n"}
+,{"stream_name":"stdout","time":1860.551790556,"data":"    1616/2098\n"}
+,{"stream_name":"stdout","time":1875.548962329,"data":"    16/1588\n"}
+,{"stream_name":"stdout","time":1967.994064379,"data":"    816/1588\n"}
+,{"stream_name":"stdout","time":2059.188411745,"data":"[cell] score+level0+zip\n"}
+,{"stream_name":"stdout","time":2060.347820799,"data":"level-0 self-check OK\n"}
+,{"stream_name":"stderr","time":2066.042849531,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2066.042880532,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2066.232639544,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2066.232666828,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2067.012070396,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2067.127341774,"data":"[NbConvertApp] Writing 398366 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2069.621243354,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2070.226196651,"data":"[NbConvertApp] Writing 744986 bytes to __results__.html\n"}
+]

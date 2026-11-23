@@ -1,0 +1,66 @@
+{
+ "stage": "a_uprime",
+ "exactness": "local-script",
+ "executed": {
+  "when": "2026-11-12 01:03 (UTC+7)",
+  "where": "team machine, CPU",
+  "driver": "kaggle/evalrun_chain.sh lane Z (line 63; file unchanged since 11/11 15:50, before the chain started)",
+  "log": "original/evalrun_chain_2026-11-12.log (lines 49-end of Experiment/EVALPATH-U/eval_out/evalrun_chain.log)"
+ },
+ "commands_as_run": [
+  "cp FLAG_RF_E2E/submission.zip Experiment/EVALPATH-U/eval_out/rfs_eval.zip          # of ngnnguynchn/flag-2027-nb-163i-rfs-eval (11/11 16:38)",
+  "cp e2e_out/submission_cleantune01_F1_CA_eval.zip Experiment/EVALPATH-U/eval_out/f1s_eval.zip   # of thanhhuyen11/flag-2027-nb-112f1sx-eval (12/11 01:02)",
+  "bash Experiment/EVALPATH-U/make_eval_zip.sh Experiment/EVALPATH-U/eval_out/f1s_eval.zip Experiment/EVALPATH-U/eval_out/rfs_eval.zip Experiment/EVALPATH-U/eval_out/submission_U_eval.zip eval --counts \"$CNT\""
+ ],
+ "tree_files": [
+  {
+   "path": "a_uprime/tree/Experiment/EVALPATH-U/make_eval_zip.sh",
+   "sha256": "896a28226b3a340b55a5557dad00655ea2bde228086a1916cf227a86a2a60494",
+   "copied_from": "Experiment/EVALPATH-U/make_eval_zip.sh"
+  },
+  {
+   "path": "a_uprime/tree/Experiment/EVALPATH-U/check_eval_zip.py",
+   "sha256": "bde629bc8473c60440e7ecdc7c0618680e5a459aa816b4b34aafb37d199dce16",
+   "copied_from": "Experiment/EVALPATH-U/check_eval_zip.py"
+  },
+  {
+   "path": "a_uprime/tree/Experiment/XTEAM-03/run.py",
+   "sha256": "60920e6bc1722fa9e82d79add16fd012d847d155d43acd4133140d24dd040882",
+   "copied_from": "release/fourfusion_flag2027/Experiment/XTEAM-03/run.py"
+  }
+ ],
+ "files": [
+  {
+   "path": "a_uprime/original/evalrun_chain_2026-11-12.log",
+   "bytes": 3708,
+   "sha256": "6303b9d9cab7b4f5a3d5031d56dbba4360dcde9057af9523e266a50b48f34dd2",
+   "md5": "503e24d109fdd73383bbe8fc056ab6e7",
+   "role": "chain log of the step (verbatim excerpt)"
+  },
+  {
+   "path": "a_uprime/original/XTEAM-03_run_current_2026-11-15.py",
+   "bytes": 1633,
+   "sha256": "3c1003dd9c70ae887e0890bf95fb06a0eaba4cd79552b2798be693e20f361fb8",
+   "md5": "064f61134d1512f3cf4327d610e76290",
+   "role": "today's Experiment/XTEAM-03/run.py (optional XT_W added 15/11), kept for reference; unset XT_W gives the same bytes"
+  }
+ ],
+ "submitted_zip": {
+  "codabench_submission": 1048977,
+  "file": "submission_U_eval.zip",
+  "sha256": "c07002f4cf0d9e7861a801c1a5f83b9c0ce47ebc9f9c999e529195d3c857bd24",
+  "members_sha256": {
+   "no_gender/sub_score_v4_English_heard.txt": "3de49f9863c0b408be997b3ed3c9b5f525cfcf2216e20c1faae10ffdea403560",
+   "no_gender/sub_score_v4_Bangla_unheard.txt": "862fb7b0c7631b90261e269dee08f646cc7babfa5aa9f68f4bc3343c368eaf20",
+   "gender/sub_score_v4_English_heard.txt": "fd3610e82f83551b3c737a44baba2e8079eaf5a40eb69d1ace517565ed558e0c",
+   "gender/sub_score_v4_Bangla_unheard.txt": "d8512693a491397f4922be860b33e6107fa1920d82fff233caf31d139f1af0e8"
+  },
+  "evaluation_eer": {
+   "mean": 18.5,
+   "no_gender_English": 15.31,
+   "no_gender_Bangla": 13.72,
+   "gender_English": 24.04,
+   "gender_Bangla": 20.95
+  }
+ }
+}

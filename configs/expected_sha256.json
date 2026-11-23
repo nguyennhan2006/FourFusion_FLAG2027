@@ -171,5 +171,31 @@
  "dev_contamination": {
   "what": "dev score zip embedded (gzip/base64) in some exact notebooks; must never be published (user rule 6)",
   "Experiment/CLEAN-EN-01/submission_clean_en01_dev.zip": "b4b216c2eaaf7cbfb3441a1d5800ff1ccc538ea3d7ad8a51496aafa19aa0657d"
+ },
+ "rfs_eval": {
+  "what": "RFS (pair-contrastive family without the FACTOR-01 blocks, ORIGINAL LoRA C1) scores on the four Evaluation lists (e163i_rfs: FLAG_RF_E2E/submission.zip of ngnnguynchn/flag-2027-nb-163i-rfs-eval; = Experiment/EVALPATH-U/eval_out/rfs_eval.zip); member of U′ (submission 1048977). Read 22/11/2026 from the Kaggle output and the team machine copy (identical)",
+  "zip": "eee9be58fd0321bc8e6b055fe6641e3ac86e7a886a57464c80ce236836e6a92d",
+  "members": {
+   "no_gender/sub_score_v4_English_heard.txt": "bc3984b5f2bab5dd8ec6c66f0f712bb3056089f855926bbd7efbe28314e6a34e",
+   "no_gender/sub_score_v4_Bangla_unheard.txt": "bb8f36f3bae1fce43ba7cca4ad453557820337c670357085bc80f47bdd56f9d8",
+   "gender/sub_score_v4_English_heard.txt": "180003d2db0bb7e61722fa59400bb0e2d1b2479575c7ae5204815c83f1eaf729",
+   "gender/sub_score_v4_Bangla_unheard.txt": "34440d13b5a14f042e62f1a0197d16dc4a79f53ba08a052b81f0306469991bb5"
+  }
+ },
+ "uprime_1048977": {
+  "what": "second system U′ = F1s′ + RFS (1 : 1), CodaBench submission 1048977, Evaluation 18.50 = 15.31 / 13.72 / 24.04 / 20.95; the system fixed before the Evaluation phase; team machine Experiment/EVALPATH-U/eval_out/submission_U_eval.zip (12/11/2026 01:03). Read 22/11/2026",
+  "zip": "c07002f4cf0d9e7861a801c1a5f83b9c0ce47ebc9f9c999e529195d3c857bd24",
+  "members": {
+   "no_gender/sub_score_v4_English_heard.txt": "3de49f9863c0b408be997b3ed3c9b5f525cfcf2216e20c1faae10ffdea403560",
+   "no_gender/sub_score_v4_Bangla_unheard.txt": "862fb7b0c7631b90261e269dee08f646cc7babfa5aa9f68f4bc3343c368eaf20",
+   "gender/sub_score_v4_English_heard.txt": "fd3610e82f83551b3c737a44baba2e8079eaf5a40eb69d1ace517565ed558e0c",
+   "gender/sub_score_v4_Bangla_unheard.txt": "d8512693a491397f4922be860b33e6107fa1920d82fff233caf31d139f1af0e8"
+  },
+  "member_order": [
+   "no_gender/sub_score_v4_English_heard.txt",
+   "no_gender/sub_score_v4_Bangla_unheard.txt",
+   "gender/sub_score_v4_English_heard.txt",
+   "gender/sub_score_v4_Bangla_unheard.txt"
+  ]
  }
 }

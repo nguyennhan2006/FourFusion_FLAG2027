@@ -94,6 +94,9 @@ makes at run time (path rewrites, upload switches, pip modes, environment) are n
 | 85 | [`dp_train`](#dp_train) | 70_dp | local-script | [../stages/70_dp/dp_train/CHANGES.md](../stages/70_dp/dp_train/CHANGES.md) |
 | 86 | [`final_blend`](#final_blend) | 80_final | local-script | [../stages/80_final/final_blend/CHANGES.md](../stages/80_final/final_blend/CHANGES.md) |
 | 87 | [`final_verify`](#final_verify) | 80_final | new | [../stages/80_final/final_verify/CHANGES.md](../stages/80_final/final_verify/CHANGES.md) |
+| 88 | [`a_uprime`](#a_uprime) | 90_uprime | local-script | [../stages/90_uprime/a_uprime/CHANGES.md](../stages/90_uprime/a_uprime/CHANGES.md) |
+| 89 | [`e163i_rfs`](#e163i_rfs) | 90_uprime | exact-pulled | [../stages/90_uprime/e163i_rfs/CHANGES.md](../stages/90_uprime/e163i_rfs/CHANGES.md) |
+| 90 | [`t163p_rfs`](#t163p_rfs) | 90_uprime | exact-pulled | [../stages/90_uprime/t163p_rfs/CHANGES.md](../stages/90_uprime/t163p_rfs/CHANGES.md) |
 
 ## env_docker
 
@@ -3969,3 +3972,151 @@ Origin: `new`. In the original work the zip was checked by hand: member sha256 v
 
 - The submitted zip is not copied into the repository while Q-D (public or private) is open. Place it at `FF_DATA/05_scores/xjf_r10_trsig.zip`, or set `FF_REFERENCE_ZIP`, to get the Spearman comparison.
 - That reference zip is read straight from `FF_DATA/<entry>/05_scores/` and is not declared as an input (`stage.json` → `reads_undeclared`). Declaring it now would block the stage when the optional zip is absent: the file has no producing stage, so the runner does not treat it as a soft input. WP-A: add a data_map entry (class `score`, path `05_scores/xjf_r10_trsig.zip`, private) and declare the input once the runner supports optional inputs.
+
+## a_uprime
+
+`stages/90_uprime/a_uprime/CHANGES.md` (90_uprime, local-script)
+
+### a_uprime: changes from the original step
+
+Original step: CPU, team machine, 12/11/2026 01:03 (UTC+7), `kaggle/evalrun_chain.sh` lane Z (line 63; log
+`original/evalrun_chain_2026-11-12.log`). It built `Experiment/EVALPATH-U/eval_out/submission_U_eval.zip` (sha256 `c07002f4cf0d9e78…`),
+submitted as CodaBench submission 1048977 (Evaluation 18.50 = 15.31 / 13.72 / 24.04 / 20.95). The exact commands are in
+`original/SOURCE.json` (`commands_as_run`).
+
+**Script code: no change.** The three files in `tree/` are byte copies (sha256 in `stage.json` `tree_sha256`) and are byte-identical
+to the same files in `stages/50_eval/a_factor/tree/`:
+
+| file in `tree/` | copied from | note |
+|---|---|---|
+| `Experiment/EVALPATH-U/make_eval_zip.sh` | same path | unchanged since 3/11; the file that ran |
+| `Experiment/EVALPATH-U/check_eval_zip.py` | same path | unchanged since 3/11; the file that ran |
+| `Experiment/XTEAM-03/run.py` | `release/fourfusion_flag2027/Experiment/XTEAM-03/run.py` (3/11) | **the version that ran on 12/11.** The repository file was edited on 15/11 (optional `XT_W`, unset = unchanged); today's file is kept as `original/XTEAM-03_run_current_2026-11-15.py`. |
+
+#### Changes in how the commands are run
+
+| # | where | old (12/11) → new | why | effect on numbers | type |
+|---|---|---|---|---|---|
+| 1 | working directory (cell 2) | the repository root → a copy of the repository layout under `/kaggle/working/tree` holding the three scripts and the two inputs at the paths the run read (`Experiment/EVALPATH-U/eval_out/{f1s_eval.zip, rfs_eval.zip}`) | the step must not write into the repository | none (same scripts, same relative paths) | path |
+| 2 | the two inputs (cell 1) | downloaded by the chain from the two kernels → read from the kernel outputs when attached, else from the flat names `f1s_eval.zip` / `rfs_eval.zip` (attached file, `FF_DATA/05_scores`, `FF_SCORES`, `assembly/inputs`; same order as `a_factor`); sha256 compared with the two files of 12/11 and asserted under `FF_MODE=assemble` / `FF_STRICT=1` | the runner gives the stage its inputs | none | path |
+| 3 | environment of the subprocess (cell 2) | inherited → inherited minus `XT_W`; `PATH` prefixed with the folder of the running Python | `XT_W` did not exist on 12/11 (unset = 1 : 1); `make_eval_zip.sh` calls `python` | none | variant |
+| 4 | `--counts` (cell 2), only when `FF_SMOKE=1` | `--counts "$CNT"` → no count check | smoke runs of the upstream stages hold fewer pairs | none in normal runs | wiring |
+| 5 | how `bash` is started (cell 2) | `bash` from the shell → `FF_BASH` if set, else on Windows the Git Bash next to `git`, else `bash`; output written to `/kaggle/working/a_uprime_sh.log` and printed | on Windows the first `bash` is often the WSL launcher, and `make_eval_zip.sh` runs `tee /dev/stderr`, which Git Bash cannot open when stderr is a pipe. On Linux / Kaggle / Docker this is plain `bash` as before | none | path |
+| 6 | cell 3 (new) | — → member sha256 of the zip compared with submission 1048977 (asserted under `FF_MODE=assemble` / `FF_STRICT=1`); optional Spearman per file against the submitted zip when it is found; copy to `/kaggle/working`, `a_uprime_report.json` | verification only; the zip of cell 2 is not modified | none | — |
+
+The zip file itself is not byte-identical to `c07002f4…` (the zip entries hold the build time); its four members are. Verified on
+22/11/2026: with the two saved inputs, all four members equal submission 1048977 (`assembly/assemble_uprime.py` and this stage).
+
+## e163i_rfs
+
+`stages/90_uprime/e163i_rfs/CHANGES.md` (90_uprime, exact-pulled)
+
+### e163i_rfs: changes from the original run
+
+**Code changes: none.** `stage.ipy` = the 5 code cells of `original/flag-2027-nb-163i-rfs-eval.ipynb`, verbatim (sha256
+`6aed85cf82d26320852dd1f1d0067b39bd908b23b2281f29108a057ea1fffc2d`). The notebook was pulled from Kaggle on 22/11/2026
+(`kaggle kernels pull ngnnguynchn/flag-2027-nb-163i-rfs-eval`, md5 `a31d15497b7e30f6f2e3d8ca697ff74c`); it is the only version of the
+kernel and holds no embedded organisers' or dev data, so it is kept unredacted.
+
+Original run: `ngnnguynchn/flag-2027-nb-163i-rfs-eval`, pushed 11/11/2026 15:53 (UTC+7) by `kaggle/rfs_eval_push.sh rfs` (kapi_runs
+line 1444, pushed md5 `48856ed17c9feba457dee023929c705f`), GPU T4, start 08:54:01 UTC, about 35 min. Before the push the script ran
+`python kaggle/patch_163i_eval.py <copy> --data-root /kaggle/input/datasets/ngnnguynchn/flag2027-evalphase-p` (DATA_ROOT and the pinned
+ImageBind mirror); that patch is part of the original code. Neither `kaggle/patch_163i_factor.py` (FACTOR-01 blocks) nor
+`kaggle/patch_163i_dataroot.py` (added 15/11) was applied, and neither is applied here.
+
+Output used by U′: `FLAG_RF_E2E/submission.zip` (sha256 `eee9be58fd0321bc…`), copied on 11/11 16:38 to
+`Experiment/EVALPATH-U/eval_out/rfs_eval.zip` on the team machine (same bytes; `configs/expected_sha256.json` key `rfs_eval`).
+
+#### Differences from stage `e163i` (the RFX run of the 13.54 chain)
+
+| item | e163i (13.54) | e163i_rfs (U′) |
+|---|---|---|
+| projector artifact | `datasets/ngnnguynchn/flag2027-rfsfxc5rl-art-p` (RFS + FACTOR-01 blocks `f_c5s`, `v_rl`) | `datasets/ngnnguynchn/flag2027-rfs-art-p` (RFS, no extra blocks) |
+| push patches | `patch_163i_eval.py` + `patch_163i_factor.py` | `patch_163i_eval.py` only |
+| run | `thanhhuyen11/…-rfsfxc5rl-eval`, 13/11 | `ngnnguynchn/…-rfs-eval`, 11/11 |
+| LoRA C1 | ORIGINAL (`b97372e3…`) | ORIGINAL (`b97372e3…`) |
+
+#### Decisions that are not code changes
+
+| item | decision | effect on numbers |
+|---|---|---|
+| variant | the artifact input must hold the ORIGINAL `lora_C1.pt` (`b97372e3…`) and the `manifest_final.json` of the run (`5b99ea48…`), `variant.require_files` with `applies_to: [saved, attached]`; the C1-fix artifacts are in `variant.forbid_artifacts`. Evidence: the saved `run_report.json` `artifact_manifest` lists exactly these files. | this is what makes the stage the U′ one |
+| `DATA_ROOT` mount | as `e163i`: the constant `/kaggle/input/datasets/ngnnguynchn/flag2027-evalphase-p`; that input must hold `eval_set.zip` extracted (top folder `evaluation_phase/`). | none |
+| inputs | `chnnhnnguyn/external-data-mavceleb` and `ngnnguynchn/flag2027-raw-v4-p` stay attached as in the run. | none |
+| runner rewrite inside `CORE_SOURCE` | as `e163i`: the runner's `/kaggle/input` rewrite also hits one docstring line of the `CORE_SOURCE` literal, so a re-run's `run_report.json` `code_sha256` is not `3cad7b8a…`. | none (docstring only) |
+| re-runs | GPU / library re-runs are not bit-identical: compare the zip per file (Spearman ≥ 0.9999). Byte equality holds for the saved outputs (`verify`, `original/OUTPUTS.sha256`). | — |
+
+## t163p_rfs
+
+`stages/90_uprime/t163p_rfs/CHANGES.md` (90_uprime, exact-pulled)
+
+### CHANGES: `t163p_rfs` (ngnnguynchn/flag-2027-nb-163-rfs-p)
+
+Source of `stage.ipy`: `original/flag-2027-nb-163-rfs-p.redacted.ipynb`, a redacted copy of the notebook pulled from Kaggle on
+22/11/2026 (`kaggle kernels pull ngnnguynchn/flag-2027-nb-163-rfs-p`; md5 `3f3ce842a2070c75247a15a8e06b324d`, sha256
+`b6c3dc2807fe3bed…`; exactness `exact-pulled`). Kaggle keeps only the latest version of the kernel, which is the run used by U′
+(kapi_runs line 1330, 04/11/2026 02:16 UTC+7, pushed md5 `90b8813022413783e37e6742ad547721`; the pulled file is re-serialised by
+Kaggle, so its md5 differs from the pushed one). Run: GPU, start 2026-11-03 19:16:44 UTC, 470 s, log `selfcheck OK` and `P done [436s]`.
+
+Rebuild rule (same as `stages/40_R_family`): every non-empty code cell, CRLF -> LF, the patches below in this order (each must match
+exactly `count` times), cells joined by `\n# <<<FF-CELL>>>\n`; result sha256 `a64185d2c87d698fe7d6b58e6ebac213b3f77fa3c3d0eb168e7b65e28ff0f29a`
+(6 cells). Checked by `python stages/90_uprime/_tools/check_uprime.py`.
+
+This is the notebook family of `t163p_c5rl` (FLAG_163, `RFS_MODE=P`) **without** the FACTOR-01 extra blocks (no `RFS_CFG`): the RFS member
+of U′ is the pair-contrastive projector without `f_c5s` / `v_rl`. The same bundle (`t163b`, rebuilt 04/11 02:10) and the same ORIGINAL
+LoRA C1 are attached.
+
+#### A. Changes made when copying the pulled notebook into `original/` (redaction)
+
+1. **notebook cell 2 (0-based, markdown counted), `("train/gender.csv", ...)` literal** - type `redaction` (organisers' data).
+   - old: gzip + base64 literal, 228 characters (sha256 of the literal `5af7e8b8d87b0d1d…`), decoding to 560 bytes with sha256
+     `fd7991a3353b9f90…` = the organisers' `meta_file_train_set.csv` (70 lines `idNNN,f|m`).
+   - new: the placeholder string `FF-REDACTED:organisers-file:meta_file_train_set.csv:560-bytes:sha256=fd7991a3…`.
+   - why: the repository must not carry organisers' data; every FLAG_163-family notebook embeds this file as `train/gender.csv`.
+   - effect on numbers: none (in `RFS_MODE=P` no code reads the file; patch 4 below puts it back from the organisers' file in mode B only).
+
+`original/decoded/` holds the other embedded files byte-exact (`train/rfs_train.py` sha256 `98aa07ae…`, `train/assemble.py`,
+`ref/flag_final_core_092.py`); `train/gender.csv` is listed in `DECODED.json` as withheld.
+
+#### B. Patches (`stage.json` -> `patches`, applied in this order)
+
+Patches 2-5 are the same text as patches 2-4 and 6 of `t163p_c5rl` (only the dataset name of patch 2 differs).
+
+2. **notebook cell 0, line 4** - type `upload`.
+   - old (1 hit): `os.environ['RFS_UPLOAD'] = 'ngnnguynchn/flag2027-rfs-art-p'`
+   - new: `# FF: upload disabled, the output folder becomes a runner artifact (CHANGES.md). Original: os.environ['RFS_UPLOAD'] = 'ngnnguynchn/flag2027-rfs-art-p'`
+   - why: the run uploaded its output folder to the Kaggle dataset `ngnnguynchn/flag2027-rfs-art-p` with kagglehub; here the runner keeps
+     it as the artifact `datasets/ngnnguynchn/flag2027-rfs-art-p` (`FF_DATA/03_checkpoints/rfs_art`).
+   - effect on numbers: none.
+
+3. **notebook cell 2, line 7** - type `redaction`: the `("train/gender.csv", "FF-REDACTED:…"), ` entry is removed from the embedded-file
+   loop. Effect on numbers: none.
+
+4. **notebook cell 2, line 8** - type `redaction`: after the loop, `if MODE == "B":` copies `meta_file_train_set.csv` from the attached
+   organisers' data to `train/gender.csv`, with the sha256 asserted equal to the embedded copy. Only `assemble.py` (mode B) reads the
+   file; in mode P nothing is written. Effect on numbers: none.
+
+5. **notebook cell 3, line 19** - type `variant`: with `FLAG_SMOKE=1` the original code writes a stand-in `lora_C1.pt`
+   (`{"params": [zeros(2)]}`), which mode P copies into `rfs_art/`. The patch copies the mounted ORIGINAL C1 instead (always present:
+   input `resolve: saved_only` + `variant.require_files`), so the runner's variant check (every `lora_C1.pt` = `b97372e3…`) does not stop
+   smoke runs. Mode P only copies this file, never loads it. Effect on numbers: none (smoke path only).
+
+No `RFS_XDIRS` patch (patch 5 of `t163p_c5rl`): the decoded `rfs_train.py` of this run (`98aa07ae…`, the file of `t163l_orig`) is older
+than the c5rl version and has no `_xload` and no `/kaggle` path.
+
+#### C. Kept as in the original run (on purpose)
+
+- Inputs: exactly the datasets the run attached (`flag2027-lid-strict-p`, `flag2027-rfs-bundle-p`, `onnhqunhh/flag2027-rfs-lora-p`).
+- Every other line of every cell, the embedded code, the `[boot]` / `[cell]` lines that kapi inserted at push time, the pip calls.
+- The ORIGINAL LoRA C1 (`lora_C1.pt` sha256 `b97372e3…`, trained on 210 MAV-Celeb v1 clips of 70 persons; see
+  `docs/COMPLIANCE_NOTES.md` §6 and `stages/40_R_family/C1_VARIANTS.md`). The C1 fixes made later are not applied: U′ was built with this file.
+
+#### D. `stage.json` outside the code
+
+- `inputs` -> `datasets/onnhqunhh/flag2027-rfs-lora-p`: `resolve: saved_only` and `variant.require_files` (`lora_C1.pt` = `b97372e3…`),
+  as for every C1 consumer of `stages/40_R_family`.
+- `verify`: `rfs_art/lora_C1.pt` exact (byte copy of the input); `projector_Q.pt`, `final_params.npz`, `split.json`, `fuse_report.json`,
+  `manifest_final.json` as `info` (GPU training is not bit-identical; the saved files are the artifact U′ used, `OUTPUTS.sha256`).
+- `skip_with`: `03_checkpoints/rfs_art` (the six files of the Kaggle dataset, downloaded 22/11/2026; the dataset was never versioned
+  again after the run, and its `manifest_final.json` equals the `artifact_manifest` in the `run_report.json` of `e163i_rfs`).
+- `compute.gpus` 2: the run had Kaggle T4 x2 (log `gpus 2`); the code uses one device.

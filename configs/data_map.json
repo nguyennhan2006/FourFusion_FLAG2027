@@ -1437,6 +1437,54 @@
     "02_intermediate/_wiring/flag2027-lab-avfull-p/labavfull/Experiment/CAFUSE-EN/feats_av_full"
    ],
    "notes": "FLAG_32 run 2 output feats_av (AudioCLIP of every MAV-Celeb v1 / v2 row); read only by b_lab_avfull (the 8 ext_* files). The alt path holds the same 8 files inside the frozen lab-avfull dataset"
+  },
+  "datasets/ngnnguynchn/flag2027-rfs-art-p": {
+   "path": "03_checkpoints/rfs_art",
+   "class": "checkpoint",
+   "producer": "t163p_rfs",
+   "private": true,
+   "voxblink": true,
+   "files": {
+    "final_params.npz": "fef9c75354dcab47eb38345be715ae637cb138df0fbd30439883b30fc82e088a",
+    "fuse_report.json": "859a0312fc3b6b2f7746464b7279bc5375c3fcc7174885eea0cfd625977581c2",
+    "lora_C1.pt": "b97372e3504a131d0a969e478a855868095c67db4b3c0c133ef770c00e40991c",
+    "manifest_final.json": "5b99ea48978ee0b45e2ba12e78aefb954fb275bdc3d0ed9fde17dd1405cf53fd",
+    "projector_Q.pt": "b0218d3f9f657427acf833c140fdec0f7b355347a3d41c53a32dc4ab7db1872e",
+    "split.json": "97be1d64b930ec1581b63dbf1386ec74a2fab55a7023b0875b5a5afd8f052bc0"
+   },
+   "notes": "RFS artifact of U\u2032 (submission 1048977): Kaggle dataset ngnnguynchn/flag2027-rfs-art-p, files created 2026-11-03 19:24 UTC by ngnnguynchn/flag-2027-nb-163-rfs-p and never versioned again (downloaded 22/11/2026); lora_C1.pt = ORIGINAL C1"
+  },
+  "notebooks/ngnnguynchn/flag-2027-nb-163-rfs-p": {
+   "path": null,
+   "class": "run_output",
+   "producer": "t163p_rfs",
+   "private": true,
+   "notes": "kernel output of the RFS projector run; consumers read its export datasets/ngnnguynchn/flag2027-rfs-art-p (03_checkpoints/rfs_art)"
+  },
+  "notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval": {
+   "path": "04_run_outputs/flag-2027-nb-163i-rfs-eval",
+   "class": "run_output",
+   "producer": "e163i_rfs",
+   "private": true,
+   "alt_paths": [
+    "05_scores/flag-2027-nb-163i-rfs-eval"
+   ],
+   "dev_data": false,
+   "files": {
+    "FLAG_RF_E2E/submission.zip": "eee9be58fd0321bc8e6b055fe6641e3ac86e7a886a57464c80ce236836e6a92d"
+   },
+   "notes": "FLAG_RF_E2E/{submission.zip, run_report.json, embeddings.npz} downloaded 22/11/2026 (kernels output); submission.zip is also stored flat as FF_DATA/05_scores/rfs_eval.zip"
+  },
+  "notebooks/ff/a_uprime": {
+   "path": null,
+   "class": "score",
+   "producer": "a_uprime",
+   "private": true,
+   "files": {
+    "submission_U_eval.zip": "c07002f4cf0d9e7861a801c1a5f83b9c0ce47ebc9f9c999e529195d3c857bd24"
+   },
+   "notes": "no folder of its own: the stage's skip_with (flat file FF_DATA/05_scores/submission_U_eval.zip, the submitted zip) is its saved copy; recomputed in mode (c)",
+   "private_why": "per-pair scores / assembly outputs: shared only with the organisers"
   }
  },
  "requirement1_gap_doc": "User requirement 1: every intermediate table / bundle must have a producing stage that starts from raw data. Entries with 'requirement1_gap' do NOT meet it: they are consumed by stages of the chain, no stage of this repository produces them (or the modes take them frozen by default), and mode (a) takes the frozen copy (sha256 recorded). `python runner/ffrun.py dag` and `plan` list them under REQUIREMENT-1 GAPS. Planned removal (DESIGN G18, after 20/11): a 'wiring' patch that drops the presence / row-count check of the verbatim code, proving they do not enter the numbers; or rebuilding the original runs named in origin_run."

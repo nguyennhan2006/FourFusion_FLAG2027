@@ -1,0 +1,4 @@
+# sha256 of the run output as downloaded from Kaggle on 22/11/2026 (kernels output); submission.zip = Experiment/EVALPATH-U/eval_out/rfs_eval.zip of 11/11
+3d92359ccc15c7dd2bd99c1bdf5d8a2bdd159778c083dad491cad23d9ad28025  FLAG_RF_E2E/embeddings.npz
+91d8532d6623e6a36e26add828f09a3ecd479b4e2038be90bba5d132049477cb  FLAG_RF_E2E/run_report.json
+eee9be58fd0321bc8e6b055fe6641e3ac86e7a886a57464c80ce236836e6a92d  FLAG_RF_E2E/submission.zip

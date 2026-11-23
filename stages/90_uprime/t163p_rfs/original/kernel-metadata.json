@@ -1,0 +1,25 @@
+{
+  "id": "ngnnguynchn/flag-2027-nb-163-rfs-p",
+  "id_no": 142566075,
+  "title": "flag-2027-nb-163-rfs-p",
+  "code_file": "flag-2027-nb-163-rfs-p.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "ngnnguynchn/flag2027-lid-strict-p",
+    "ngnnguynchn/flag2027-rfs-bundle-p",
+    "onnhqunhh/flag2027-rfs-lora-p"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}

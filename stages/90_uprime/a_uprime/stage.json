@@ -1,0 +1,105 @@
+{
+ "id": "a_uprime",
+ "group": "90_uprime",
+ "title": "U′ zip = F1s′ + RFS (1 : 1): CodaBench submission 1048977 (Evaluation 18.50), member check against the submitted zip",
+ "kind": "assemble",
+ "role_in_1354": "U′ only",
+ "role_in_uprime": "score",
+ "role": "Stored score = -logit (CodaBench: lower = same person). Every file = (-logit RFS) + (-logit F1s′), pair by pair, in the pair order of the F1s′ zip, '%.8f' (XTEAM-03/run.py through make_eval_zip.sh, as run by kaggle/evalrun_chain.sh on 12/11/2026 01:03). F1s′ = the same zip that a_factor reads (stage e112f1sx); RFS = rfs_eval.zip of e163i_rfs.",
+ "compute": {
+  "device": "cpu",
+  "gpus": 0,
+  "machine_shape": "",
+  "minutes_original": 1,
+  "internet": false,
+  "secrets": [],
+  "needs": "bash, python with numpy, pandas, scipy (check_eval_zip.py); no pip install"
+ },
+ "origin": {
+  "run": null,
+  "exactness": "local-script",
+  "executed": "2026-11-12 01:03 (UTC+7) on the team machine: kaggle/evalrun_chain.sh lane Z (log original/evalrun_chain_2026-11-12.log)",
+  "scripts": {
+   "tree/Experiment/EVALPATH-U/make_eval_zip.sh": {
+    "copied_from": "Experiment/EVALPATH-U/make_eval_zip.sh",
+    "sha256": "896a28226b3a340b55a5557dad00655ea2bde228086a1916cf227a86a2a60494"
+   },
+   "tree/Experiment/EVALPATH-U/check_eval_zip.py": {
+    "copied_from": "Experiment/EVALPATH-U/check_eval_zip.py",
+    "sha256": "bde629bc8473c60440e7ecdc7c0618680e5a459aa816b4b34aafb37d199dce16"
+   },
+   "tree/Experiment/XTEAM-03/run.py": {
+    "copied_from": "release/fourfusion_flag2027/Experiment/XTEAM-03/run.py",
+    "sha256": "60920e6bc1722fa9e82d79add16fd012d847d155d43acd4133140d24dd040882"
+   }
+  },
+  "source_json": "original/SOURCE.json"
+ },
+ "inputs": [
+  {
+   "artifact": "notebooks/thanhhuyen11/flag-2027-nb-112f1sx-eval",
+   "mount": "notebooks/thanhhuyen11/flag-2027-nb-112f1sx-eval",
+   "files": {
+    "e2e_out/submission_cleantune01_F1_CA_eval.zip": "f1s_eval.zip"
+   },
+   "use": "-logit F1s′ of every pair (identity-classification family; the same file as in a_factor)"
+  },
+  {
+   "artifact": "notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval",
+   "mount": "notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval",
+   "files": {
+    "FLAG_RF_E2E/submission.zip": "rfs_eval.zip"
+   },
+   "use": "-logit RFS of every pair (pair-contrastive family, original LoRA C1 artifact)"
+  }
+ ],
+ "assemble_inputs": {
+  "note": "FF_MODE=assemble (or a missing kernel output): the stage looks for the two files under their flat names in the mounted inputs, then in FF_DATA/05_scores (each FF_DATA root, os.pathsep-separated), then FF_SCORES, then assembly/inputs",
+  "files_sha256": {
+   "f1s_eval.zip": "1b43b14ff763bd0eac72fea505e4cfd4ff98bc41d87d49baecdfd613525a6962",
+   "rfs_eval.zip": "eee9be58fd0321bc8e6b055fe6641e3ac86e7a886a57464c80ce236836e6a92d"
+  }
+ },
+ "outputs": {
+  "kernel": "notebooks/ff/a_uprime",
+  "exports": {},
+  "main_files": {
+   "submission_U_eval.zip": "U′ zip (top level of the stage's /kaggle/working)",
+   "a_uprime_report.json": "inputs (sha256, source), member comparison, Spearman vs the submitted zip when available",
+   "tree/": "the repository-layout working copy (scripts, inputs, outputs)"
+  }
+ },
+ "env": {},
+ "smoke_env": {},
+ "patches": [],
+ "drop_cells": [],
+ "neutralize_upload": [],
+ "pip_policy": "skip",
+ "variant": {
+  "XT_W": "unset (1 : 1)",
+  "lora_c1": "original, through rfs_eval.zip of e163i_rfs (artifact datasets/ngnnguynchn/flag2027-rfs-art-p)"
+ },
+ "skip_with": [
+  "05_scores/submission_U_eval.zip"
+ ],
+ "verify": [
+  {
+   "file": "submission_U_eval.zip",
+   "members_sha256_from": "configs/expected_sha256.json#uprime_1048977",
+   "zip_sha256_12_11": "c07002f4cf0d9e7861a801c1a5f83b9c0ce47ebc9f9c999e529195d3c857bd24",
+   "applies_to": "exact when the two inputs are the saved ones (asserted under FF_MODE=assemble or FF_STRICT=1); after GPU re-runs: Spearman per file vs the submitted zip; the zip sha256 itself is not reproducible (build time in the zip entries)"
+  }
+ ],
+ "rerun_expectation": "with the saved inputs: every member byte-identical (checked 22/11/2026); with re-run GPU stages: Spearman >= 0.9999 per file",
+ "stage_ipy_sha256": "6c94abb334a75c5c0969619bd1c053897d06aa55816dc7f27b8dec14d2a1a012",
+ "stage_ipy_cells": 3,
+ "tree_sha256": {
+  "tree/Experiment/EVALPATH-U/make_eval_zip.sh": "896a28226b3a340b55a5557dad00655ea2bde228086a1916cf227a86a2a60494",
+  "tree/Experiment/EVALPATH-U/check_eval_zip.py": "bde629bc8473c60440e7ecdc7c0618680e5a459aa816b4b34aafb37d199dce16",
+  "tree/Experiment/XTEAM-03/run.py": "60920e6bc1722fa9e82d79add16fd012d847d155d43acd4133140d24dd040882"
+ },
+ "runner_requirements": {
+  "literal_kaggle_input": false,
+  "why": "new code: every /kaggle path is in the stage text (rewritten by the runner); the scripts in tree/ take paths as arguments"
+ }
+}

@@ -19,7 +19,8 @@
   "50_eval",
   "60_fvbind",
   "70_dp",
-  "80_final"
+  "80_final",
+  "90_uprime"
  ],
  "kinds": [
   "raw",
@@ -1880,7 +1881,63 @@
    ],
    "kernel": "notebooks/ff/final_verify",
    "exports": []
+  },
+  {
+   "id": "t163p_rfs",
+   "group": "90_uprime",
+   "wp": "U′ (22/11)",
+   "kind": "train",
+   "role_in_1354": "U′ only",
+   "device": "gpu",
+   "minutes_original": 8,
+   "title": "RFS artifact (RFS_MODE=P) -> datasets/ngnnguynchn/flag2027-rfs-art-p (member RFS of submission 1048977, U′)",
+   "inputs": [
+    "datasets/ngnnguynchn/flag2027-lid-strict-p",
+    "datasets/ngnnguynchn/flag2027-rfs-bundle-p",
+    "datasets/onnhqunhh/flag2027-rfs-lora-p"
+   ],
+   "kernel": "notebooks/ngnnguynchn/flag-2027-nb-163-rfs-p",
+   "exports": [
+    "datasets/ngnnguynchn/flag2027-rfs-art-p"
+   ],
+   "internet": true
+  },
+  {
+   "id": "e163i_rfs",
+   "group": "90_uprime",
+   "wp": "U′ (22/11)",
+   "kind": "infer",
+   "role_in_1354": "U′ only",
+   "device": "gpu",
+   "minutes_original": 35.0,
+   "title": "RFS on the four Evaluation lists -> rfs_eval.zip (member RFS of submission 1048977, U′)",
+   "inputs": [
+    "datasets/ngnnguynchn/flag2027-rfs-art-p",
+    "datasets/ngnnguynchn/flag2027-raw-v4-p",
+    "datasets/chnnhnnguyn/external-data-mavceleb",
+    "datasets/ngnnguynchn/flag2027-evalphase-p"
+   ],
+   "kernel": "notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval",
+   "exports": [],
+   "internet": true
+  },
+  {
+   "id": "a_uprime",
+   "group": "90_uprime",
+   "wp": "U′ (22/11)",
+   "kind": "assemble",
+   "role_in_1354": "U′ only",
+   "device": "cpu",
+   "minutes_original": 1,
+   "title": "U′ zip = F1s′ + RFS (1 : 1): CodaBench submission 1048977 (Evaluation 18.50)",
+   "inputs": [
+    "notebooks/thanhhuyen11/flag-2027-nb-112f1sx-eval",
+    "notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval"
+   ],
+   "kernel": "notebooks/ff/a_uprime",
+   "exports": []
   }
  ],
- "_skeleton_sync": "stages[] synced on 2026-11-18 with the stage.json written by every work package (they are authoritative); differences from the DESIGN skeleton are listed in repo_map/build/WP-A.md"
+ "_skeleton_sync": "stages[] synced on 2026-11-18 with the stage.json written by every work package (they are authoritative); differences from the DESIGN skeleton are listed in repo_map/build/WP-A.md",
+ "_uprime": "22/11/2026: group 90_uprime adds the second system U′ = F1s′ + RFS (CodaBench submission 1048977, Evaluation 18.50). Run it with FF_TARGET=a_uprime; the default target (final_verify, the 13.54 zip) is unchanged. U′ shares every F1s′ stage (up to e112f1sx), the RFS bundle t163b and the ORIGINAL LoRA C1 with the 13.54 chain."
 }

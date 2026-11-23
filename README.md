@@ -1,7 +1,8 @@
 # FourFusion — FLAG 2027 (Evaluation 13.54)
 
 Code of team **FourFusion** for the FLAG 2027 Grand Challenge (ICASSP 2027): decide whether a face image and a voice clip belong to
-the same person (MAV-Celeb v4). This repository rebuilds the displayed Evaluation submission.
+the same person (MAV-Celeb v4). This repository rebuilds the displayed Evaluation submission, and also the team's second system
+U′ (CodaBench submission **1048977**, Evaluation **18.50**), the system fixed before the Evaluation phase (§3, "Second system U′").
 
 | target | value |
 |---|---|
@@ -58,9 +59,10 @@ MAV-Celeb v1 clips of 70 persons); the runner refuses close variants ([`docs/VAR
 ```
 runner/        ffrun.py (command line), ffcore.py (engine), check_stage.py, verify.py, build_kaggle_notebook.py, selftest.py
 configs/       data_map.json (artifact id -> FF_DATA path), modes.json, variant_1354.json, pipeline_1354.json, expected_sha256.json
-stages/        85 stages in 11 groups (10_raw ... 80_final) + 2 environment stages (00_env); guide: stages/README.md;
+stages/        88 stages in 12 groups (10_raw ... 80_final, 90_uprime) + 2 environment stages (00_env); guide: stages/README.md;
                each stage: stage.json, stage.ipy (cells of the run), CHANGES.md, original/
-assembly/      byte-exact assembly of the zip from the stored per-pair scores: assemble_exact.py + expected.json
+assembly/      byte-exact assembly of the zip from the stored per-pair scores: assemble_exact.py + expected.json (13.54),
+               assemble_uprime.py (U′, submission 1048977)
 notebooks/     Kaggle orchestration notebooks FourFusion_1354_{infer,train,assemble}.ipynb (generated)
 docker/        environment specification (Kaggle base image digests, pinned pip sets, reference Dockerfile; Docker is optional)
 tools/         fetch_models.py (pinned pretrained models), dp_train_local.py, drive_manifest.py, build_docs.py
@@ -122,6 +124,22 @@ depends on them. The original LoRA C1 defines the 13.54 variant: modes (b) and (
 with the original code (key bug kept, `docs/VARIANTS.md`), checked by the lineage guard. The recognition projector trains on CPU:
 `python tools/dp_train_local.py --help`.
 
+### Second system U′ (submission 1048977, Evaluation 18.50)
+
+U′ = F1s′ + RFS: the sum of the two −logit scores, 1 : 1, pair by pair. It was fixed before the Evaluation phase and submitted on
+12/11/2026 (`submission_U_eval.zip`, sha256 `c07002f4cf0d9e7861a801c1a5f83b9c0ce47ebc9f9c999e529195d3c857bd24`; Evaluation 18.50 =
+15.31 · 13.72 · 24.04 · 20.95). F1s′ is the same score file as in the 13.54 chain (stage `e112f1sx`); RFS is the pair-contrastive
+projector without the FACTOR-01 blocks, with the same original LoRA C1. Its three own stages are in
+[`stages/90_uprime/`](stages/90_uprime/README.md); every other stage is shared.
+
+```bash
+python assembly/assemble_uprime.py --inputs <FF_DATA>/05_scores --out <out>          # (c): needs f1s_eval.zip, rfs_eval.zip
+FF_DATA=<FF_DATA> FF_WORK=<work> FF_TARGET=a_uprime python runner/ffrun.py run --mode assemble    # (c) through the runner
+FF_DATA=<FF_DATA> FF_WORK=<work> FF_TARGET=a_uprime python runner/ffrun.py run --mode infer       # (b), 29 stages, GPU
+```
+
+In mode (c) the four member files come out byte-identical to submission 1048977 (`configs/expected_sha256.json` → `uprime_1048977`).
+
 ### On Kaggle
 
 Use `notebooks/FourFusion_1354_{assemble,infer,train}.ipynb` (built by `runner/build_kaggle_notebook.py`): attach the code bundle
@@ -136,7 +154,8 @@ machine. Per-stage minutes are in [`docs/STAGES.md`](docs/STAGES.md).
 ## 5. Checks
 
 [`docs/VERIFICATION.md`](docs/VERIFICATION.md): every stage rebuilds from its original notebook or script, the stage graph is
-consistent, mode (c) reproduces the four submitted files byte for byte, and the recognition projector retrained on CPU gives bit-identical scores.
+consistent, mode (c) reproduces the four submitted files byte for byte (13.54 and U′), and the recognition projector retrained on CPU gives
+bit-identical scores.
 
 ## 6. Compliance
 

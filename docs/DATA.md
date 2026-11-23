@@ -48,8 +48,8 @@ Hugging Face sources are read at `resolve/main`; a commit can be pinned with `FF
 <!-- BEGIN GENERATED: raw -->
 | artifact id | class | path under FF_DATA | producing stage | private | sha256 (zip / file) | consumers |
 |---|---|---|---|---|---|---|
-| `datasets/chnnhnnguyn/external-data-mavceleb` | raw | `00_raw/mavceleb_v1_v2` | raw_mavceleb | yes |  | e163i, e163i_fvb, e47rs, e65xbs, e65xcs, f103c_tap01 … |
-| `datasets/ngnnguynchn/flag2027-evalphase-p` | raw | `00_raw/btc_evaluation/flag2027-evalphase-p` | raw_evalphase | yes | `411c9f1682b05d56…` | dp_extract_eval, dp_score, dp_train, e163i, e163i_fvb, e47rs … |
+| `datasets/chnnhnnguyn/external-data-mavceleb` | raw | `00_raw/mavceleb_v1_v2` | raw_mavceleb | yes |  | e163i, e163i_fvb, e163i_rfs, e47rs, e65xbs, e65xcs … |
+| `datasets/ngnnguynchn/flag2027-evalphase-p` | raw | `00_raw/btc_evaluation/flag2027-evalphase-p` | raw_evalphase | yes | `411c9f1682b05d56…` | dp_extract_eval, dp_score, dp_train, e163i, e163i_fvb, e163i_rfs … |
 | `datasets/ngnnguynchn/flag2027-raw-v4-p` | raw | `00_raw/btc_mavceleb_v4` | - | yes | `dev_set.zip` `f29cc4139bc3e40b…` | b_eda_bundle, c45_frames_vox2, dp_extract_eval, dp_train, e163i, e163i_fvb … |
 | `raw/btc_evaluation_original` | raw | `00_raw/btc_evaluation/evaluation_phase.zip` | - | yes | `evaluation_phase.zip` `c9efa2100dc54188…` | raw_evalphase |
 | `raw/mavceleb_v1_v2_zips` | raw | `00_raw/mavceleb_v1_v2_zips` | - | yes | `mavceleb_v1_complete-001.zip` `2082a9ee5f7d3634…` | raw_mavceleb |
@@ -85,7 +85,7 @@ Inputs taken as stored copies in every mode are listed by `python runner/ffrun.p
 | `datasets/ngnnguynchn/flag2027-lab-data-p` | intermediate | `02_intermediate/lab_data` | b_lab_data | yes | `lab/lab_manifest.json` `8062f5e938fc30d4…` | c45_frames_vox2, c53_vox2b, c63v_audio_cache, e112f0sx, e112f1sx, e50cc … |
 | `datasets/ngnnguynchn/flag2027-lab-vb-p` | intermediate | `02_intermediate/lab_vb` | b_lab_vb | yes | `e1a55d95bc47e6c5…` | c63v_audio_cache, e112f0sx, e112f1sx, e65xbs, e65xcs, f103c_tap01 … |
 | `datasets/ngnnguynchn/flag2027-lid-strict-p` | intermediate | `02_intermediate/lid_strict` | l_lid_strict | yes | `78a6026c52cece60…` | dp_train, e112f0sx, e112f1sx, e50cc, t112sf0s, t112sf1s … |
-| `datasets/ngnnguynchn/flag2027-rfs-bundle-p` | intermediate | `02_intermediate/rfs_bundle` | t163b | yes | `f5f38463f682d102…` | t163l_orig, t163p_c5rl, t163p_fvb, t189_b2, t192_fvbx, t213_p1 … |
+| `datasets/ngnnguynchn/flag2027-rfs-bundle-p` | intermediate | `02_intermediate/rfs_bundle` | t163b | yes | `f5f38463f682d102…` | t163l_orig, t163p_c5rl, t163p_fvb, t163p_rfs, t189_b2, t192_fvbx … |
 | `datasets/nguynchnngn1/flag2027-feats-rfs-a-p` | intermediate | `02_intermediate/feats_rfs_a` | t162a | yes | `6e086e0f8fd796e6…` | t163b, t163p_c5rl, t163p_fvb, t189_b2, t213_p1, t213_p2 … |
 | `datasets/phanththui/flag2027-feats-rfs-b-p` | intermediate | `02_intermediate/feats_rfs_b` | t162b | yes | `0d8bb909a74eaff2…` | t163b, t163p_c5rl, t163p_fvb, t189_b2, t213_p1, t213_p2 … |
 | `datasets/phanvnnnnn6789/flag2027-feats-rfs-c-p` | intermediate | `02_intermediate/feats_rfs_c` | t162c | yes | `e3972feae13303de…` | t163b, t163p_c5rl, t163p_fvb, t189_b2, t213_p1, t213_p2 … |
@@ -110,6 +110,8 @@ Inputs taken as stored copies in every mode are listed by `python runner/ffrun.p
 | `notebooks/hdonqu/flag-2027-nb-154-ct02-g1-f34` | run_output | `04_run_outputs/flag-2027-nb-154-ct02-g1-f34` | t154_g1_f34 | yes |  | gather_g1 |
 | `notebooks/locnguyentruongan/flag-2027-nb-112s-f0s` | run_output | `04_run_outputs/flag-2027-nb-112s-f0s` | t112sf0s | yes |  | t112sf1s |
 | `notebooks/locnguyentruongan/flag-2027-nb-155s-ct02ca-f5` | run_output | `04_run_outputs/flag-2027-nb-155s-ct02ca-f5` | t155s_f5 | yes |  | gather_r2ca |
+| `notebooks/ngnnguynchn/flag-2027-nb-163-rfs-p` | run_output | - | t163p_rfs | yes |  |  |
+| `notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval` | run_output | `04_run_outputs/flag-2027-nb-163i-rfs-eval` | e163i_rfs | yes | `FLAG_RF_E2E/submission.zip` `eee9be58fd0321bc…` | a_uprime |
 | `notebooks/nguyenchonnhan/flag-2027-nb-155s-ct02ca-f12` | run_output | `04_run_outputs/flag-2027-nb-155s-ct02ca-f12` | t155s_f12 | yes |  | gather_r2ca |
 | `notebooks/nguyenchonnhan/flag-2027-nb-155s-ct02ca-f34` | run_output | `04_run_outputs/flag-2027-nb-155s-ct02ca-f34` | t155s_f34 | yes |  | gather_r2ca |
 | `notebooks/nguynlcnhtho/flag-2027-nb-164-cleancomp01-f123` | run_output | `04_run_outputs/flag-2027-nb-164-cleancomp01-f123` | t164_f123 | yes |  | cleancomp_tables |
@@ -118,7 +120,7 @@ Inputs taken as stored copies in every mode are listed by `python runner/ffrun.p
 | `notebooks/phantrnhuyntrn/flag-2027-nb-213-seedrep-p2` | run_output | `04_run_outputs/flag-2027-nb-213-seedrep-p2` | t213_p2 | yes |  | t219_dumpv4 |
 | `notebooks/phantrnhuyntrn/flag-2027-nb-216-seedrep3` | run_output | `04_run_outputs/flag-2027-nb-216-seedrep3` | t216_p3 | yes |  | t219_dumpv4 |
 | `notebooks/thanhhuyen11/flag-2027-nb-112f0sx-eval` | run_output | `04_run_outputs/flag-2027-nb-112f0sx-eval` | e112f0sx | yes |  | e112f1sx |
-| `notebooks/thanhhuyen11/flag-2027-nb-112f1sx-eval` | run_output | `04_run_outputs/flag-2027-nb-112f1sx-eval` | e112f1sx | yes |  | a_factor, a_fvbind |
+| `notebooks/thanhhuyen11/flag-2027-nb-112f1sx-eval` | run_output | `04_run_outputs/flag-2027-nb-112f1sx-eval` | e112f1sx | yes |  | a_factor, a_fvbind, a_uprime |
 | `notebooks/thanhhuyen11/flag-2027-nb-163i-rfsfxc5rl-eval` | run_output | `04_run_outputs/flag-2027-nb-163i-rfsfxc5rl-eval` | e163i | yes |  | a_factor |
 | `notebooks/thanhhuyen11/flag-2027-nb-163i-rfsfxfvb-eval` | run_output | `04_run_outputs/flag-2027-nb-163i-rfsfxfvb-eval` | e163i_fvb | yes |  | a_fvbind |
 | `notebooks/thanhhuyen11/flag-2027-nb-192-fvbx3` | run_output | `04_run_outputs/flag-2027-nb-192-fvbx3` | t192_fvbx | yes | `fvbx_out/eval/index_gender_Bangla.txt` `997806bbce4ccbf0…` | e163i_fvb, t163p_fvb |
@@ -129,6 +131,7 @@ Inputs taken as stored copies in every mode are listed by `python runner/ffrun.p
 | `notebooks/thanhtruc02/flag-2027-nb-154-ct02-g1-f5` | run_output | `04_run_outputs/flag-2027-nb-154-ct02-g1-f5` | t154_g1_f5 | yes |  | gather_g1 |
 | `notebooks/ff/a_factor` | score | - | a_factor | yes | `posteval_FACTOR_ENFUSE_c5rl.zip` `9cf5bbe4e3af1418…` | final_blend |
 | `notebooks/ff/a_fvbind` | score | - | a_fvbind | yes | `posteval_FVBIND_ENFUSE_fvb.zip` `bb0e0175e9e94481…` | final_blend |
+| `notebooks/ff/a_uprime` | score | - | a_uprime | yes | `submission_U_eval.zip` `c07002f4cf0d9e78…` |  |
 | `notebooks/ff/dp_extract_eval` | score | `05_scores/dp_eval_feats` | dp_extract_eval | yes |  | dp_score, dp_train |
 | `notebooks/ff/dp_score` | score | `05_scores/dp` | dp_score | yes | `xjf_scores.npz (English only)` `686c1188ce2cd5c6…` | final_blend |
 | `notebooks/ff/dp_sigma` | score | `05_scores/dp_sigma` | dp_sigma | yes |  | final_blend |

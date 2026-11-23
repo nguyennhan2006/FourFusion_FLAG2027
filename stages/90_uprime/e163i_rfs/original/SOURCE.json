@@ -1,0 +1,50 @@
+{
+ "stage": "e163i_rfs",
+ "run": "ngnnguynchn/flag-2027-nb-163i-rfs-eval",
+ "exactness": "exact-pulled",
+ "kapi_runs": {
+  "file": "kaggle/kapi_runs.jsonl",
+  "line": 1444,
+  "time": "2026-11-11 15:53",
+  "account": "ngnnguynchn",
+  "gpu": true,
+  "datasets": [
+   "ngnnguynchn/flag2027-rfs-art-p",
+   "ngnnguynchn/flag2027-raw-v4-p",
+   "chnnhnnguyn/external-data-mavceleb",
+   "ngnnguynchn/flag2027-evalphase-p"
+  ],
+  "notebook_md5_pushed": "48856ed17c9feba457dee023929c705f",
+  "source": "patched temporary copy of kaggle/FLAG_163i_rfs_infer.ipynb (kaggle/rfs_eval_push.sh rfs; deleted after the push)"
+ },
+ "files": [
+  {
+   "path": "e163i_rfs/original/flag-2027-nb-163i-rfs-eval.ipynb",
+   "bytes": 85489,
+   "sha256": "8340a6be87bcfc1c45acedb9a54ad3f84c7e80f86546228be615939610937dfa",
+   "md5": "a31d15497b7e30f6f2e3d8ca697ff74c",
+   "role": "exact executed notebook (Kaggle-pulled copy of the run; the only push of this kernel)"
+  },
+  {
+   "path": "e163i_rfs/original/flag-2027-nb-163i-rfs-eval.log",
+   "bytes": 13188,
+   "sha256": "e4d250d684bbc0dbb33898f8a1be140f7aded9c5939d9ba937b9cc7c9ed780bb",
+   "md5": "c5b61b5d0ef53e6098741604df8116dd",
+   "role": "Kaggle log of the run (kernels output, verbatim)"
+  },
+  {
+   "path": "e163i_rfs/original/kernel-metadata.json",
+   "bytes": 792,
+   "sha256": "03d74be05f8e89c8f31678722db1886255f0f2d90bf3eb5325efcea40ae6752b",
+   "md5": "e007bab4c4f07432941c3bdde6138679",
+   "role": "kernel-metadata.json as pulled from Kaggle"
+  },
+  {
+   "path": "e163i_rfs/original/OUTPUTS.sha256",
+   "bytes": 439,
+   "sha256": "bb0ff281e87b8fedeebba41b1eab48b55f06ae1f9afe7b2453af134b0a3d7f91",
+   "md5": "a5387330a2ec16c4c5152c83beecec13",
+   "role": "saved output hashes (evidence)"
+  }
+ ]
+}

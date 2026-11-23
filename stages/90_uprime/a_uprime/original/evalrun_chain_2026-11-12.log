@@ -1,0 +1,51 @@
+11-12 00:41 push 112f0sx: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/thanhhuyen11/flag-2027-nb-112f0sx-eval
+11-12 00:52 push 112f1sx: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/thanhhuyen11/flag-2027-nb-112f1sx-eval
+11-12 01:02 F1s' zip: submission_cleantune01_F1_CA_eval.zip -> Experiment/EVALPATH-U/eval_out/f1s_eval.zip
+    112f1sx log: ,{"stream_name":"stdout","time":133.669141224,"data":"[audit] A0 PASSED\n"}
+11-12 01:03 50cc checks: "level0_half_file_max_abs_diff": 4.76837158203125e-07
+"level0_half_file_max_abs_diff": 4.76837158203125e-07
+"level0_half_file_max_abs_diff": 4.76837158203125e-07
+"level0_half_file_max_abs_diff": 4.76837158203125e-07
+"level0_half_file_max_abs_diff": 7.152557373046875e-07
+"level0_half_file_max_abs_diff": 0.0
+"level0_half_file_max_abs_diff": 4.76837158203125e-07
+"level0_half_file_max_abs_diff": 4.76837158203125e-07
+    == F1s zip
+    gender/sub_score_v4_Bangla_unheard.txt: pairs 716/716 finite True sd 1.833
+    gender/sub_score_v4_English_heard.txt: pairs 416/416 finite True sd 1.505
+    no_gender/sub_score_v4_Bangla_unheard.txt: pairs 802/802 finite True sd 2.598
+    no_gender/sub_score_v4_English_heard.txt: pairs 392/392 finite True sd 2.407
+    OK
+    == RFS zip
+    gender/sub_score_v4_Bangla_unheard.txt: pairs 716/716 finite True sd 1.600
+    gender/sub_score_v4_English_heard.txt: pairs 416/416 finite True sd 1.295
+    no_gender/sub_score_v4_Bangla_unheard.txt: pairs 802/802 finite True sd 2.988
+    no_gender/sub_score_v4_English_heard.txt: pairs 392/392 finite True sd 2.972
+    OK
+    no_gender/sub_score_v4_English_heard.txt 392
+    no_gender/sub_score_v4_Bangla_unheard.txt 802
+    gender/sub_score_v4_English_heard.txt 416
+    gender/sub_score_v4_Bangla_unheard.txt 716
+    wrote Experiment\EVALPATH-U\eval_out\submission_U_eval.zip
+    == U zip
+    gender/sub_score_v4_Bangla_unheard.txt: pairs 716/716 finite True sd 3.272
+    gender/sub_score_v4_English_heard.txt: pairs 416/416 finite True sd 2.624
+    no_gender/sub_score_v4_Bangla_unheard.txt: pairs 802/802 finite True sd 5.427
+    no_gender/sub_score_v4_English_heard.txt: pairs 392/392 finite True sd 5.214
+    OK
+    c07002f4cf0d9e78
+11-12 01:03 U' eval zip: Experiment/EVALPATH-U/eval_out/submission_U_eval.zip, OK lines 3/3
+    gender/sub_score_v4_Bangla_unheard.txt: pairs 716/716 finite True sd 4.749
+    gender/sub_score_v4_English_heard.txt: pairs 416/416 finite True sd 3.889
+    no_gender/sub_score_v4_Bangla_unheard.txt: pairs 802/802 finite True sd 8.368
+    no_gender/sub_score_v4_English_heard.txt: pairs 392/392 finite True sd 8.259
+    OK
+    d03840f2089941fe
+    ######## sanity: Spearman per file (dev: RFSG~RFS 0.85-0.94, RFSG~F1s' 0.69-0.85; near 0 or negative = row order broken, do not submit)
+    gender/sub_score_v4_Bangla_unheard.txt: RFSG~RFS 0.880  RFSG~F1s' 0.705  RFS~F1s' 0.802
+    gender/sub_score_v4_English_heard.txt: RFSG~RFS 0.823  RFSG~F1s' 0.701  RFS~F1s' 0.761
+    no_gender/sub_score_v4_Bangla_unheard.txt: RFSG~RFS 0.924  RFSG~F1s' 0.825  RFS~F1s' 0.889
+    no_gender/sub_score_v4_English_heard.txt: RFSG~RFS 0.925  RFSG~F1s' 0.841  RFS~F1s' 0.886
+    ALL OK: Experiment/EVALPATH-U/eval_out/objfam/submission_US_eval.zip Experiment/EVALPATH-U/eval_out/objfam/submission_U4_eval.zip
+11-12 01:03 US / U4: ALL OK: Experiment/EVALPATH-U/eval_out/objfam/submission_US_eval.zip Experiment/EVALPATH-U/eval_out/objfam/submission_U4_eval.zip (Experiment/EVALPATH-U/eval_out/objfam)
+11-12 01:03 evalrun chain end: G 50cc=1 47rs=1 65xbs=1 65xcs=1, 112f0sx 1, 112f1sx 1, zips F1s 1 RFS 1 RFSG 1, U' 1, US/U4 1

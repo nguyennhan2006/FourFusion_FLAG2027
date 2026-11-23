@@ -1,0 +1,191 @@
+{
+ "id": "t163p_rfs",
+ "group": "90_uprime",
+ "title": "RFS artifact (RFS_MODE=P): 3-seed QV-Whisper projector, gender probes, ImageBind centring constants, 4-stream / CA fusers; copies the ORIGINAL LoRA C1 -> datasets/ngnnguynchn/flag2027-rfs-art-p (member RFS of submission 1048977, U′)",
+ "kind": "train",
+ "role_in_1354": "U′ only",
+ "role_in_uprime": "score",
+ "optional": false,
+ "compute": {
+  "device": "gpu",
+  "gpus": 2,
+  "minutes_original": 8,
+  "internet": true,
+  "secrets": [],
+  "gpus_note": "Kaggle accelerator NvidiaTeslaT4 = T4 x2 (log 'mode P smoke False cuda True gpus 2'); the code uses one device, one T4 is enough"
+ },
+ "origin": {
+  "run": "ngnnguynchn/flag-2027-nb-163-rfs-p",
+  "exactness": "exact-pulled",
+  "source_file": "kaggle kernels pull ngnnguynchn/flag-2027-nb-163-rfs-p (22/11/2026)",
+  "notebook_md5": "3f3ce842a2070c75247a15a8e06b324d",
+  "notebook_sha256": "b6c3dc2807fe3bed15b620869117225561b408c5f1f0120e47827e6c60341409",
+  "kapi_runs": {
+   "line": 1330,
+   "time": "2026-11-04 02:16",
+   "notebook_md5_pushed": "90b8813022413783e37e6742ad547721",
+   "is_last_push_of_kernel": true
+  },
+  "builder": "kaggle/build_flag163.py (RFS_MODE=P); pushed by kaggle/rfs_chain.sh with RFS_SKIP_L=1 (the LoRA C1 of the L run onnhqunhh/flag-2027-nb-163-rfs-l is kept)",
+  "original_notebook": "original/flag-2027-nb-163-rfs-p.redacted.ipynb",
+  "log": "original/flag-2027-nb-163-rfs-p.log",
+  "kernel_metadata": "original/kernel-metadata.json",
+  "run_time": "start 2026-11-03 19:16:44 UTC (= 04/11 02:16 UTC+7), 470 s",
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01"
+ },
+ "inputs": [
+  {
+   "artifact": "datasets/ngnnguynchn/flag2027-lid-strict-p",
+   "use": "strict Bengali exclusion list (lid_strict.json) applied to every external voice"
+  },
+  {
+   "artifact": "datasets/ngnnguynchn/flag2027-rfs-bundle-p",
+   "use": "RFS bundle of stage t163b (ext.npz, v4.npz): the 04/11 02:10 build, the only one after the label-column fix; the same bundle that t163p_c5rl read on 13/11"
+  },
+  {
+   "artifact": "datasets/onnhqunhh/flag2027-rfs-lora-p",
+   "resolve": "saved_only",
+   "use": "ORIGINAL LoRA C1 (lora_C1.pt b97372e3..., v4_extra.npz): always the saved copy FF_DATA/03_checkpoints/rfs_lora_c1_original (or the attached Kaggle dataset), never a re-train of t163l_orig (40_R_family/README.md 'LoRA C1 policy')"
+  }
+ ],
+ "outputs": {
+  "kernel": "notebooks/ngnnguynchn/flag-2027-nb-163-rfs-p",
+  "exports": {
+   "datasets/ngnnguynchn/flag2027-rfs-art-p": "rfs_art"
+  }
+ },
+ "env": {},
+ "run_params_cell0": {
+  "RFS_MODE": "P",
+  "RFS_UPLOAD": "ngnnguynchn/flag2027-rfs-art-p"
+ },
+ "smoke_env": {
+  "FLAG_SMOKE": "1"
+ },
+ "patches": [
+  {
+   "old": "os.environ['RFS_UPLOAD'] = 'ngnnguynchn/flag2027-rfs-art-p'",
+   "new": "# FF: upload disabled, the output folder becomes a runner artifact (CHANGES.md). Original: os.environ['RFS_UPLOAD'] = 'ngnnguynchn/flag2027-rfs-art-p'",
+   "count": 1,
+   "why": "the original run uploaded its output folder to the Kaggle dataset ngnnguynchn/flag2027-rfs-art-p with kagglehub; here the runner keeps it as an artifact (cell 'upload' then sees RFS_UPLOAD unset and skips)",
+   "type": "upload",
+   "effect_on_numbers": "none",
+   "cell": 0,
+   "line_in_cell": 4
+  },
+  {
+   "old": "(\"train/gender.csv\", \"FF-REDACTED:organisers-file:meta_file_train_set.csv:560-bytes:sha256=fd7991a3353b9f90b2120b8d79fdf50ebaef6438c2e128be162ffbbf6d29c030\"), ",
+   "new": "",
+   "count": 1,
+   "why": "the embedded copy of the organisers' meta_file_train_set.csv is not distributed with the repo (user rule 6); its entry is removed from the embedded-file loop (the literal was already replaced by a placeholder in original/*.redacted.ipynb, see SOURCE.json)",
+   "type": "redaction",
+   "effect_on_numbers": "none",
+   "cell": 2,
+   "line_in_cell": 7
+  },
+  {
+   "old": "    p = CODE / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(gzip.decompress(base64.b64decode(blob)))\n",
+   "new": "    p = CODE / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(gzip.decompress(base64.b64decode(blob)))\nif MODE == \"B\":   # FF redaction (CHANGES.md): train/gender.csv was an embedded copy of the organisers' meta_file_train_set.csv; the same bytes come from the raw-v4 input (only assemble.py, RFS_MODE=B, reads the file)\n    _ff_g = [q for q in sorted(Path(\"/kaggle/input\").rglob(\"meta_file_train_set.csv\")) if __import__(\"hashlib\").sha256(q.read_bytes()).hexdigest() == \"fd7991a3353b9f90b2120b8d79fdf50ebaef6438c2e128be162ffbbf6d29c030\"]\n    assert _ff_g, \"the organisers' meta_file_train_set.csv (sha256 fd7991a3...) was not found under /kaggle/input (dataset ngnnguynchn/flag2027-raw-v4-p)\"\n    (CODE / \"train\" / \"gender.csv\").write_bytes(_ff_g[0].read_bytes()); print(\"FF: train/gender.csv <-\", _ff_g[0], flush=True)\n",
+   "count": 1,
+   "why": "puts back train/gender.csv in RFS_MODE=B from the organisers' file itself (sha256 asserted = the embedded copy), so assemble.py reads the same 560 bytes; in modes L / P / LAB no code reads train/gender.csv (checked in every embedded rfs_train.py version), so nothing is written",
+   "type": "redaction",
+   "effect_on_numbers": "none",
+   "cell": 2,
+   "line_in_cell": 8
+  },
+  {
+   "old": "    torch.save({\"params\": [torch.zeros(2)]}, WORK / \"lora_C1.pt\")          # smoke: lora gia (luot L that chay tren Kaggle GPU)\n",
+   "new": "    _ff_c1 = find_all(\"lora_C1.pt\")   # FF variant guard (CHANGES.md): in smoke mode too, use the mounted ORIGINAL LoRA C1 (modes P / LAB only copy this file), so no stand-in lora_C1.pt reaches the artifact\n    if _ff_c1: shutil.copy(_ff_c1[0], WORK / \"lora_C1.pt\")\n    else: torch.save({\"params\": [torch.zeros(2)]}, WORK / \"lora_C1.pt\")          # smoke: lora gia (luot L that chay tren Kaggle GPU)\n",
+   "count": 1,
+   "type": "variant",
+   "effect_on_numbers": "none (FLAG_SMOKE=1 path only; a real run never reaches this branch)",
+   "why": "with FLAG_SMOKE=1 the original code writes a stand-in lora_C1.pt ({'params': [zeros(2)]}) that modes P / LAB copy into the output (rfs_art/ or work/); the runner's variant check (configs/variant_1354.json file_checks, every lora_C1.pt of every output = b97372e3...) then stopped every smoke run with VariantError. In modes P / LAB the file is only copied (stage_release: shutil.copy + sha256 in the manifest), never loaded, so copying the mounted original C1 (always present: input resolve saved_only + variant.require_files) changes nothing else in smoke",
+   "cell": 3,
+   "line_in_cell": 19
+  }
+ ],
+ "drop_cells": [],
+ "neutralize_upload": [
+  "RFS_UPLOAD"
+ ],
+ "pip_policy": "original",
+ "pip_calls": [],
+ "variant": {
+  "lora_c1": "original",
+  "require_files": [
+   {
+    "artifact": "datasets/onnhqunhh/flag2027-rfs-lora-p",
+    "file": "lora_C1.pt",
+    "sha256": "b97372e3504a131d0a969e478a855868095c67db4b3c0c133ef770c00e40991c"
+   }
+  ]
+ },
+ "forbidden_inputs": [
+  "datasets/ngnnguynchn/flag2027-rfs-lorafix1-p",
+  "datasets/ngnnguynchn/flag2027-c1fix-lora-p",
+  "datasets/ngnnguynchn/flag2027-c1fix-rfx-art-p",
+  "datasets/ngnnguynchn/flag2027-rfsc4lf-art-p",
+  "datasets/ngnnguynchn/flag2027-rf092-dev-emb-p"
+ ],
+ "post_checks": [],
+ "skip_with": [
+  "03_checkpoints/rfs_art"
+ ],
+ "verify": [
+  {
+   "file": "rfs_art/lora_C1.pt",
+   "bytes": 1782355,
+   "sha256": "b97372e3504a131d0a969e478a855868095c67db4b3c0c133ef770c00e40991c",
+   "check": "exact",
+   "note": "byte copy of the attached LoRA C1 (stage_release): must be the ORIGINAL C1; holds in every mode (input resolve saved_only + require_files; smoke: patch 'variant')"
+  },
+  {
+   "file": "rfs_art/split.json",
+   "bytes": 1919,
+   "sha256": "97be1d64b930ec1581b63dbf1386ec74a2fab55a7023b0875b5a5afd8f052bc0",
+   "check": "info",
+   "note": "seed 20261103 person split (same file as t163p_c5rl)"
+  },
+  {
+   "file": "rfs_art/projector_Q.pt",
+   "bytes": 23310355,
+   "sha256": "b0218d3f9f657427acf833c140fdec0f7b355347a3d41c53a32dc4ab7db1872e",
+   "check": "info",
+   "note": "GPU training: a rerun is not bit-identical; the saved file is the artifact used by 1048977"
+  },
+  {
+   "file": "rfs_art/final_params.npz",
+   "bytes": 4282194,
+   "sha256": "fef9c75354dcab47eb38345be715ae637cb138df0fbd30439883b30fc82e088a",
+   "check": "info",
+   "note": "gender probes, centring constants, age map, fusers"
+  },
+  {
+   "file": "rfs_art/manifest_final.json",
+   "bytes": 2657,
+   "sha256": "5b99ea48978ee0b45e2ba12e78aefb954fb275bdc3d0ed9fde17dd1405cf53fd",
+   "check": "info",
+   "note": "lists the sha256 of final_params / lora_C1 / projector_Q (checked by the inference notebook)"
+  },
+  {
+   "file": "rfs_art/fuse_report.json",
+   "bytes": 730,
+   "sha256": "859a0312fc3b6b2f7746464b7279bc5375c3fcc7174885eea0cfd625977581c2",
+   "check": "info",
+   "note": "OOF EER of the fusers: {\"oof_eer\": {\"gender\": {\"t3\": 24.066666666666663, \"fused\": 23.586666666666666}, \"no_gender\": {\"t3\": 15.77666666666666, \"fused\": 14.713333333333335}}, \"reserve_eer\": {\"gender\": {\"mean\": 23.626666666666672, \"per_projector\": [23.88333333333333, 23.100000000000005, 23.366666666666667, 24.48333333333334,"
+  }
+ ],
+ "stage_ipy_sha256": "a64185d2c87d698fe7d6b58e6ebac213b3f77fa3c3d0eb168e7b65e28ff0f29a",
+ "stage_ipy_bytes": 51078,
+ "stage_ipy_cells": 6,
+ "rebuild": "python stages/90_uprime/_tools/check_uprime.py  (code cells of origin.original_notebook, CRLF -> LF, patches in order, joined by '\\n# <<<FF-CELL>>>\\n')",
+ "notes": [
+  "Same notebook family as t163p_c5rl (FLAG_163_rfs, RFS_MODE=P) without the FACTOR-01 extra blocks (no RFS_CFG): the RFS of U′ is RFX minus f_c5s / v_rl. The decoded rfs_train.py (98aa07ae...) is the file of t163l_orig, older than the c5rl version (no _xload), so no RFS_XDIRS patch is needed.",
+  "Original run: ngnnguynchn/flag-2027-nb-163-rfs-p, GPU, 2026-11-03 19:16:44 UTC, 470 s, log 'selfcheck OK ... {gender: 0.0, no_gender: 0.0}' and 'P done [436s]'. Saved artifact: Kaggle dataset ngnnguynchn/flag2027-rfs-art-p (6 files, OUTPUTS.sha256), FF_DATA/03_checkpoints/rfs_art.",
+  "manifest_final.json field 'declared' and the markdown cell describe the intended LoRA data (cleaned VoxCeleb2 + MAV clips); the C1 actually used is the original one trained on 210 MAV-Celeb v1 clips of 70 persons (docs/COMPLIANCE_NOTES.md section 6)."
+ ],
+ "runner_requirements": {
+  "literal_kaggle_input": false,
+  "why": "every /kaggle/input use is in the stage text (rewritten by the runner) or passed to rfs_train.py as an argument; the decoded rfs_train.py (98aa07ae) and assemble.py contain no /kaggle path (grep, as for t163l_orig); flag_final_core_092.py mentions /kaggle/input in a docstring only"
+ }
+}

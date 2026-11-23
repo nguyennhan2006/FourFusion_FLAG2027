@@ -1,0 +1,69 @@
+{
+ "stage": "t163p_rfs",
+ "run": "ngnnguynchn/flag-2027-nb-163-rfs-p",
+ "kapi_runs": {
+  "file": "kaggle/kapi_runs.jsonl",
+  "line": 1330,
+  "time": "2026-11-04 02:16",
+  "account": "ngnnguynchn",
+  "source": "kaggle/FLAG_163_rfs.ipynb",
+  "gpu": true,
+  "datasets": [
+   "ngnnguynchn/flag2027-rfs-bundle-p",
+   "ngnnguynchn/flag2027-lid-strict-p",
+   "onnhqunhh/flag2027-rfs-lora-p"
+  ],
+  "notebook_md5_pushed": "90b8813022413783e37e6742ad547721",
+  "earlier_push": "line 1320 (2026-11-04 01:48, md5 688f961e4d8a07fc5883a79aa2c4e471): ended ERROR (bundle v4 voice column 1 985 wide), replaced by the 02:16 push after the bundle was rebuilt (t163b, 02:10); Kaggle keeps only the latest version"
+ },
+ "files": [
+  {
+   "path": "t163p_rfs/original/flag-2027-nb-163-rfs-p.redacted.ipynb",
+   "bytes": 51590,
+   "sha256": "db2a7a658b283014e0cae7f200d02153f190274c93a45e20f96ad8e52fb58aea",
+   "md5": "74dfea47c660d839d03d4fcf508e399c",
+   "role": "rebuild source of stage.ipy (redacted copy of the Kaggle-pulled notebook)",
+   "derived_from": {
+    "path": "kaggle kernels pull ngnnguynchn/flag-2027-nb-163-rfs-p (22/11/2026, latest = only kept version)",
+    "bytes": 51685,
+    "md5": "3f3ce842a2070c75247a15a8e06b324d",
+    "sha256": "b6c3dc2807fe3bed15b620869117225561b408c5f1f0120e47827e6c60341409",
+    "note": "notebook as stored by Kaggle (pulled, re-serialised), so its md5 is not the pushed md5 of kapi_runs"
+   },
+   "redactions": [
+    {
+     "cell": 2,
+     "kind": "redaction",
+     "what": "string literal of the (\"train/gender.csv\", ...) entry of the embedded-file loop",
+     "original_literal_chars": 228,
+     "original_literal_sha256": "5af7e8b8d87b0d1d4aa4f59c495150e2f305b45236466f8f31930678578e372c",
+     "decoded_bytes": 560,
+     "decoded_sha256": "fd7991a3353b9f90b2120b8d79fdf50ebaef6438c2e128be162ffbbf6d29c030",
+     "decoded_is": "organisers' file meta_file_train_set.csv (sha256 identical)",
+     "replacement": "FF-REDACTED:organisers-file:meta_file_train_set.csv:560-bytes:sha256=fd7991a3353b9f90b2120b8d79fdf50ebaef6438c2e128be162ffbbf6d29c030"
+    }
+   ]
+  },
+  {
+   "path": "t163p_rfs/original/flag-2027-nb-163-rfs-p.log",
+   "bytes": 35300,
+   "sha256": "72c4d4dcd77b9edaf0e4d5be79743f28c6376726a2f8546ed3c5311f2ae85423",
+   "md5": "d51022d635f7899c8a60cac3f9f8e92b",
+   "role": "log of the original Kaggle run (kernels output, verbatim)"
+  },
+  {
+   "path": "t163p_rfs/original/kernel-metadata.json",
+   "bytes": 741,
+   "sha256": "3aac1b5f62850bf94d82e322733d94841cbd0040c96b5ad03899f864bb4e66ce",
+   "md5": "8a3fc275201db886b7d8d77f14689f3d",
+   "role": "kernel-metadata.json as pulled from Kaggle (dataset_sources, machine_shape, docker_image of the run)"
+  },
+  {
+   "path": "t163p_rfs/original/OUTPUTS.sha256",
+   "bytes": 827,
+   "sha256": "c33377af9512edc2bd7e3003f2f53a76a26a6210e351ea7c15880afdfcf77f1f",
+   "md5": "061c79f80dce9fd72740cc5a43578ae7",
+   "role": "saved output hashes (evidence)"
+  }
+ ]
+}

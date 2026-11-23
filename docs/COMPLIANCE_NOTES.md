@@ -84,8 +84,9 @@ the following risk and history (text of `stages/70_dp/dp_train/CHANGES.md`, "Com
 5. **Submission order.** `xjf_r10.zip` was submitted first: its two scale constants, 5.8 / 2.9, had been read off the score scale of
    the test files, which the rules do not allow. It scored 13.54 (16/11 10:31, CodaBench 1054532). The constants were then replaced by
    values measured on held-out train persons (5.0983 / 3.8376); `xjf_r10_trsig.zip` was built (11:08) and submitted (12:02, CodaBench
-   1054704, the displayed submission) and also scored 13.54 on average. The team made ten Evaluation submissions in all; choosing among
-   them with Evaluation scores runs against FAQ question 11.
+   1054704, the displayed submission) and also scored 13.54 on average. The team made 19 Evaluation submissions from the team
+   account `minhnhien2811`, plus one made by mistake from a team member's personal account (`24521233`, 18.97, reported to the
+   organisers on 13/11); choosing among them with Evaluation scores runs against FAQ question 11.
 
 ## 6. LoRA C1: the true training statement
 
@@ -105,6 +106,26 @@ VoxCeleb2 + MAV clips") is wrong for this variant; the statement above is the tr
 
 AVSpeech and LRS3 are **not** used by the 13.54 chain (team rule of 28/10; the G3 quality layer was rebuilt without them, stage
 `l_dqual_g3`).
+
+## 9. Second system U′ (submission 1048977, Evaluation 18.50)
+
+U′ = F1s′ + RFS (`stages/90_uprime/`) was fixed on 05/11/2026, before the Evaluation phase, and its zip was built and frozen on 12/11
+before any Evaluation score of it existed; it was not changed afterwards. It shares the F1s′ stages with 13.54 and does not contain the
+recognition projector (§5), FVBIND or the FACTOR-01 blocks. Points that apply to it:
+
+1. **Identity-overlap list** (§4): part of F1s′, so also part of U′.
+2. **LoRA C1** (§6): RFS uses the same original C1 (210 MAV-Celeb v1 clips of 70 persons).
+3. **Origin of the bridge-head recipe:** the XALL bridge `s007_xall.pt` of F1s′ follows the "s007" recipe, which was chosen per cell in
+   September, before the organisers' clarification of 30/09, with pseudo-labels on the development files (FUSE-01 / SEL-01b). The head
+   in U′ was retrained on train / filtered external data (CLEANCOMP-01, stage `t164f`) and the F1s′ fuser refitted on internal
+   validation (`e112f1sx`), but the recipe choice itself came from development-set information (`stages/50_eval/e50cc/CHANGES.md`).
+4. **Progress-board use:** systems were chosen on the progress board, one probe per candidate with a reading rule written before the
+   probe (for example F1s′ + RFS over F1s′ alone). Two design choices of the RFS recipe were made by a teammate after progress-board
+   probes.
+5. **Evaluation scores:** none was used for U′. One of its members (RFS alone, submission 1047771, 19.97) was scored the day before U′
+   was submitted; the composition of U′ had already been fixed.
+6. **Normalisation:** every stream normalised against training anchor identities (`rel`, `relg`, `t3_relg`) was removed on 05/11
+   (`NOREL=1`); U′ contains none, and no CSLS.
 
 ## 8. What stays outside this repository
 

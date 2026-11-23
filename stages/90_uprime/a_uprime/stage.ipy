@@ -1,0 +1,156 @@
+print("[cell] a_uprime 1/3: the two input files (outputs of e112f1sx, e163i_rfs)", flush=True)
+# New code of the FourFusion reproduction repository (stage a_uprime). It replays the CPU step that ran on the team machine on
+# 12/11/2026 01:03 (UTC+7), kaggle/evalrun_chain.sh lane Z: U' = F1s' + RFS (make_eval_zip.sh -> XTEAM-03/run.py, sum of the two
+# -logit scores, 1 : 1), the zip submitted as CodaBench submission 1048977 (Evaluation 18.50). The scripts in <stage>/tree/ are byte
+# copies of the files that ran; they are run, unmodified, inside a copy of the original repository layout under
+# /kaggle/working/tree. Nothing outside /kaggle/working is written.
+import os, sys, json, shutil, hashlib, subprocess, zipfile
+from pathlib import Path
+
+IN, WORK = Path("/kaggle/input"), Path("/kaggle/working")
+SD = Path(os.environ.get("FF_STAGE_DIR") or Path(os.environ.get("FF_REPO", ".")) / "stages/90_uprime/a_uprime")
+assert (SD / "tree/Experiment/XTEAM-03/run.py").is_file(), f"stage folder with tree/ not found at {SD}: set FF_STAGE_DIR (or FF_REPO)"
+MODE, SMOKE = os.environ.get("FF_MODE", ""), os.environ.get("FF_SMOKE", "0") == "1"
+STRICT = MODE == "assemble" or os.environ.get("FF_STRICT") == "1"   # inputs = the saved outputs -> every member must be byte-identical
+K = {"112f1sx": IN / "notebooks/thanhhuyen11/flag-2027-nb-112f1sx-eval",
+     "163i_rfs": IN / "notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval"}
+NEED = {   # flat name (FF_DATA/05_scores, DESIGN 5.3) -> (kernel, path inside the output of the original run)
+    "f1s_eval.zip": ("112f1sx", "e2e_out/submission_cleantune01_F1_CA_eval.zip"),
+    "rfs_eval.zip": ("163i_rfs", "FLAG_RF_E2E/submission.zip"),
+}
+SAVED = {  # sha256 of the two files the 12/11 step read (Experiment/EVALPATH-U/eval_out/ on the team machine)
+    "f1s_eval.zip": "1b43b14ff763bd0eac72fea505e4cfd4ff98bc41d87d49baecdfd613525a6962",
+    "rfs_eval.zip": "eee9be58fd0321bc8e6b055fe6641e3ac86e7a886a57464c80ce236836e6a92d",
+}
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def score_dirs():
+    """FF_DATA/05_scores of every FF_DATA root (os.pathsep-separated list), then FF_SCORES, then <repo>/assembly/inputs (same lookup
+    order as a_factor)."""
+    roots = [Path(r) / "05_scores" for r in os.environ.get("FF_DATA", "").split(os.pathsep) if r]
+    roots += [Path(os.environ["FF_SCORES"])] if os.environ.get("FF_SCORES") else []
+    return roots + [SD.resolve().parents[2] / "assembly" / "inputs"]
+
+
+def locate(flat, kern, rel):
+    p = K[kern] / rel
+    if p.is_file():
+        return p, f"output of {K[kern].name}"
+    hits = sorted(q for q in IN.rglob(flat) if q.is_file()) if IN.is_dir() else []
+    if len(hits) == 1:
+        return hits[0], "attached file"
+    assert len(hits) < 2, f"{flat}: {len(hits)} candidates under the inputs: {hits}"
+    for d in score_dirs():
+        if (d / flat).is_file():
+            return d / flat, f"{d}"
+    raise FileNotFoundError(f"{flat}: not in {K[kern]}/{rel}, not attached, not in FF_DATA/05_scores, FF_SCORES or assembly/inputs")
+
+
+SRC, REPORT = {}, {"stage": "a_uprime", "mode": MODE, "smoke": SMOKE, "strict": STRICT, "inputs": {}}
+for flat, (kern, rel) in NEED.items():
+    SRC[flat], how = locate(flat, kern, rel)
+    h = sha256(SRC[flat])
+    REPORT["inputs"][flat] = {"path": str(SRC[flat]), "from": how, "sha256": h, "saved_12_11": h == SAVED[flat]}
+    print(f"  {flat:14s} {h[:16]} {'= saved file of 12/11' if h == SAVED[flat] else 'differs from the saved file of 12/11'}  <- {how}", flush=True)
+if STRICT:
+    bad = [f for f, r in REPORT["inputs"].items() if not r["saved_12_11"]]
+    assert not bad, f"FF_MODE=assemble needs the saved inputs of 12/11; these differ: {bad}"
+# <<<FF-CELL>>>
+print("[cell] a_uprime 2/3: U' zip = F1s' + RFS (make_eval_zip.sh -> XTEAM-03/run.py), as run on 12/11", flush=True)
+TREE = WORK / "tree"
+shutil.rmtree(TREE, ignore_errors=True)
+shutil.copytree(SD / "tree", TREE)                   # Experiment/EVALPATH-U/{make_eval_zip.sh,check_eval_zip.py}, Experiment/XTEAM-03/run.py
+EO = "Experiment/EVALPATH-U/eval_out"                # kaggle/evalrun_chain.sh: O=Experiment/EVALPATH-U/eval_out
+for flat in NEED:
+    (TREE / EO).mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SRC[flat], TREE / EO / flat)     # the chain downloaded both zips to exactly these names
+for p in sorted(q for q in TREE.rglob("*") if q.is_file()):
+    print(f"  {sha256(p)[:16]}  {p.relative_to(TREE).as_posix()}", flush=True)
+CNT = ("no_gender/sub_score_v4_English_heard.txt=392,no_gender/sub_score_v4_Bangla_unheard.txt=802,"
+       "gender/sub_score_v4_English_heard.txt=416,gender/sub_score_v4_Bangla_unheard.txt=716")      # kaggle/evalrun_chain.sh line 16
+ZU = "submission_U_eval.zip"
+DROP = ("XT_W",)                                     # 12/11: XT_W did not exist yet (added 15/11, unset = 1 : 1)
+ENV = {k: v for k, v in os.environ.items() if k not in DROP}
+ENV.update(PATH=os.path.dirname(sys.executable) + os.pathsep + ENV.get("PATH", ""), PYTHONIOENCODING="utf-8")
+CA = [] if SMOKE else ["--counts", CNT]              # smoke runs of the upstream stages hold fewer pairs: no count check then
+
+
+def find_bash():
+    """FF_BASH, else (Windows) Git Bash next to git, else 'bash' (Linux / Kaggle / Docker). On Windows the 'bash' found first is
+    often the WSL launcher, which cannot run a script in this folder."""
+    if os.environ.get("FF_BASH"):
+        return os.environ["FF_BASH"]
+    if os.name == "nt" and shutil.which("git"):
+        hit = next((q / "bin/bash.exe" for q in Path(shutil.which("git")).resolve().parents if (q / "bin/bash.exe").is_file()), None)
+        if hit:
+            return str(hit)
+    return "bash"
+
+
+def sh(cmd, env=None):
+    print("  $", " ".join(cmd), flush=True)
+    log = WORK / "a_uprime_sh.log"           # a real file, not a pipe: make_eval_zip.sh runs `tee /dev/stderr`, which Git Bash on
+    with open(log, "wb") as f:               # Windows cannot open when stderr is a pipe
+        r = subprocess.run(cmd, cwd=TREE, env=env or ENV, stdout=f, stderr=subprocess.STDOUT)
+    out = log.read_text(encoding="utf-8", errors="replace")
+    print("\n".join("    " + l for l in out.splitlines()), flush=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"failed with code {r.returncode}: {' '.join(cmd)}")
+    return out
+
+
+# = kaggle/evalrun_chain.sh lane Z (line 63): bash Experiment/EVALPATH-U/make_eval_zip.sh "$O/f1s_eval.zip" "$O/rfs_eval.zip" "$O/submission_U_eval.zip" eval --counts "$CNT"
+_ = sh([find_bash(), "Experiment/EVALPATH-U/make_eval_zip.sh", f"{EO}/f1s_eval.zip", f"{EO}/rfs_eval.zip", f"{EO}/{ZU}", "eval", *CA])
+# <<<FF-CELL>>>
+print("[cell] a_uprime 3/3: member sha256 against submission 1048977, outputs", flush=True)
+EXPECT = {  # members of submission_U_eval.zip (sha256 c07002f4cf0d9e78...), CodaBench submission 1048977, Evaluation 18.50
+    "no_gender/sub_score_v4_English_heard.txt": "3de49f9863c0b408be997b3ed3c9b5f525cfcf2216e20c1faae10ffdea403560",
+    "no_gender/sub_score_v4_Bangla_unheard.txt": "862fb7b0c7631b90261e269dee08f646cc7babfa5aa9f68f4bc3343c368eaf20",
+    "gender/sub_score_v4_English_heard.txt": "fd3610e82f83551b3c737a44baba2e8079eaf5a40eb69d1ace517565ed558e0c",
+    "gender/sub_score_v4_Bangla_unheard.txt": "d8512693a491397f4922be860b33e6107fa1920d82fff233caf31d139f1af0e8",
+}
+
+
+def members(p):
+    with zipfile.ZipFile(p) as z:
+        return {n: z.read(n) for n in z.namelist()}
+
+
+def find_ref(name):
+    """The submitted zip if attached / in FF_DATA/05_scores / FF_REF_DIR (optional; only for the Spearman report of re-runs)."""
+    cands = [q for k in range(1, 7) for q in sorted(IN.glob("/".join(["*"] * k) + "/" + name))] if IN.is_dir() else []
+    cands += [d / name for d in score_dirs()] + ([Path(os.environ["FF_REF_DIR"]) / name] if os.environ.get("FF_REF_DIR") else [])
+    return next((q for q in cands if q.is_file()), None)
+
+
+got = members(TREE / EO / ZU)
+same = {n: hashlib.sha256(got.get(n, b"")).hexdigest() == h for n, h in EXPECT.items()}
+rec = {"sha256_zip": sha256(TREE / EO / ZU), "members_identical_to_1048977": same, "member_order": list(got)}
+print(f"  {ZU}: zip sha256 {rec['sha256_zip'][:16]} (zip bytes hold the build time); members identical to submission 1048977: {same}", flush=True)
+ref = find_ref(ZU)
+if ref is not None and not all(same.values()):
+    import io
+    import pandas as pd
+    rz = members(ref); rec["vs_reference"] = {}
+    for n in EXPECT:
+        a = pd.read_csv(io.BytesIO(got[n]), sep=" ", header=None, names=["pid", "s"], dtype={"pid": str}).set_index("pid").s
+        b = pd.read_csv(io.BytesIO(rz[n]), sep=" ", header=None, names=["pid", "s"], dtype={"pid": str}).set_index("pid").s.reindex(a.index)
+        rec["vs_reference"][n] = {"spearman": round(float(a.corr(b, method="spearman")), 6), "max_abs_diff": float((a - b).abs().max())}
+    print(f"    vs {ref}: {rec['vs_reference']}", flush=True)
+REPORT["zip"] = rec
+if STRICT:
+    assert all(same.values()) and sorted(got) == sorted(EXPECT), f"{ZU}: members differ from submission 1048977: {same}"
+shutil.copy2(TREE / EO / ZU, WORK / ZU)
+(WORK / "a_uprime_report.json").write_text(json.dumps(REPORT, indent=1), encoding="utf-8")
+print("outputs:", [p.name for p in sorted(WORK.glob("*.zip"))], "-> /kaggle/working", flush=True)
+if all(same.values()):
+    print("OK: the four members equal submission 1048977 (U', Evaluation 18.50)", flush=True)
+# <<<FF-CELL>>>

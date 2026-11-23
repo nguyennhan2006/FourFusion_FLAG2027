@@ -61,6 +61,27 @@ The runner reaches the same result through the stages `a_factor`, `a_fvbind`, `d
 
 **Layout for the runner.** The runner accepts the same flat layout as this script: the ten files directly in `<FF_DATA entry>/05_scores/` (or in `assembly/inputs/`). In `FF_MODE=assemble` every assembly stage looks there itself when the runner has not mounted a saved copy of the producing run: `a_factor` and `a_fvbind` for the Evaluation score files, `dp_sigma` for `xjfdump_v4.parquet` (also under `<FF_DATA entry>/03_checkpoints/sigma_source/`), and `final_blend` for `xjf_scores.npz` (also under `<FF_DATA entry>/05_scores/dp/`). The per-run folders of `configs/data_map.json` (for example `05_scores/dp/`, `03_checkpoints/sigma_source/`) work as well; they are needed only for the runner's plan to show those inputs as available. This holds for every `FF_USE_SAVED` level. In mode (c) the stages stop unless the DP arrays, the scale constants and the stored table equal the originals.
 
+## Second system U′ (submission 1048977): `assemble_uprime.py`
+
+U′ = F1s′ + RFS (CodaBench submission 1048977, `submission_U_eval.zip`, sha256 `c07002f4cf0d9e78…`, Evaluation 18.50 = 15.31 · 13.72 ·
+24.04 · 20.95), the system fixed before the Evaluation phase. Two stored inputs, checked against `configs/expected_sha256.json`:
+
+| file | sha256 (first 16) | made by |
+|---|---|---|
+| `f1s_eval.zip` | `1b43b14ff763bd0e` | `e112f1sx` (the same file as above) |
+| `rfs_eval.zip` | `eee9be58fd0321bc` | `e163i_rfs`: RFS (pair-contrastive family without the FACTOR-01 blocks), original LoRA C1 |
+
+```
+python assembly/assemble_uprime.py                     # inputs from $FF_DATA/05_scores (each FF_DATA entry), else assembly/inputs/
+python assembly/assemble_uprime.py --inputs /path/to/05_scores --out /tmp/ff_uprime
+```
+
+The script copies the three scripts that ran on 12/11/2026 (`stages/90_uprime/a_uprime/tree/`: `make_eval_zip.sh`, `check_eval_zip.py`,
+`XTEAM-03/run.py`) into a working copy of the original layout and runs `make_eval_zip.sh` as the team chain did: both inputs checked,
+per-pair sum `(−logit RFS) + (−logit F1s′)` in F1s′ pair order with `%.8f`, output checked. Then each member is compared with the
+submitted zip. Exit code 0 and `OK: the four members of … equal submission 1048977` when all four match (verified 22/11/2026). It needs
+`bash` (on Windows: Git Bash, found next to `git`, or `FF_BASH`). The runner does the same with `FF_TARGET=a_uprime`, `FF_MODE=assemble`.
+
 ## What it does not show
 
 Mode (c) shows that the submitted numbers follow from the stored per-pair scores by the documented formulas. It does not re-compute those scores; modes (a) and (b) do, see the top-level README. The stored files come from the original runs (Kaggle notebooks and the team machine). Their provenance is recorded in each stage's `original/SOURCE.json`.

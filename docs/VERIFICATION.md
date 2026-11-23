@@ -24,9 +24,17 @@
 | mode (c): the submitted zip from the ten stored per-pair score files | `python assembly/assemble_exact.py --inputs <FF_DATA>/05_scores` | the four member files are byte-identical to `xjf_r10_trsig.zip`; with the submitted ZipInfo fields the whole zip has the submitted sha256 `b4354eaf…` |
 | DP branch retrained | stage `dp_train` on the team's CPU machine (`tools/dp_train_local.py`) | the constants and the English scores are bit-identical to the submission run; `dp_towers.pt` sha256 `b2fe1287…` |
 | DP scoring from the saved towers | stage `dp_score` | the scores of all four files are bit-identical to the submitted DP arrays |
+| second system U′ (submission 1048977), mode (c), 22/11/2026 | `python assembly/assemble_uprime.py --inputs <FF_DATA>/05_scores`; `FF_TARGET=a_uprime python runner/ffrun.py run --mode assemble` | the four member files are byte-identical to `submission_U_eval.zip` (sha256 `c07002f4…`, Evaluation 18.50); the zip bytes themselves hold the build time |
+| U′ group | `python stages/90_uprime/_tools/check_uprime.py` | both pulled notebooks rebuild their `stage.ipy`; SOURCE / DECODED hashes; organisers' `gender.csv` redacted; original LoRA C1 guard; `a_uprime` tree = `a_factor` tree; ALL OK |
 
 GPU arithmetic is not bit-identical across runs, so modes (a) and (b) are compared per file with Spearman's correlation
 (`runner/verify.py`), and mode (a) retrains on a non-deterministic GPU (recipe-level rebuild).
+
+U′ (added 22/11/2026, stages `t163p_rfs`, `e163i_rfs`, `a_uprime`): `python runner/check_stage.py` on 90 stages, the three new ones
+EXACT / EXACT / OK; `ffrun.py dag --compare-skeleton` and `selftest.py` still pass; `FF_TARGET=a_uprime ffrun.py plan`: infer 29 stages, no
+DAG error. The RFS checkpoint `03_checkpoints/rfs_art` (six files of `ngnnguynchn/flag2027-rfs-art-p`, downloaded 22/11/2026) matches
+`configs/data_map.json`; its `manifest_final.json` equals the `artifact_manifest` of the U′ Evaluation run, and `rfs_eval.zip` of that
+run equals the team copy byte for byte. GPU re-runs of `t163p_rfs` / `e163i_rfs` were not done.
 
 ## 3. Inputs taken as stored copies
 

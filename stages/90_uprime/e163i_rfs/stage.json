@@ -1,0 +1,156 @@
+{
+ "id": "e163i_rfs",
+ "group": "90_uprime",
+ "title": "RFS on the four Evaluation lists, scored with the RFS artifact (ORIGINAL ImageBind-audio LoRA C1) -> rfs_eval.zip (member RFS of submission 1048977, U′)",
+ "kind": "infer",
+ "role_in_1354": "U′ only",
+ "role_in_uprime": "score",
+ "role": "Re-extracts every RFS block from the Evaluation media (face: VGG-Face xf, ImageBind, CLIP ViT-L/14, age; voice: ECAPA xv, ImageBind-audio, ResNet221-LM, ImageBind-audio + LoRA C1 of the artifact, SimAM-ResNet100 ft, Whisper-large-v3 encoder, age; USE_CSV = True: the organiser VGG-Face / ECAPA csv features replace xf / xv) and scores with the RFS artifact of t163p_rfs (InfoNCE projector 3 seeds, gender probe, fill constants, fusers) -> FLAG_RF_E2E/submission.zip (stored -logit, lower = same person) = rfs_eval.zip. Same notebook as e163i without the FACTOR-01 extra blocks.",
+ "compute": {
+  "device": "gpu",
+  "gpus": 1,
+  "machine_shape": "NvidiaTeslaT4",
+  "minutes_original": 35.0,
+  "internet": true,
+  "secrets": []
+ },
+ "origin": {
+  "run": "ngnnguynchn/flag-2027-nb-163i-rfs-eval",
+  "exactness": "exact-pulled",
+  "source_file": "kaggle kernels pull ngnnguynchn/flag-2027-nb-163i-rfs-eval (22/11/2026)",
+  "notebook": "original/flag-2027-nb-163i-rfs-eval.ipynb",
+  "notebook_md5": "a31d15497b7e30f6f2e3d8ca697ff74c",
+  "notebook_sha256": "8340a6be87bcfc1c45acedb9a54ad3f84c7e80f86546228be615939610937dfa",
+  "exact_notebook_md5": "a31d15497b7e30f6f2e3d8ca697ff74c",
+  "exact_notebook_sha256": "8340a6be87bcfc1c45acedb9a54ad3f84c7e80f86546228be615939610937dfa",
+  "redacted": false,
+  "pushed": {
+   "time_utc+7": "2026-11-11 15:53",
+   "kapi_runs_line": 1444,
+   "pushed_notebook_md5": "48856ed17c9feba457dee023929c705f"
+  },
+  "log": "original/flag-2027-nb-163i-rfs-eval.log",
+  "kernel_metadata": "original/kernel-metadata.json",
+  "builder": "kaggle/FLAG_163i_rfs_infer.ipynb (the teammate's RF-E2E inference notebook, no builder) patched at push time by kaggle/rfs_eval_push.sh rfs (11/11): `python kaggle/patch_163i_eval.py <copy> --data-root /kaggle/input/datasets/ngnnguynchn/flag2027-evalphase-p` (DATA_ROOT; NAMES unset = the dev file names, which the Evaluation phase uses); no FACTOR-01 patch (patch_163i_factor.py) and no patch_163i_dataroot.py",
+  "run_time": "start 2026-11-11 08:54:01 UTC (= 15:54 UTC+7), about 35 min (log 2 070 s)"
+ },
+ "inputs": [
+  {
+   "artifact": "datasets/ngnnguynchn/flag2027-rfs-art-p",
+   "mount": "datasets/ngnnguynchn/flag2027-rfs-art-p",
+   "use": "RFS artifact of stage t163p_rfs: final_params.npz, projector_Q.pt, lora_C1.pt (ORIGINAL C1), manifest_final.json (file hashes checked by the notebook), fuse_report.json, split.json"
+  },
+  {
+   "artifact": "datasets/ngnnguynchn/flag2027-raw-v4-p",
+   "mount": "datasets/ngnnguynchn/flag2027-raw-v4-p",
+   "use": "attached as in the original run"
+  },
+  {
+   "artifact": "datasets/chnnhnnguyn/external-data-mavceleb",
+   "mount": "datasets/chnnhnnguyn/external-data-mavceleb",
+   "use": "attached as in the original run"
+  },
+  {
+   "artifact": "datasets/ngnnguynchn/flag2027-evalphase-p",
+   "mount": "datasets/ngnnguynchn/flag2027-evalphase-p",
+   "use": "the four Evaluation lists, media and organiser csv; DATA_ROOT is hard-coded to /kaggle/input/datasets/ngnnguynchn/flag2027-evalphase-p (same input as e163i)"
+  }
+ ],
+ "outputs": {
+  "kernel": "notebooks/ngnnguynchn/flag-2027-nb-163i-rfs-eval",
+  "exports": {},
+  "main_files": [
+   "FLAG_RF_E2E/submission.zip (= rfs_eval.zip)",
+   "FLAG_RF_E2E/embeddings.npz",
+   "FLAG_RF_E2E/run_report.json",
+   "FLAG_RF_E2E/models/ (downloaded checkpoints, sha256-checked)"
+  ]
+ },
+ "flags_in_code": {
+  "DATA_ROOT": "Path('/kaggle/input/datasets/ngnnguynchn/flag2027-evalphase-p')",
+  "USE_CSV": "True",
+  "NAMES": "None",
+  "ART": "None (found by manifest_final.json)",
+  "REF_ZIP": "None (the artifact holds no submission_* file; log 'reference ZIP: None')"
+ },
+ "env": {},
+ "smoke_env": {},
+ "patches": [],
+ "drop_cells": [],
+ "neutralize_upload": [],
+ "pip_policy": "original",
+ "variant": {
+  "lora_c1": "original",
+  "require_files": [
+   {
+    "artifact": "datasets/ngnnguynchn/flag2027-rfs-art-p",
+    "file": "lora_C1.pt",
+    "sha256": "b97372e3504a131d0a969e478a855868095c67db4b3c0c133ef770c00e40991c",
+    "applies_to": [
+     "saved",
+     "attached"
+    ]
+   },
+   {
+    "artifact": "datasets/ngnnguynchn/flag2027-rfs-art-p",
+    "file": "manifest_final.json",
+    "sha256": "5b99ea48978ee0b45e2ba12e78aefb954fb275bdc3d0ed9fde17dd1405cf53fd",
+    "applies_to": [
+     "saved",
+     "attached"
+    ]
+   }
+  ],
+  "forbid_artifacts": [
+   "datasets/ngnnguynchn/flag2027-rfs-lorafix1-p",
+   "datasets/ngnnguynchn/flag2027-c1fix-lora-p",
+   "datasets/ngnnguynchn/flag2027-c1fix-rfx-art-p",
+   "datasets/ngnnguynchn/flag2027-rfsc4lf-art-p"
+  ],
+  "note": "run_report.json artifact_manifest of the original run = manifest_final.json files of the artifact (final_params fef9c753..., lora_C1 b97372e3..., projector_Q b0218d3f...); require_files apply to saved / attached copies; an artifact made in the session by t163p_rfs carries the saved original C1 (resolve saved_only), as in e163i 'made_check'"
+ },
+ "skip_with": [
+  "04_run_outputs/flag-2027-nb-163i-rfs-eval"
+ ],
+ "verify": [
+  {
+   "file": "FLAG_RF_E2E/submission.zip",
+   "bytes": 32014,
+   "saved_sha256": "eee9be58fd0321bc8e6b055fe6641e3ac86e7a886a57464c80ce236836e6a92d",
+   "applies_to": "saved run output (FF_DATA 04_run_outputs/flag-2027-nb-163i-rfs-eval); a GPU re-run is not byte-identical",
+   "members_sha256": {
+    "no_gender/sub_score_v4_English_heard.txt": "bc3984b5f2bab5dd8ec6c66f0f712bb3056089f855926bbd7efbe28314e6a34e",
+    "no_gender/sub_score_v4_Bangla_unheard.txt": "bb8f36f3bae1fce43ba7cca4ad453557820337c670357085bc80f47bdd56f9d8",
+    "gender/sub_score_v4_English_heard.txt": "180003d2db0bb7e61722fa59400bb0e2d1b2479575c7ae5204815c83f1eaf729",
+    "gender/sub_score_v4_Bangla_unheard.txt": "34440d13b5a14f042e62f1a0197d16dc4a79f53ba08a052b81f0306469991bb5"
+   },
+   "also_named": "FF_DATA/05_scores/rfs_eval.zip"
+  },
+  {
+   "file": "FLAG_RF_E2E/run_report.json",
+   "bytes": 1361,
+   "saved_sha256": "91d8532d6623e6a36e26add828f09a3ecd479b4e2038be90bba5d132049477cb",
+   "applies_to": "saved run output; a GPU re-run is not byte-identical"
+  },
+  {
+   "file": "FLAG_RF_E2E/embeddings.npz",
+   "bytes": 45995605,
+   "saved_sha256": "3d92359ccc15c7dd2bd99c1bdf5d8a2bdd159778c083dad491cad23d9ad28025",
+   "applies_to": "saved run output; a GPU re-run is not byte-identical",
+   "note": "byte-identical to the embeddings.npz of e163i (13/11): the same blocks of the same media"
+  }
+ ],
+ "rerun_expectation": "GPU / library re-runs are not bit-identical: compare the final zip per file (Spearman >= 0.9999); byte equality only for the saved outputs above",
+ "stage_ipy_sha256": "6aed85cf82d26320852dd1f1d0067b39bd908b23b2281f29108a057ea1fffc2d",
+ "stage_ipy_cells": 5,
+ "notes": [
+  "stage.ipy = the code cells of the pulled notebook, verbatim (no patch).",
+  "Evidence for the variant: run_report.json artifact_manifest lists lora_C1.pt = b97372e3... (original C1), equal to the artifact's manifest_final.json.",
+  "Same '/kaggle/input' docstring rewrite inside CORE_SOURCE as e163i: a re-run's run_report.json code_sha256 differs from 3cad7b8a...; scores are unaffected."
+ ],
+ "runner_requirements": {
+  "literal_kaggle_input": false,
+  "why": "every path of this stage is derived from the code text (/kaggle/input replaced by the runner); no base64-embedded module"
+ },
+ "dev_data": "DATA_ROOT points at the Evaluation lists only; REF_ZIP = None and no submission_* file in the artifact, so no dev reference is read (log: 'reference ZIP: None')."
+}
