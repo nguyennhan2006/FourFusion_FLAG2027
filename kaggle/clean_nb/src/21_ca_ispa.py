@@ -52,6 +52,8 @@ AUX_EXCLUDE = []                        # người phụ bỏ khỏi kho học (
 MAIN_WEIGHT = 1.0                       # IF2: nhân mọi số hạng của lô người có nhãn (AAM, tương phản, nguyên mẫu, trong giới)
 SWAP_SOURCE, SWAP_MODE, SWAP_SEED = "", "bonus", 4001   # IF4: đổi giọng của một phần hàng MAV v1 / v2 (cell 2)
 DIAG, DIAG_POINTS = False, 20           # ghi chuẩn gradient từng số hạng và số hàng đã thấy (diag_ca.csv)
+# IDEAREPRO-01 B4 (05/12). Mặc định rỗng: đường gốc không đổi.
+AUX_PROMOTE = {}                        # {"<nguồn>|<id>": "M"/"F"}: người phụ chuyển sang tập người chính (fold 0: luôn ở phần học)
 N_BOOTSTRAP = 1000
 SMOKE = os.environ.get("SMOKE", "0") == "1"
 MAX_STEPS = 5 if SMOKE else None
@@ -189,6 +191,14 @@ if AUX_EXCLUDE:
     n_before = aux_rows["id"].nunique()
     aux_rows = aux_rows[~aux_rows["id"].isin(set(AUX_EXCLUDE))]
     print(f"AUX_EXCLUDE: bỏ {n_before - aux_rows['id'].nunique()} người phụ (danh sách {len(AUX_EXCLUDE)})", flush=True)
+if AUX_PROMOTE:   # B4: hàng của họ rời kho phụ, vào tập người chính với giới cho trước; fold 0 không trùng fold chấm nào
+    moved = aux_rows[aux_rows["id"].isin(set(AUX_PROMOTE))].copy()
+    aux_rows = aux_rows[~aux_rows["id"].isin(set(AUX_PROMOTE))]
+    moved = moved.assign(person=moved["id"], group=moved["id"], gender=moved["id"].map(AUX_PROMOTE), fold=0)
+    main_rows = pd.concat([main_rows, moved[main_rows.columns]], ignore_index=True)
+    gender_of.update(AUX_PROMOTE)
+    print(f"AUX_PROMOTE: {moved['person'].nunique()} người / {len(moved)} hàng sang tập chính "
+          f"(danh sách {len(AUX_PROMOTE)}, giới {moved.drop_duplicates('person')['gender'].value_counts().to_dict()})", flush=True)
 
 # ISPA-FACTOR-01 IF4: với mỗi người của SWAP_SOURCE, chọn s = min(số giọng bonus dùng được, số hàng // 2) hàng; giữ mặt, thay
 # giọng bằng s giọng bonus khác nhau của chính người đó ("bonus": Urdu cho v1, Hindi cho v2) hoặc bằng s giọng tiếng Anh khác
