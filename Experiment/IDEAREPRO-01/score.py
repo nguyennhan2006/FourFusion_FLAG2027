@@ -75,11 +75,11 @@ class Scorer:
             o, d = self.scores[k]
             po = estim.boot_eers(self.ns["boot_oof"], o, METHOD, unit=True).iloc[0].copy()
             bo = estim.boot_eers(self.ns["boot_oof"], o, METHOD)
-            for x in (po, bo):
-                x["OOF4_ng"] = x[NG].mean(axis=-1) if isinstance(x, pd.DataFrame) else x[NG].mean()
-                x["OOF4_g"] = x[G].mean(axis=-1) if isinstance(x, pd.DataFrame) else x[G].mean()
-                x["v4_en"] = x[["ng/v4_en", "g/v4_en"]].mean(axis=-1) if isinstance(x, pd.DataFrame) else x[["ng/v4_en", "g/v4_en"]].mean()
-                x["en_ext"] = x[["ng/en_ext", "g/en_ext"]].mean(axis=-1) if isinstance(x, pd.DataFrame) else x[["ng/en_ext", "g/en_ext"]].mean()
+            for x, ax in ((po, 0), (bo, 1)):
+                x["OOF4_ng"] = x[NG].mean(axis=ax)
+                x["OOF4_g"] = x[G].mean(axis=ax)
+                x["v4_en"] = x[["ng/v4_en", "g/v4_en"]].mean(axis=ax)
+                x["en_ext"] = x[["ng/en_ext", "g/en_ext"]].mean(axis=ax)
             self.memo[k] = dict(po=po, bo=bo, pd=estim.boot_eers(self.ns["boot_dev"], d, METHOD, unit=True).iloc[0],
                                 bd=estim.boot_eers(self.ns["boot_dev"], d, METHOD))
         return self.memo[k]
@@ -94,10 +94,23 @@ class Scorer:
         out["VAL4"] = estim.summarize(A["pd"]["VAL4"] - R["pd"]["VAL4"], (A["bd"]["VAL4"] - R["bd"]["VAL4"]).to_numpy())
         return out
 
-    def stream_alone(self, col):
-        k = f"alone:{col}"
-        self.scores[k] = (self.oof[col].to_numpy(float), self.dev[col].to_numpy(float))
+    def stream_alone(self, col, tables=None):
+        o, d = tables or (self.oof, self.dev)
+        k = f"alone:{col}:{id(o)}"
+        self.scores[k] = (o[col].to_numpy(float), d[col].to_numpy(float))
         return self.point(k)
+
+    def swap(self, k, **tags):
+        """H7s với bảng luồng của một đầu học thay bằng output nhánh (head=tag, head ∈ ca / rfx / f1), như ISPA-FACTOR-01."""
+        fo = dict(self.ns["base_folders"])
+        for head, tag in tags.items():
+            fo[head] = ISPA.arm_folder(tag, head)
+            assert fo[head] is not None, f"chưa có output của nhánh {tag}"
+        o, d = self.ns["merged"](fo, "oof"), self.ns["merged"](fo, "dev")
+        assert (o["key"].to_numpy() == self.oof["key"].to_numpy()).all(), f"{k}: thứ tự cặp thử khác gốc"
+        self.scores[k] = self.ns["system"](o, d, self.H7S)["H7"]
+        say(f"{k} xong ({fo})")
+        return o, d
 
 
 def show(res):
@@ -128,6 +141,36 @@ def b1():
                     "R1b_vs_R1a_add": S.contrast("R1b_add", "Q1_add")},
            "alone": {c: S.stream_alone(c) for c in ("cc", "cc_b", "ca")}}
     dump("b1", res)
+    show(res["rule"] | res["desc"])
+    print("đứng riêng:", res["alone"])
+
+
+# ---------------- B4: người Nam Á vào tập người chính (thay bảng ISPA) ----------------
+def b4():
+    S = Scorer()
+    ta = S.swap("R4a", ca="R4a")
+    tc = S.swap("R4c", ca="R4c")
+    res = {"check_base": S.check, "base": S.point("base"),
+           "rule": {"Q1_R4a_vs_H7s": S.contrast("R4a"), "Q2_R4a_vs_R4c": S.contrast("R4a", "R4c")},
+           "desc": {"R4c_vs_H7s": S.contrast("R4c")},
+           "alone": {"ca_I00": S.stream_alone("ca"), "ca_R4a": S.stream_alone("ca", ta), "ca_R4c": S.stream_alone("ca", tc)}}
+    dump("b4", res)
+    show(res["rule"] | res["desc"])
+    print("đứng riêng:", res["alone"])
+
+
+# ---------------- B8: lô âm khó theo láng giềng trong LPCA (thay bảng RFX) ----------------
+def b8():
+    S = Scorer()
+    ta = S.swap("R8a", rfx="R8a")
+    tb = S.swap("R8b", rfx="R8b")
+    tl = S.swap("L01", rfx="L01")
+    res = {"check_base": S.check, "base": S.point("base"),
+           "rule": {"Q1_R8a_vs_H7s": S.contrast("R8a"), "rep_R8b_vs_L01": S.contrast("R8b", "L01")},
+           "desc": {"L01_vs_H7s": S.contrast("L01")},
+           "alone": {"lpca_L00": S.stream_alone("lpca"), "lpca_R8a": S.stream_alone("lpca", ta),
+                     "lpca_L01": S.stream_alone("lpca", tl), "lpca_R8b": S.stream_alone("lpca", tb)}}
+    dump("b8", res)
     show(res["rule"] | res["desc"])
     print("đứng riêng:", res["alone"])
 
@@ -241,8 +284,16 @@ def b5():
             return lambda t: net_scores(kind, Xtr, y, sc.transform(design(t)[0]), len(st), k)
         return fit
 
+    cache = OUT / "b5_scores.npz"      # điểm OOF / dev của bốn mạng; chạy lại chỉ chấm, không học lại
+    saved = dict(np.load(cache)) if cache.exists() else {}
     for kind in NETS:
+        if f"{kind}_oof" in saved:
+            S.scores[kind] = (saved[f"{kind}_oof"], saved[f"{kind}_dev"])
+            continue
         S.scores[kind] = (ns_["cross_fit"](S.oof, make(kind)), ns_["full_fit"](S.oof, S.dev, make(kind)))
+        saved |= {f"{kind}_oof": S.scores[kind][0], f"{kind}_dev": S.scores[kind][1]}
+        OUT.mkdir(exist_ok=True)
+        np.savez(cache, **saved)
         say(f"mạng {kind} xong")
     S.scores["AVG"] = tuple((S.scores["base"][i] / 2 + sum(S.scores[k][i] for k in NETS)) / (1 + len(NETS)) for i in range(2))
     res = {"check_base": S.check, "base": S.point("base"), "recipe": dict(SEEDS=SEEDS, EPOCHS=EPOCHS, BATCH=BATCH, LR=LR, WD=WD),
@@ -252,5 +303,5 @@ def b5():
 
 
 if __name__ == "__main__":
-    {"b1": b1, "b5": b5}[sys.argv[1]]()
+    {"b1": b1, "b4": b4, "b5": b5, "b8": b8}[sys.argv[1]]()
     say("xong")
