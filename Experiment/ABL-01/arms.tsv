@@ -1,0 +1,47 @@
+tag	notebook	needs	abl
+L00	20_rfx_lpca.ipynb	adapt,hindi_c1	{}
+L01	20_rfx_lpca.ipynb	adapt,hindi_c1	{"SEEDS": [4, 5, 6]}
+L10	20_rfx_lpca.ipynb	adapt,hindi_c1	{"FACE_BLOCKS": ["imagebind", "clipc5s"]}
+L11	20_rfx_lpca.ipynb	adapt,hindi_c1	{"FACE_BLOCKS": ["clip", "clipc5s"]}
+L12	20_rfx_lpca.ipynb	adapt,hindi_c1	{"FACE_BLOCKS": ["clip", "imagebind"]}
+L20	20_rfx_lpca.ipynb	adapt,hindi_c1	{"VOICE_BLOCKS": ["r221", "ecapa_btc", "whisper", "rn293", "ecapa1024"]}
+L21	20_rfx_lpca.ipynb	adapt,hindi_c1	{"VOICE_BLOCKS": ["sam", "ecapa_btc", "whisper", "rn293", "ecapa1024"]}
+L22	20_rfx_lpca.ipynb	adapt,hindi_c1	{"VOICE_BLOCKS": ["sam", "r221", "whisper", "rn293", "ecapa1024"]}
+L23	20_rfx_lpca.ipynb	adapt,hindi_c1	{"VOICE_BLOCKS": ["sam", "r221", "ecapa_btc", "rn293", "ecapa1024"]}
+L24	20_rfx_lpca.ipynb	adapt,hindi_c1	{"VOICE_BLOCKS": ["sam", "r221", "ecapa_btc", "whisper", "ecapa1024"]}
+L25	20_rfx_lpca.ipynb	adapt,hindi_c1	{"VOICE_BLOCKS": ["sam", "r221", "ecapa_btc", "whisper", "rn293"]}
+L26	20_rfx_lpca.ipynb	adapt,hindi_c1	{"VOICE_BLOCKS": ["sam", "r221", "ecapa_btc", "whisper"]}
+L27	20_rfx_lpca.ipynb	adapt,hindi_c1	{"FACE_BLOCKS": ["clip", "imagebind"], "VOICE_BLOCKS": ["sam", "r221", "ecapa_btc", "whisper"]}
+L30	20_rfx_lpca.ipynb	adapt,hindi_c1	{"AUX_SOURCES": []}
+L31	20_rfx_lpca.ipynb	adapt,hindi_c1	{"AUX_SOURCES": ["voxceleb2"]}
+L32	20_rfx_lpca.ipynb	adapt,hindi_c1	{"AUX_SOURCES": ["voxblink"]}
+L33	20_rfx_lpca.ipynb	adapt,hindi_c1	{"AUX_FRACTION": 0.1}
+L34	20_rfx_lpca.ipynb	adapt,hindi_c1	{"AUX_FRACTION": 0.3}
+L40	20_rfx_lpca.ipynb	adapt,hindi_c1	{"V4_SAME_GENDER_WEIGHT": 0.0}
+L41	20_rfx_lpca.ipynb	adapt,hindi_c1	{"PERSONS_PER_STEP": 128}
+L42	20_rfx_lpca.ipynb	adapt,hindi_c1	{"DROPOUT_FACE": 0.5}
+L43	20_rfx_lpca.ipynb	adapt,hindi_c1	{"TAU": 0.1}
+I00	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5}
+I01	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "SEED_OFFSET": 5}
+I10	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "W_CON": 0.0}
+I11	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "W_PROTO": 0.0}
+I12	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "W_SAME_GENDER": 0.0}
+I13	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "BALANCED_GENDER": false}
+I14	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "TEMP_START": 0.1, "TEMP_END": 0.1}
+I15	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "MARGIN": 0.0}
+I16	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "W_AAM": 0.0, "W_CON": 1.0}
+I20	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "AUX_WEIGHT": 0.0}
+I21	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "AUX_SOURCES": ["voxceleb2"]}
+I22	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "AUX_SOURCES": ["voxblink"]}
+I23	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "AUX_IDS": 32}
+I30	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "FACE_BLOCKS": ["clipc5s"]}
+I31	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "FACE_BLOCKS": ["farl16", "clip"]}
+I32	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "VOICE_BLOCKS": ["rn293", "ecapa1024"]}
+I33	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "VOICE_BLOCKS": ["sam100p", "sam100f"]}
+I40	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "MAV_CAP": 1000000}
+I41	21_ca_ispa.ipynb	adapt	{"N_SEEDS": 5, "FACE_DROPOUT": 0.0, "VOICE_DROPOUT": 0.0}
+X00	22_xall_t3.ipynb	-	{}
+X20	22_xall_t3.ipynb	-	{"T3_VOX": false}
+X21	22_xall_t3.ipynb	-	{"T3_FACE_BLOCKS": ["farl16"]}
+X22	22_xall_t3.ipynb	-	{"T3_FACE_BLOCKS": ["clip"]}
+X23	22_xall_t3.ipynb	-	{"T3_VOICE_BLOCKS": ["sam100p"]}

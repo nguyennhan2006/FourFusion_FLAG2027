@@ -42,3 +42,7 @@ kaggle.json
 
 # system diagram shown in README.md
 !docs/figures/system_diagram.png
+
+# r01 research chain: notebooks are built from kaggle/clean_nb/src by make_nb.py
+kaggle/clean_nb/*.ipynb
+__pycache__/
