@@ -41,6 +41,13 @@ HELD_OUT = 300                        # số người VoxCeleb2 giữ ra để t
 SEED = 0
 FLIP = 0.5                            # xác suất lật ngang ảnh mặt khi học
 SAME_GENDER_WEIGHT = 0.5              # trọng số của số hạng chỉ so người cùng giới
+LORA_ATTN = True                      # False: LoRA chỉ ở MLP (adapter B3 của FACELORA-03, khối 18–23)
+FEAT_NAME = "clipc5s"                 # tên khối đặc trưng ra (face_<FEAT_NAME>.npy) và file adapter (<FEAT_NAME>_adapter.pt)
+# IDEAREPRO-01 B2 (05/12): biến môi trường ABL (JSON) đè các hằng số ở trên, như notebook 20 / 21; không đặt thì công thức gốc.
+for abl_key, abl_value in json.loads(os.environ.get("ABL", "{}")).items():
+    assert abl_key in globals(), f"ABL: không có hằng số {abl_key}"
+    globals()[abl_key] = abl_value
+ADAPTER_FILE = "c5s_adapter.pt" if FEAT_NAME == "clipc5s" else f"{FEAT_NAME}_adapter.pt"
 SMOKE = os.environ.get("SMOKE", "0") == "1"
 if SMOKE:
     STEPS, HELD_OUT, IDS_PER_STEP = 4, 4, 8
@@ -212,7 +219,7 @@ for p in vision.parameters():
 layers = vision["model"].encoder.layers
 for i in BLOCKS:
     attention, mlp = layers[i].self_attn, layers[i].mlp
-    for name in ("q_proj", "k_proj", "v_proj", "out_proj"):
+    for name in ("q_proj", "k_proj", "v_proj", "out_proj") if LORA_ATTN else ():
         setattr(attention, name, LoRALinear(getattr(attention, name), RANK, ALPHA))
     for name in ("fc1", "fc2"):
         setattr(mlp, name, LoRALinear(getattr(mlp, name), RANK, ALPHA))
@@ -362,17 +369,17 @@ for step in range(1, STEPS + 1):
 # %%
 print("[cell] 5. lưu adapter, trích clipc5s cho mọi ảnh", flush=True)
 if C5S_FROM:
-    saved = torch.load(find_file("c5s_adapter.pt"), map_location="cpu")
+    saved = torch.load(find_file(ADAPTER_FILE), map_location="cpu")
     result = vision.load_state_dict(saved["lora"], strict=False)
     assert not result.unexpected_keys and not [k for k in result.missing_keys if k.endswith((".A", ".B"))], "khoá LoRA không khớp"
     voice_proj.load_state_dict(saved["voice_proj"])
     print("đã nạp adapter đã học:", saved["config"], flush=True)
 torch.save({"lora": {k: v.cpu() for k, v in vision.state_dict().items() if k.endswith((".A", ".B"))},
             "voice_proj": voice_proj.state_dict(),
-            "config": dict(rank=RANK, alpha=ALPHA, blocks=BLOCKS, steps=STEPS, tau=TAU, seed=SEED)}, OUT / "c5s_adapter.pt")
+            "config": dict(rank=RANK, alpha=ALPHA, blocks=BLOCKS, attn=LORA_ATTN, steps=STEPS, tau=TAU, seed=SEED)}, OUT / ADAPTER_FILE)
 json.dump({"loss_every_50": log["loss"][::50], "held_out_eer_g": log["held_out_eer_g"],
            "pools": {k: len(v) for k, v in POOL.items()}, "held_out": len(held), "noise_threshold": threshold},
-          open(OUT / "c5s_train_log.json", "w", encoding="utf-8"), indent=1)
+          open(OUT / ADAPTER_FILE.replace("_adapter.pt", "_train_log.json"), "w", encoding="utf-8"), indent=1)
 
 source_manifest = manifest if MANIFEST_NAME == "MANIFEST.csv" else pd.read_csv(find_file(MANIFEST_NAME))
 all_faces = source_manifest[source_manifest["kind"] == "face"].reset_index(drop=True)
@@ -403,11 +410,11 @@ with torch.no_grad():
         chunks.append(encode(x.to(DEVICE)).float().cpu().numpy())
         ok_flags.append(ok.numpy())
         if step % 200 == 0:
-            print(f"  clipc5s: {min((step + 1) * 64, len(all_faces))}/{len(all_faces)}", flush=True)
+            print(f"  {FEAT_NAME}: {min((step + 1) * 64, len(all_faces))}/{len(all_faces)}", flush=True)
 matrix = np.concatenate(chunks).astype(np.float32)
 matrix[~np.concatenate(ok_flags)] = np.nan
-folder = OUT / "face_clipc5s"
+folder = OUT / f"face_{FEAT_NAME}"
 folder.mkdir(exist_ok=True)
-np.save(folder / "face_clipc5s.npy", matrix)
+np.save(folder / f"face_{FEAT_NAME}.npy", matrix)
 all_faces[["relpath", "split", "source", "person"]].to_csv(folder / "faces_index.csv", index=False)
 print("xong:", matrix.shape, "->", folder)
