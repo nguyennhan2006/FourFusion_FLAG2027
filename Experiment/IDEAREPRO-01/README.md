@@ -77,6 +77,7 @@ Ghi 05/12/2026, **trước khi chạy bất kỳ nhánh nào**. Người dùng 0
 ### B7. Cross-encoder trên token (XENC-01)
 
 - **Kiểm khả thi trước (ghi kết quả vào đây trước khi dựng):** r01 có đặc trưng mức token chưa. Nếu phải trích lại và ước > 10 giờ GPU, B7 **đóng vì không khả thi trên r01**, không chạy. Nếu khả thi: hai nhánh tốt nhất của XENC-01 (theo EER đứng riêng v4 g cũ), luồng thêm vào H7s.
+- **Kiểm khả thi (05/12 ≈ 14:05, trước khi dựng):** r01 chỉ có đặc trưng đã pool; XENC-01 cần token (patch tầng áp chót của CLIP-L C5, pool 4 × 4 + CLS; 16 token thời gian của `sam100f`) trích từ media trong notebook. Ước trích lại cho 153 174 ảnh và khoảng 157 nghìn giọng của r01: 2–4 giờ GPU (< 10) → **khả thi**; học 2 nhánh × 5 fold × 20 nghìn bước thêm khoảng 8–10 giờ GPU. Hai nhánh chọn theo EER đứng riêng v4 g cũ, ghi vào đây trước khi đẩy.
 - **Dự đoán (nếu chạy):** đứng riêng kém LPCA; hệ tương đương.
 
 ### B8. Lô âm khó theo láng giềng trong LPCA (HARDNEG-RFS)
@@ -90,6 +91,7 @@ Ghi 05/12/2026, **trước khi chạy bất kỳ nhánh nào**. Người dùng 0
 ### B9. Chưng cất câu nói ngắn (UTTSTAB-01)
 
 - **Kiểm khả thi trước:** cần đặc trưng giọng của đoạn cắt 3 s. Nếu phải trích lại và ước > 10 giờ GPU, B9 **đóng vì không khả thi**. Nếu khả thi: khoá `UTT_W` (chép từ `t3r.py`) trong notebook 21, λ = 0.3 cố định trước.
+- **Kiểm khả thi (05/12 ≈ 14:05, trước khi dựng):** bộ đệm 3 s của UTTSTAB-01 (`duongphihoang/flag2027-audio-cache-p`) thuộc kho người cũ, không khớp r01. Cắt 3 s giữa clip từ wav của `flag2027-1354-traindev-p` và trích `sam100p` / `sam100f` trong notebook: khoảng 1–2 giờ GPU (< 10) → **khả thi**. Hai kiểm của UTTSTAB-01 (cos đường trích ≥ 0.999; cos đoạn–chính clip hơn đoạn–clip khác ≥ 0.3) giữ nguyên.
 - **Phép so vào luật:** H7s với ISPA thay bằng nhánh so với H7s; mô tả thêm EER trên cặp có clip ngắn (≤ 4 s).
 - **Dự đoán:** tương đương (UTTSTAB-01: +0.16).
 
@@ -102,4 +104,23 @@ Ghi 05/12/2026, **trước khi chạy bất kỳ nhánh nào**. Người dùng 0
 
 ## 4. Kết quả
 
-(chưa có)
+Dấu: Δ = EER nhánh − EER gốc; **âm là tốt hơn**. Gốc H7s (kiểm với SUBSET-01 `S1111111`: 0.0): OOF4 21.15, M_MAV 24.79,
+VAL4 20.08 (OOF4 ng 17.37, g 24.93; v4_en 18.55; en_ext 23.76).
+
+### B5 (05/12 14:32): chưa kết luận, không mạng nào có lợi → đúng dự đoán
+
+| Nhánh | OOF4 Δ [CI95] | M_MAV Δ [CI95] | VAL4 Δ | ô ng | ô g | v4_en | en_ext | Nhãn |
+|---|---|---|---|---|---|---|---|---|
+| **AVG (luật)** | −0.17 [−0.62, +0.23] | −0.34 [−0.73, +0.21] | −0.50 | −0.23 | −0.12 | +0.12 | −0.47 | chưa kết luận |
+| MLP | −0.18 [−0.67, +0.33] | −0.10 [−0.65, +0.54] | +0.32 | −0.15 | −0.21 | +0.04 | −0.39 | chưa kết luận |
+| Mạng phần dư | +0.06 [−0.49, +0.64] | +0.09 [−0.53, +0.83] | +0.45 | +0.07 | +0.06 | +0.32 | −0.19 | chưa kết luận |
+| Mạng cổng | +0.28 [−0.31, +0.75] | −0.03 [−0.55, +0.42] | −0.08 | +0.23 | +0.33 | +0.66 | −0.10 | chưa kết luận |
+| Mạng tự chú ý | +0.19 [−0.34, +0.70] | −0.18 [−0.66, +0.30] | +0.13 | −0.13 | +0.51 | +0.60 | −0.21 | chưa kết luận |
+
+- Không nhánh nào *có lợi* hay *có hại*; CI90 của AVG ([−0.56, +0.15] ở OOF4, [−0.66, +0.10] ở M_MAV) chưa nằm gọn trong ±0.3
+  nên cũng chưa *tương đương*. Mạng đứng riêng (thay bộ trộn) không hơn bộ trộn tuyến tính; trung bình logit AVG nghiêng về phía
+  tốt nhưng trong nhiễu. Khớp FUSENET-01 (lợi của AVG ở cuộc thi +0.47…+0.65 ô g, CI95 chứa 0) và FUSERABL-01.
+- Không cần bản lặp seed (§1: chỉ cần khi nhãn là *có lợi*).
+- **Lệch so với luật (ghi để minh bạch):** §2 B5 ghi chạy Kaggle CPU; thực tế chạy ở máy (19 phút, quá luật 15 phút của
+  CLAUDE.md §5), cùng công thức. Lượt đầu chết ở bước tính số (lỗi `axis` trong `stats()`) trước khi in kết quả nào; lượt hai
+  chạy lại y nguyên. Điểm bốn mạng: `out/b5_scores.npz`; bảng đủ: `out/b5.json`.
