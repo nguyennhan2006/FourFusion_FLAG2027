@@ -1,0 +1,3 @@
+tag	notebook	needs	abl
+R8a	20_rfx_lpca.ipynb	adapt,hindi_c1	{"HARD_NEG": 0.5, "HARD_K": 2048}
+R8b	20_rfx_lpca.ipynb	adapt,hindi_c1	{"HARD_NEG": 0.5, "HARD_K": 2048, "SEEDS": [4, 5, 6]}

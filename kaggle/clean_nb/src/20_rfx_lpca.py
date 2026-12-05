@@ -57,6 +57,8 @@ STREAMS_G = ["t3", "ib", "nf", "nv"]
 AUX_EXCLUDE = []                      # người phụ bỏ khỏi kho học ("<nguồn>|<id>"; nghi trùng danh tính người có nhãn)
 LAB_PERSONS, LAB_WEIGHT = 0, 1.0      # IF3: mỗi bước thêm InfoNCE trên LAB_PERSONS người có nhãn (bộ sinh số riêng)
 DIAG, DIAG_POINTS = False, 20         # ghi chuẩn gradient từng số hạng và số người đã thấy (diag_rfx.csv)
+# IDEAREPRO-01 B8 (05/12). Mặc định 0: đường gốc không đổi, kể cả bộ sinh số.
+HARD_NEG, HARD_K = 0.0, 2048          # tỉ lệ bước dùng lô láng giềng: neo một người, lấy HARD_K người có tâm mặt gần nhất, bốc lô trong số đó (HARDNEG-RFS)
 # NLREG-01 / SHARE-01 (29/11). Mặc định "linear" / False: đường gốc giữ nguyên lớp chiếu và bộ sinh số.
 ARCH = "linear"                       # "res": Linear rồi cộng nhánh MLP (lớp cuối khởi tạo 0); "tower": Linear→GELU→Dropout→Linear
 HIDDEN, DROPOUT_HIDDEN = 1024, 0.5
@@ -345,12 +347,19 @@ def train_projector(names, PF, PV, seed):
     batch = min(PERSONS_PER_STEP, len(names))
     lab_idx = np.flatnonzero([not is_aux(n) for n in names])
     lab_rng = np.random.default_rng(seed + 1_000_003) if LAB_PERSONS else None   # bộ sinh riêng: lô chính giữ nguyên
+    hard_rng = np.random.default_rng(seed + 2_000_003) if HARD_NEG else None      # B8: bộ sinh riêng cho lô láng giềng
+    if HARD_NEG:   # tâm mặt của mỗi người: trung bình 8 hàng mặt đầu trong bảng cặp, trên đặc trưng thô (cố định suốt quá trình học)
+        centre = torch.cat([F.normalize(FACE_GPU[torch.from_numpy(PF[i:i + 2048, :8]).to(DEVICE)].float().mean(1), dim=1)
+                            for i in range(0, len(names), 2048)])
     diag_at = set(np.linspace(0, STEPS - 1, DIAG_POINTS).astype(int).tolist()) if DIAG else set()
     seen = {"main": 0, "lab_in_main": 0, "v4_same_gender": 0, "lab_term": 0}
     model.train()
     for step in range(STEPS):
         people = rng.choice(len(names), batch, replace=False)
         k = rng.integers(0, PAIRS_PER_PERSON, batch)
+        if HARD_NEG and hard_rng.random() < HARD_NEG:
+            near = torch.topk(centre @ centre[int(hard_rng.integers(len(names)))], min(HARD_K, len(names))).indices.cpu().numpy()
+            people = hard_rng.choice(near, batch, replace=False)
         f = model.f(FACE_GPU[torch.from_numpy(PF[people, k]).to(DEVICE)].float())
         v = model.v(VOICE_GPU[torch.from_numpy(PV[people, k]).to(DEVICE)].float())
         lam = lam_of(model) if LOSS == "aninfonce" else None
