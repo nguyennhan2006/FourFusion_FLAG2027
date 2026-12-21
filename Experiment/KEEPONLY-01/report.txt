@@ -1,0 +1,40 @@
+[cell] 1. chuẩn bị: thư viện, cấu hình, bảng luồng
+[boot] 32: ANINFO-01 ở mức hệ
+cặp thử OOF: {('en_ext', 'g'): 15000, ('en_ext', 'ng'): 15000, ('hi_ext', 'g'): 15000, ('hi_ext', 'ng'): 15000, ('v4_en', 'g'): 15000, ('v4_en', 'ng'): 15000}
+cặp thử dev: {('en_ext', 'g'): 558, ('en_ext', 'ng'): 559, ('urdu', 'g'): 560, ('urdu', 'ng'): 560, ('v4_en', 'g'): 557, ('v4_en', 'ng'): 557}
+bảng luồng gốc: {'f1': 'E:\\FLAG2027_r01_relay\\abl\\merged\\abl\\abl_X00', 'ca': 'E:\\FLAG2027_r01_relay\\abl\\merged\\abl\\abl_I00', 'rfx': 'E:\\FLAG2027_r01_relay\\abl\\merged\\abl\\abl_L00'} | gốc là nhánh đối chứng mức B: True
+OOF 108095 dòng (có ô Hindi: True), dev 3351 dòng
+[cell] 2. công cụ: bộ trộn, học chéo, EER, bootstrap
+người thiếu giới: 3351
+nạp xong (2 s)
+kiểm với SUBSET-01: sai khác lớn nhất 0.00e+00
+K1 LPCA        OOF4 22.35 Δ +1.20 [0.555, 1.869] harm | MAV Δ +1.85 [1.05, 2.605] harm | VAL4 Δ +2.00 [0.243, 3.338] harm
+K1 ISPA        OOF4 23.20 Δ +2.05 [0.982, 3.095] harm | MAV Δ +0.99 [0.113, 1.882] harm | VAL4 Δ +2.81 [0.378, 5.009] harm
+K1 LPCA norms  OOF4 43.10 Δ +21.95 [19.832, 24.067] harm | MAV Δ +19.19 [17.118, 21.392] harm | VAL4 Δ +21.71 [16.243, 26.556] harm
+K1 XALL        OOF4 30.18 Δ +9.02 [7.739, 10.42] harm | MAV Δ +8.19 [6.591, 9.873] harm | VAL4 Δ +8.69 [4.72, 13.605] harm
+K1 T3          OOF4 24.56 Δ +3.41 [2.198, 4.862] harm | MAV Δ +2.69 [1.703, 3.948] harm | VAL4 Δ +3.00 [0.464, 5.077] harm
+K1 CCA         OOF4 29.49 Δ +8.34 [6.81, 9.726] harm | MAV Δ +7.64 [6.156, 9.127] harm | VAL4 Δ +7.70 [3.504, 11.668] harm
+K1 age         OOF4 31.52 Δ +10.37 [8.811, 11.869] harm | MAV Δ +10.06 [8.301, 11.741] harm | VAL4 Δ +8.69 [4.733, 12.056] harm
+K2 P     OOF4 Δ +1.21 [0.595, 1.825] harm | MAV Δ +1.81 [1.003, 2.568] harm | VAL4 Δ +1.51 [-0.056, 2.589] inconcl
+K2 I     OOF4 Δ +0.95 [0.412, 1.39] harm | MAV Δ +0.31 [-0.391, 0.989] inconcl | VAL4 Δ +2.14 [0.171, 3.784] harm
+K2 P_age OOF4 Δ +1.12 [0.493, 1.929] harm | MAV Δ +2.19 [1.376, 2.957] harm | VAL4 Δ +0.53 [-1.281, 2.248] inconcl
+K2 I_age OOF4 Δ +1.21 [0.689, 1.748] harm | MAV Δ +0.81 [0.124, 1.477] harm | VAL4 Δ +2.78 [1.259, 4.159] harm
+K3 pair OOF4 Δ +0.12 [-0.269, 0.733] inconcl | MAV Δ -0.10 [-0.494, 0.337] inconcl | VAL4 Δ +0.60 [-0.505, 1.549] inconcl
+K4 pair_minus_LPCA: OOF4 -1.08 [-1.729, -0.359] help | MAV -1.95 [-2.727, -1.134] help | VAL4 -1.40 [-2.905, 0.453] inconcl
+K4 pair_minus_ISPA: OOF4 -1.92 [-2.569, -1.043] help | MAV -1.09 [-1.877, -0.363] help | VAL4 -2.21 [-4.057, -0.361] help
+đọc: True | inconclusive (P ['harm', 'harm'], I ['harm', 'inconcl']) | inconclusive ['inconcl', 'inconcl'] | each family's cosine adds to the other's
+biên k=1: ['LPCA'] OOF4 22.35 (Δ +1.20) MAV Δ +1.85 VAL4 Δ +2.00
+biên k=2: ['LPCA', 'ISPA'] OOF4 21.28 (Δ +0.12) MAV Δ -0.10 VAL4 Δ +0.60
+biên k=3: ['LPCA', 'ISPA', 'age'] OOF4 21.31 (Δ +0.16) MAV Δ +0.01 VAL4 Δ +0.89
+biên k=4: ['LPCA', 'ISPA', 'T3', 'CCA'] OOF4 21.19 (Δ +0.04) MAV Δ -0.11 VAL4 Δ +0.02
+biên k=5: ['LPCA', 'ISPA', 'XALL', 'T3', 'age'] OOF4 21.15 (Δ -0.00) MAV Δ -0.06 VAL4 Δ +0.66
+biên k=6: ['LPCA', 'ISPA', 'LPCA norms', 'T3', 'CCA', 'age'] OOF4 21.16 (Δ +0.01) MAV Δ -0.06 VAL4 Δ +0.10
+tham lam: LPCA 22.35 → ISPA 21.28 → age 21.31 → T3 21.21 → XALL 21.15 → CCA 21.17 → LPCA norms 21.15
+ba cách nhìn LPCA       : một mình 27.65  Shapley 6.85  bỏ +1.15
+ba cách nhìn ISPA       : một mình 26.80  Shapley 6.26  bỏ +0.60
+ba cách nhìn LPCA norms : một mình 6.90  Shapley 0.88  bỏ +0.02
+ba cách nhìn XALL       : một mình 19.82  Shapley 3.26  bỏ +0.01
+ba cách nhìn T3         : một mình 25.44  Shapley 5.21  bỏ +0.21
+ba cách nhìn CCA        : một mình 20.51  Shapley 3.49  bỏ +0.06
+ba cách nhìn age        : một mình 18.48  Shapley 2.91  bỏ +0.13
+xong (71 s)

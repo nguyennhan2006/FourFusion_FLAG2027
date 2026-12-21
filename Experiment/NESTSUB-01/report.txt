@@ -1,0 +1,45 @@
+NESTSUB-01 (08/12 11:13), ước lượng official, 1 000 lần rút theo người mặt (Shapley 200)
+kiểm (a) 0.0e+00; (b) {'I0': 0.07481409656337412, 'P0': 0.44591302400329313}; che rỗng 0.0e+00; (c) 3.6e-15
+hệ đủ: lồng OOF4 21.04, M_MAV 24.72 | học chéo OOF4 21.15, M_MAV 24.79
+K1:LPCA            OOF4  chéo +1.37 [0.565, 2.132] harm          lồng +1.37 [0.498, 2.139] harm          lồng−chéo -0.00
+K1:LPCA            M_MAV chéo +1.88 [1.143, 2.605] harm          lồng +1.83 [1.158, 2.527] harm          lồng−chéo -0.04
+K1:ISPA            OOF4  chéo +2.40 [1.499, 3.32] harm           lồng +2.19 [1.341, 3.022] harm          lồng−chéo -0.20
+K1:ISPA            M_MAV chéo +1.17 [0.28, 2.041] harm           lồng +0.99 [0.08, 1.812] harm           lồng−chéo -0.18
+K1:LPCA norms      OOF4  chéo +11.72 [10.057, 13.289] harm       lồng +11.83 [10.096, 13.339] harm       lồng−chéo +0.10
+K1:LPCA norms      M_MAV chéo +11.15 [9.361, 12.959] harm        lồng +11.09 [9.357, 12.956] harm        lồng−chéo -0.06
+K1:XALL            OOF4  chéo +9.57 [8.256, 10.873] harm         lồng +9.80 [8.511, 11.071] harm         lồng−chéo +0.23
+K1:XALL            M_MAV chéo +8.68 [7.095, 10.352] harm         lồng +8.79 [7.188, 10.4] harm           lồng−chéo +0.12
+K1:T3              OOF4  chéo +4.20 [3.04, 5.657] harm           lồng +4.29 [3.011, 5.695] harm          lồng−chéo +0.09
+K1:T3              M_MAV chéo +3.44 [2.292, 4.677] harm          lồng +3.42 [2.34, 4.63] harm            lồng−chéo -0.01
+K1:CCA             OOF4  chéo +8.95 [7.458, 10.258] harm         lồng +9.10 [7.668, 10.484] harm         lồng−chéo +0.15
+K1:CCA             M_MAV chéo +8.14 [6.647, 9.706] harm          lồng +8.11 [6.512, 9.647] harm          lồng−chéo -0.03
+K1:age             OOF4  chéo +10.37 [8.811, 11.869] harm        lồng +10.47 [8.84, 11.879] harm         lồng−chéo +0.10
+K1:age             M_MAV chéo +10.06 [8.301, 11.741] harm        lồng +10.09 [8.349, 11.789] harm        lồng−chéo +0.04
+K2:P               OOF4  chéo +1.34 [0.64, 2.083] harm           lồng +1.32 [0.532, 2.068] harm          lồng−chéo -0.02
+K2:P               M_MAV chéo +1.93 [1.205, 2.629] harm          lồng +1.78 [1.086, 2.483] harm          lồng−chéo -0.16
+K2:I               OOF4  chéo +1.34 [0.757, 1.807] harm          lồng +1.35 [0.825, 1.794] harm          lồng−chéo +0.01
+K2:I               M_MAV chéo +0.47 [-0.217, 1.127] inconcl      lồng +0.46 [-0.187, 1.084] inconcl      lồng−chéo -0.01
+K2:P_age           OOF4  chéo +1.12 [0.493, 1.929] harm          lồng +1.14 [0.41, 1.947] harm           lồng−chéo +0.02
+K2:P_age           M_MAV chéo +2.19 [1.376, 2.957] harm          lồng +2.14 [1.395, 2.82] harm           lồng−chéo -0.05
+K2:I_age           OOF4  chéo +1.21 [0.689, 1.748] harm          lồng +1.26 [0.694, 1.71] harm           lồng−chéo +0.05
+K2:I_age           M_MAV chéo +0.81 [0.124, 1.477] harm          lồng +0.78 [0.087, 1.41] harm           lồng−chéo -0.03
+K3                 OOF4  chéo +0.12 [-0.269, 0.733] inconcl      lồng +0.24 [-0.233, 0.72] inconcl       lồng−chéo +0.12
+K3                 M_MAV chéo -0.10 [-0.494, 0.337] inconcl      lồng -0.04 [-0.448, 0.337] inconcl      lồng−chéo +0.05
+pair_minus_LPCA    OOF4  chéo -1.25 [-1.808, -0.349] help        lồng -1.13 [-1.8, -0.272] help          lồng−chéo +0.12
+pair_minus_LPCA    M_MAV chéo -1.97 [-2.714, -1.251] help        lồng -1.88 [-2.715, -1.14] help         lồng−chéo +0.10
+pair_minus_ISPA    OOF4  chéo -2.27 [-2.856, -1.493] help        lồng -1.95 [-2.497, -1.281] help        lồng−chéo +0.32
+pair_minus_ISPA    M_MAV chéo -1.26 [-2.01, -0.474] help         lồng -1.03 [-1.753, -0.225] help        lồng−chéo +0.23
+che LPCA        OOF4 chéo +1.23 harm     → lồng +1.25 [0.76, 1.702] harm | đọc inconclusive → inconclusive
+che ISPA        OOF4 chéo +0.59 inconcl  → lồng +0.66 [0.02, 1.207] harm | đọc inconclusive → inconclusive
+che LPCA norms  OOF4 chéo +0.46 harm     → lồng +0.11 [-0.106, 0.413] inconcl | đọc fuser recovers → inconclusive
+che XALL        OOF4 chéo -0.08 equiv    → lồng +0.10 [-0.221, 0.342] equiv | đọc little use → little use
+che T3          OOF4 chéo +0.52 harm     → lồng +0.90 [0.371, 1.456] harm | đọc inconclusive → fuser recovers
+che CCA         OOF4 chéo +0.03 inconcl  → lồng +0.01 [-0.374, 0.371] inconcl | đọc inconclusive → inconclusive
+che age         OOF4 chéo +0.57 harm     → lồng +0.75 [0.214, 1.311] harm | đọc fuser recovers → fuser recovers
+Shapley OOF4: LPCA 4.26 (4.23), ISPA 3.68 (3.55), LPCA norms -0.01 (-0.01), XALL 0.46 (0.50), T3 2.36 (2.39), CCA 0.70 (0.72), age 0.34 (0.33) | τ 1.000, lệch lớn nhất 0.13
+  tổng [lồng] giữ riêng 33.51, Shapley 11.79, LOO 2.15; giữ riêng/LOO 15.6, giữ riêng/Shapley 2.84, LOO/Shapley 0.182; top2 ['LPCA', 'ISPA']
+  tổng [chéo] giữ riêng 33.34, Shapley 11.70, LOO 2.17; giữ riêng/LOO 15.4, giữ riêng/Shapley 2.85, LOO/Shapley 0.185; top2 ['LPCA', 'ISPA']
+Shapley M_MAV: LPCA 3.48 (3.49), ISPA 3.99 (3.99), LPCA norms -0.01 (0.00), XALL 0.56 (0.60), T3 2.34 (2.37), CCA 0.65 (0.65), age 0.06 (0.04) | τ 1.000, lệch lớn nhất 0.04
+  tổng [lồng] giữ riêng 33.13, Shapley 11.07, LOO 1.73; giữ riêng/LOO 19.2, giữ riêng/Shapley 2.99, LOO/Shapley 0.156; top2 ['ISPA', 'LPCA']
+  tổng [chéo] giữ riêng 33.52, Shapley 11.15, LOO 1.71; giữ riêng/LOO 19.6, giữ riêng/Shapley 3.01, LOO/Shapley 0.153; top2 ['ISPA', 'LPCA']
+đọc: N1 False; đổi nhãn []; che đổi [('ISPA', 'inconcl', 'harm'), ('LPCA norms', 'harm', 'inconcl')]; N3 []; N4 bỏ 'order of magnitude' False; 725 s

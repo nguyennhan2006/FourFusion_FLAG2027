@@ -1,0 +1,18 @@
+NESTSTACK-01 (01/12 20:19), ước lượng official, bootstrap người mặt
+H7s học chéo: OOF4 21.15, M_MAV 24.79, OOF_ng 17.37, OOF_g 24.93
+H7s lồng:     OOF4 21.04, M_MAV 24.72, OOF_ng 17.21, OOF_g 24.87
+Δ_nest = lồng − học chéo:
+  OOF4    -0.113  CI95 [-0.313, 0.119]  CI90 [-0.272, 0.092]  equiv
+  M_MAV   -0.073  CI95 [-0.279, 0.123]  CI90 [-0.235, 0.097]  equiv
+  OOF_ng  -0.160  CI95 [-0.393, 0.17]  CI90 [-0.323, 0.136]  inconcl
+  OOF_g   -0.067  CI95 [-0.417, 0.19]  CI90 [-0.367, 0.147]  inconcl
+Luật chính: E
+Bỏ một nhóm, OOF4 (học chéo → lồng):
+  LPCA        +1.15 [0.637, 1.756] harm     → +1.20 [0.652, 1.711] harm
+  ISPA        +0.60 [0.001, 1.202] harm     → +0.73 [0.086, 1.342] harm
+  LPCA norms  +0.02 [-0.204, 0.142] equiv    → -0.03 [-0.153, 0.127] equiv
+  XALL        +0.01 [-0.071, 0.211] equiv    → +0.03 [-0.067, 0.195] equiv
+  T3          +0.21 [-0.481, 0.552] inconcl  → +0.02 [-0.678, 0.521] inconcl
+  CCA         +0.06 [-0.133, 0.251] equiv    → +0.14 [-0.133, 0.316] equiv
+  age         +0.13 [-0.158, 0.303] equiv    → +0.04 [-0.116, 0.364] inconcl
+Đổi nhãn: 1/7 ['age']
