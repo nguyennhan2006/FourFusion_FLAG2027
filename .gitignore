@@ -1,0 +1,15 @@
+# Dữ liệu, đặc trưng, trọng số và output không bao giờ vào repo (dữ liệu của Ban tổ chức và VoxBlink cấm phân phối lại).
+out_*/
+/data/
+/feats/
+*.npy
+*.pt
+*.pth
+*.csv
+*.parquet
+*.zip
+*.wav
+*.jpg
+*.png
+__pycache__/
+.ipynb_checkpoints/
