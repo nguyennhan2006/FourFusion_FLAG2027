@@ -1,0 +1,7 @@
+nhánh quét có Δ_str: 48 / 48; thiếu: {}
+đối chứng có Δ_str: ['A12', 'I01', 'IF0', 'IF0f', 'IF4a', 'IF4b', 'IF4cH', 'L01', 'L0f', 'L0x']
+ρ mới (chỉ nhánh) 0.613; kèm đối chứng 0.631; cũ (logit, bậc thang) 0.543
+ngưỡng 0.2: mới n 40 trung vị 0.144 |.| 0.162 đổi dấu 6 họ {ISPA: 14 / 0.09, LPCA: 22 / 0.24, T3: 4 / 0.00} | cũ n 35 trung vị 0.193
+ngưỡng 0.3: mới n 33 trung vị 0.131 |.| 0.143 đổi dấu 5 họ {ISPA: 13 / 0.07, LPCA: 16 / 0.22, T3: 4 / 0.00} | cũ n 29 trung vị 0.131
+ngưỡng 0.5: mới n 26 trung vị 0.130 |.| 0.141 đổi dấu 3 họ {ISPA: 11 / 0.07, LPCA: 12 / 0.19, T3: 3 / 0.00} | cũ n 22 trung vị 0.110
+ngưỡng 1.0: mới n 19 trung vị 0.140 |.| 0.143 đổi dấu 2 họ {ISPA: 8 / 0.06, LPCA: 9 / 0.17, T3: 2 / 0.04} | cũ n 13 trung vị 0.074

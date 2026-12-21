@@ -1,0 +1,8 @@
+                             files  persons  hours
+language exclusion_reason                         
+hindi                         8124       84  33.08
+         lid_bengali_vote       12       12   0.04
+urdu                          6212       56  25.98
+         cap_150_per_person   3913       26  17.04
+         lid_bengali_vote        6        5   0.02
+         validation_person    2575       14  11.26

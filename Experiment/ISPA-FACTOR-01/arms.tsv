@@ -1,0 +1,12 @@
+tag	notebook	needs	abl
+IF0f	21_ca_ispa.ipynb	adapt	{"N_SEEDS":5}
+IF0	21_ca_ispa.ipynb	adapt	{"N_SEEDS":5,"AUX_EXCLUDE":"<list withheld>","DIAG":true}
+IF1	21_ca_ispa.ipynb	adapt	{"N_SEEDS":5,"AUX_EXCLUDE":"<list withheld>","FACE_BLOCKS":["clip","imagebind","clipc5s"],"VOICE_BLOCKS":["sam","r221","ecapa_btc","whisper","rn293","ecapa1024"]}
+IF2	21_ca_ispa.ipynb	adapt	{"N_SEEDS":5,"AUX_EXCLUDE":"<list withheld>","DIAG":true,"MAIN_WEIGHT":0.033}
+IF4a	21_ca_ispa.ipynb	adapt,urdu	{"N_SEEDS":5,"AUX_EXCLUDE":"<list withheld>","SWAP_SOURCE":"mavceleb_v1","SWAP_MODE":"bonus"}
+IF4cU	21_ca_ispa.ipynb	adapt,urdu	{"N_SEEDS":5,"AUX_EXCLUDE":"<list withheld>","SWAP_SOURCE":"mavceleb_v1","SWAP_MODE":"english_dup"}
+IF4b	21_ca_ispa.ipynb	adapt	{"N_SEEDS":5,"AUX_EXCLUDE":"<list withheld>","SWAP_SOURCE":"mavceleb_v2","SWAP_MODE":"bonus"}
+IF4cH	21_ca_ispa.ipynb	adapt	{"N_SEEDS":5,"AUX_EXCLUDE":"<list withheld>","SWAP_SOURCE":"mavceleb_v2","SWAP_MODE":"english_dup"}
+L0f	20_rfx_lpca.ipynb	adapt	{}
+L0x	20_rfx_lpca.ipynb	adapt	{"AUX_EXCLUDE":"<list withheld>","DIAG":true}
+IF3	20_rfx_lpca.ipynb	adapt	{"AUX_EXCLUDE":"<list withheld>","DIAG":true,"LAB_PERSONS":128,"LAB_WEIGHT":1.0}

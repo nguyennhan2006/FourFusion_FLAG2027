@@ -1,0 +1,12 @@
+tag	notebook	needs	abl
+L02	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""SEEDS"": [7, 8, 9]}"
+L30b	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""AUX_SOURCES"": [], ""SEEDS"": [4, 5, 6]}"
+L23b	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""VOICE_BLOCKS"": [""sam"", ""r221"", ""ecapa_btc"", ""rn293"", ""ecapa1024""], ""SEEDS"": [4, 5, 6]}"
+C11b	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""LOSS"": ""cloob"", ""SEEDS"": [4, 5, 6]}"
+IF0b	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"": 5, ""AUX_EXCLUDE"":""<list withheld>"", ""DIAG"": true, ""SEED_OFFSET"": 5}"
+IF2b	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"": 5, ""AUX_EXCLUDE"":""<list withheld>"", ""DIAG"": true, ""MAIN_WEIGHT"": 0.033, ""SEED_OFFSET"": 5}"
+L30c	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""AUX_SOURCES"": [], ""SEEDS"": [7, 8, 9]}"
+L23c	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""VOICE_BLOCKS"": [""sam"", ""r221"", ""ecapa_btc"", ""rn293"", ""ecapa1024""], ""SEEDS"": [7, 8, 9]}"
+C11c	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""LOSS"": ""cloob"", ""SEEDS"": [7, 8, 9]}"
+IF0c	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"": 5, ""AUX_EXCLUDE"":""<list withheld>"", ""DIAG"": true, ""SEED_OFFSET"": 10}"
+IF2c	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"": 5, ""AUX_EXCLUDE"":""<list withheld>"", ""DIAG"": true, ""MAIN_WEIGHT"": 0.033, ""SEED_OFFSET"": 10}"

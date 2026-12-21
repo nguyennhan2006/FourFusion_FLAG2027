@@ -1,0 +1,4 @@
+tag	notebook	needs	abl
+C10	20_rfx_lpca.ipynb	adapt,hindi_c1	{"LOSS": "infoloob"}
+C11	20_rfx_lpca.ipynb	adapt,hindi_c1	{"LOSS": "cloob"}
+C12	20_rfx_lpca.ipynb	adapt,hindi_c1	{"LOSS": "nce+cloob"}

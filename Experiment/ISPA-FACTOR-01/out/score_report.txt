@@ -1,0 +1,70 @@
+Nhánh có output: I00, I01, L00, L01, IF0f, IF0, IF1, IF2, IF4a, IF4cU, IF4b, IF4cH, L0f, L0x, IF3
+IF0f − I00 [kiểm nối dây 21] M_OOF4 (H7s): Δ +0.00 CI95 [+0.00, +0.00] dyad [+0.00, +0.00] CI90 [+0.00, +0.00] sạch +0.00 MDE 0.00 sàn 0.027 → không tác động (tương đương ±0.3)
+      M_MAV: Δ +0.00 [+0.00, +0.00] → không tác động (tương đương ±0.3)
+      M_HI: Δ +0.00 [+0.00, +0.00] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.00 [+0.00, +0.00]
+L0f − L00 [kiểm nối dây 20] M_OOF4 (H7s): Δ +0.00 CI95 [+0.00, +0.00] dyad [+0.00, +0.00] CI90 [+0.00, +0.00] sạch +0.00 MDE 0.00 sàn 0.080 → không tác động (tương đương ±0.3)
+      M_MAV: Δ +0.00 [+0.00, +0.00] → không tác động (tương đương ±0.3)
+      M_HI: Δ +0.00 [+0.00, +0.00] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.00 [+0.00, +0.00]
+IF0 − IF0f [mô tả: bỏ người phụ trùng (21)] M_MAV (H7s): Δ +0.03 CI95 [-0.05, +0.13] dyad [-0.09, +0.17] CI90 [-0.04, +0.11] sạch +0.04 MDE 0.13 sàn 0.013 → không tác động (tương đương ±0.3)
+      M_HI: Δ +0.01 [-0.11, +0.17] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ +0.07 [-0.07, +0.12] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.01 [-0.09, +0.06]
+L0x − L00 [mô tả: bỏ người phụ trùng (20)] M_MAV (H7s): Δ -0.08 CI95 [-0.19, +0.11] dyad [-0.28, +0.21] CI90 [-0.17, +0.09] sạch +0.03 MDE 0.21 sàn 0.017 → không tác động (tương đương ±0.3)
+      M_HI: Δ -0.07 [-0.30, +0.17] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ -0.04 [-0.16, +0.22] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.07 [-0.08, +0.20]
+IF2 − IF0 [Q1 tỉ trọng người có nhãn] M_MAV (H7s): Δ +1.03 CI95 [+0.65, +1.34] dyad [+0.39, +1.55] CI90 [+0.71, +1.30] sạch +0.75 MDE 0.50 sàn 0.013 → có tác động
+      M_HI: Δ +1.19 [+0.61, +1.63] → có tác động
+      M_OOF4: Δ +0.50 [+0.15, +0.94] → chưa kết luận (nhạy với cách rút / người trùng)
+      H7 đầy đủ OOF4: Δ +0.52 [+0.09, +0.90]
+IF1 − IF0 [Q2 khối encoder] M_MAV (H7s): Δ -0.10 CI95 [-0.35, +0.12] dyad [-0.50, +0.23] CI90 [-0.31, +0.08] sạch -0.28 MDE 0.33 sàn 0.013 → chưa kết luận
+      M_HI: Δ +0.25 [-0.20, +0.53] → chưa kết luận
+      M_OOF4: Δ -0.16 [-0.38, +0.11] → chưa kết luận
+      H7 đầy đủ OOF4: Δ -0.05 [-0.37, +0.27]
+IF3 − L0x [Q3 LPCA có lô người có nhãn] M_MAV (H7s): Δ -0.50 CI95 [-1.01, -0.02] dyad [-1.40, +0.35] CI90 [-0.94, -0.14] sạch -0.71 MDE 0.70 sàn 0.017 → chưa kết luận (nhạy với cách rút / người trùng)
+      M_HI: Δ -0.55 [-1.31, +0.25] → chưa kết luận
+      M_OOF4: Δ +0.10 [-0.46, +0.54] → chưa kết luận
+      H7 đầy đủ OOF4: Δ -0.04 [-0.44, +0.43]
+IF4a − IF0 [Q4 Urdu → Hindi chưa nghe] M_HI (H7s): Δ -0.16 CI95 [-0.41, -0.03] dyad [-0.53, +0.08] CI90 [-0.38, -0.05] sạch -0.34 MDE 0.27 sàn 0.047 → chưa kết luận
+      M_MAV: Δ -0.03 [-0.18, +0.05] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ +0.08 [-0.03, +0.18] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.05 [-0.05, +0.16]
+IF0 − IF4cU [Q4 phân rã: file tiếng Anh v1 khác nhau] M_MAV (H7s): Δ -0.02 CI95 [-0.09, +0.04] dyad [-0.13, +0.07] CI90 [-0.08, +0.03] sạch +0.00 MDE 0.10 sàn 0.013 → không tác động (tương đương ±0.3)
+      M_HI: Δ -0.04 [-0.12, +0.08] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ +0.02 [-0.10, +0.05] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ -0.03 [-0.09, +0.05]
+IF4a − IF4cU [Q4 phân rã: file Urdu so với lặp] M_HI (H7s): Δ -0.20 CI95 [-0.42, -0.05] dyad [-0.52, +0.07] CI90 [-0.39, -0.08] sạch -0.29 MDE 0.27 sàn 0.047 → chưa kết luận
+      M_MAV: Δ -0.05 [-0.20, +0.03] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ +0.10 [-0.04, +0.16] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.02 [-0.07, +0.15]
+IF4b − IF0 [Q4' Hindi đã nghe] M_HI (H7s): Δ -0.28 CI95 [-0.51, -0.10] dyad [-0.69, +0.01] CI90 [-0.48, -0.14] sạch -0.37 MDE 0.29 sàn 0.047 → chưa kết luận
+      M_MAV: Δ -0.18 [-0.34, -0.08] → chưa kết luận
+      M_OOF4: Δ -0.04 [-0.17, +0.19] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.00 [-0.17, +0.10]
+IF4b − IF4cH [Q4' so với lặp tiếng Anh v2] M_HI (H7s): Δ -0.32 CI95 [-0.52, -0.14] dyad [-0.66, +0.01] CI90 [-0.47, -0.16] sạch -0.33 MDE 0.27 sàn 0.047 → chưa kết luận (nhạy với cách rút / người trùng)
+      M_MAV: Δ -0.22 [-0.34, -0.09] → chưa kết luận
+      M_OOF4: Δ -0.05 [-0.19, +0.17] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.03 [-0.16, +0.10]
+IF0 − IF4cH [Q4' phân rã: file tiếng Anh v2 khác nhau] M_MAV (H7s): Δ -0.04 CI95 [-0.08, +0.07] dyad [-0.12, +0.11] CI90 [-0.07, +0.05] sạch +0.00 MDE 0.11 sàn 0.013 → không tác động (tương đương ±0.3)
+      M_HI: Δ -0.04 [-0.12, +0.11] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ -0.00 [-0.10, +0.06] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.02 [-0.07, +0.09]
+I01 − I00 [sàn seed 21] M_MAV (H7s): Δ +0.01 CI95 [-0.11, +0.06] dyad [-0.14, +0.10] CI90 [-0.10, +0.05] sạch -0.03 MDE 0.13 sàn 0.013 → không tác động (tương đương ±0.3)
+      M_HI: Δ +0.05 [-0.14, +0.11] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ +0.03 [-0.13, +0.07] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ -0.05 [-0.14, +0.04]
+L01 − L00 [sàn seed 20] M_MAV (H7s): Δ -0.02 CI95 [-0.16, +0.15] dyad [-0.26, +0.27] CI90 [-0.14, +0.13] sạch -0.03 MDE 0.22 sàn 0.017 → không tác động (tương đương ±0.3)
+      M_HI: Δ +0.01 [-0.23, +0.24] → không tác động (tương đương ±0.3)
+      M_OOF4: Δ +0.08 [-0.02, +0.29] → không tác động (tương đương ±0.3)
+      H7 đầy đủ OOF4: Δ +0.12 [-0.01, +0.30]
+kiểm wiring_IF0f: {'delta_oof4_H7': 0.0, 'pass': True}
+kiểm wiring_L0f: {'delta_oof4_H7': 0.0, 'pass': True}
+kiểm manip_IF2: {'share_main_IF0': np.float64(0.3772749553446569), 'share_main_IF2': np.float64(0.033071031784015895), 'pass': np.True_}
+kiểm manip_IF3: {'share_lab': np.float64(0.5203704049535527), 'pass': np.True_}
+kiểm swap_IF4a_IF4cU: {'rows_a': 2227, 'rows_b': 2227, 'pass': np.True_}
+kiểm swap_IF4b_IF4cH: {'rows_a': 3059, 'rows_b': 3059, 'pass': np.True_}
+kiểm R_M_MAV: {'R': 1.212209302325577, 'numerator': 1.389999999999997, 'denominator': 1.1466666666666683, 'numerator_ci95': [0.729, 1.8]}
+kiểm R_M_OOF4: {'R': 0.7409090909090895, 'numerator': 0.543333333333333, 'denominator': 0.7333333333333343, 'numerator_ci95': [-0.052, 1.191]}
+(775 s)

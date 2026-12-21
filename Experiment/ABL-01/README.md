@@ -41,7 +41,7 @@ Cây linh kiện:
   - "không đóng góp": CI 95 % nằm trọn trong ±0.3 EER;
   - còn lại: "chưa kết luận".
 - **Đa so sánh:** khoảng 50 nhánh. Kết luận chính chỉ cho 9 giả thuyết H1–H9 (mục 6), hiệu chỉnh Holm trên 9 giả thuyết đó. Các nhánh khác chỉ mô tả, dùng để tìm hướng.
-- **Không chọn gì trên dev.** H8 của mỗi nhánh chỉnh lại C và tỉ lệ RFX trên OOF của chính nhánh đó (so bản đã chỉnh với bản đã chỉnh, CLAUDE.md §4.7), rồi chấm dev một lần.
+- **Không chọn gì trên dev.** H8 của mỗi nhánh chỉnh lại C và tỉ lệ RFX trên OOF của chính nhánh đó (so bản đã chỉnh với bản đã chỉnh, quy ước dự án §4.7), rồi chấm dev một lần.
 
 ## 3. Mức A: phân tích trên điểm, không học lại (CPU)
 
@@ -188,7 +188,7 @@ Tên tạm: *What matters in face–voice association under language shift? Abla
 
 ## 10. Kết quả
 
-Bản 28/11 06:40: [report.md](report.md), đủ 46 / 46 nhánh, mức A, mức B ở mức hệ và H1–H9 (notebook 31, `nammo0/flag-2027-r01-31-ablation`). Bảng mức hệ: [system_level.csv](system_level.csv); bảng mức đầu học (phụ): [head_level.csv](head_level.csv).
+Bản 28/11 06:40: report.md, đủ 46 / 46 nhánh, mức A, mức B ở mức hệ và H1–H9 (notebook 31, `flag-2027-r01-31-ablation`). Bảng mức hệ: [system_level.csv](system_level.csv); bảng mức đầu học (phụ): [head_level.csv](head_level.csv).
 
 - **Tái lập:** notebook 31 dựng lại dòng 3, 6, 7, 8 từ bảng luồng, lệch tối đa 1.1 × 10⁻⁶ so với file điểm chính thức, VAL4 trùng; L00, X00, I00 + I01 trùng đợt 3 (Spearman 1.0000). Sàn seed ở mức hệ H7: RFX 0.125, đầu nguyên mẫu 0.065.
 - **Mức B, đọc chính thức trên H7** (41 nhánh): 6 có ích, 13 không đóng góp, 22 chưa kết luận, không nhánh nào có hại; 20 nhánh đổi nhãn so với mức đầu học. Có ích: L30 không người phụ +1.38 (CI 0.72–2.06; H6 +3.58), L32 bỏ VoxCeleb2 khỏi LPCA +0.54, I20 đầu nguyên mẫu không người phụ +0.43, L27 +0.29, I22 bỏ VoxCeleb2 khỏi đầu nguyên mẫu +0.26, I10 bỏ tương phản +0.22. Đổi nhãn lớn: X20 +10.01 ở luồng T3 đứng riêng → −0.08 ở mức hệ; I12, I16 (có hại khi đứng riêng) → chưa kết luận; I21, I23, I11, X23 → không đóng góp.
@@ -200,7 +200,7 @@ Bản 28/11 06:40: [report.md](report.md), đủ 46 / 46 nhánh, mức A, mức 
 
 **Người dùng (27/11):** "Duyệt hết, yêu cầu cuối cùng của tôi là có bản trình bày gồm mục tiêu, phương pháp, kỳ vọng, kết quả, nguyên nhân có kết quả đó (đưa ra nhiều nguyên nhân nhất có thể nghĩ tới hoặc đánh giá được) của từng phương pháp, kiểm chứng được tái lập." Sản phẩm cuối: một bản trình bày (artifact dạng slide) và `report.md` trong thư mục này. Mỗi phương pháp (dòng 1–8 của bảng và mỗi linh kiện của ablation) có đủ sáu mục: mục tiêu, phương pháp, kỳ vọng (dự đoán ở mục 6 hoặc tiền lệ), kết quả (OOF và dev, CI), nguyên nhân (chia hai loại: đã kiểm bằng số của notebook 31, và giả thuyết chưa kiểm), kiểm chứng tái lập (slug và phiên bản notebook, phiên bản dataset, seed, kết quả dựng lại từ bảng luồng).
 
-**Mức D, cách làm:** `make_hindi.py` → dataset `ngnnguynchn/flag2027-r01-hindi-p` (riêng tư, chia nhóm; 8 124 file giọng Hindi của 84 người MAV v2 thuộc tập train, áp lọc F1 như train; 30 000 cặp thử ô `hi_ext`, fold của notebook 09, công thức cặp như 09, seed 2030). Đặc trưng: notebook 02 / 03 với `MANIFEST_NAME=MANIFEST_hi.csv` (split `hindi`, cắt mặt như MAV train), notebook 05 với `LORA_FROM=1` (nạp LoRA C1 đã học ở đợt 2, **không học lại**, chỉ trích `imagebind_c1`). Ba output gom vào relay `flag2027-r01-hindifeats-p`. Không đầu học và không bộ trộn nào học trên ô Hindi: 20 / 21 / 22 chỉ lấy hàng `split == "train"` để học; bộ trộn của 20 chỉ học trên `FUSER_CELLS = [v4_en, en_ext]`; 23 / 30 / 31 lọc OOF về hai ô đó trước khi học. Ô so khớp: `en_v2` = các cặp `en_ext` có giọng của người MAV v2; khoảng cách ngôn ngữ chưa nghe trên OOF = EER(hi_ext) − EER(en_v2) (cùng tập người, khác ngôn ngữ giọng).
+**Mức D, cách làm:** `make_hindi.py` → dataset `flag2027-r01-hindi-p` (riêng tư, chia nhóm; 8 124 file giọng Hindi của 84 người MAV v2 thuộc tập train, áp lọc F1 như train; 30 000 cặp thử ô `hi_ext`, fold của notebook 09, công thức cặp như 09, seed 2030). Đặc trưng: notebook 02 / 03 với `MANIFEST_NAME=MANIFEST_hi.csv` (split `hindi`, cắt mặt như MAV train), notebook 05 với `LORA_FROM=1` (nạp LoRA C1 đã học ở đợt 2, **không học lại**, chỉ trích `imagebind_c1`). Ba output gom vào relay `flag2027-r01-hindifeats-p`. Không đầu học và không bộ trộn nào học trên ô Hindi: 20 / 21 / 22 chỉ lấy hàng `split == "train"` để học; bộ trộn của 20 chỉ học trên `FUSER_CELLS = [v4_en, en_ext]`; 23 / 30 / 31 lọc OOF về hai ô đó trước khi học. Ô so khớp: `en_v2` = các cặp `en_ext` có giọng của người MAV v2; khoảng cách ngôn ngữ chưa nghe trên OOF = EER(hi_ext) − EER(en_v2) (cùng tập người, khác ngôn ngữ giọng).
 
 **Mức B, gốc so sánh:** mọi nhánh so với đối chứng học lại cùng đợt có ô Hindi (L00, I00, X00), không so với đợt 3; đợt 3 so với các đối chứng là phép kiểm tái lập (cùng công thức, lượt GPU khác). I00 + I01 (seed 0–4 và 5–9) phải dựng lại bộ 10 seed của đợt 3. Sàn seed = |ΔOOF4 H7| của L01 − L00 và I01 − I00; thiếu thì dùng 0,142. Mỗi nhánh chỉ thay bảng luồng của đúng đầu học đó, hai đầu kia giữ đối chứng; H8 của nhánh chọn lại C và tỉ lệ RFX trên OOF của chính nhánh. Sổ nhánh: `arms.tsv` (46 nhánh, khoá `ABL` dạng JSON đè hằng số trong khối Cấu hình); đẩy bằng `kaggle/clean_nb/push_abl.py`; slug `flag-2027-r01-abl-<tag>`; output `abl_<TAG>/`, gom vào relay `flag2027-r01-abl-p`.
 

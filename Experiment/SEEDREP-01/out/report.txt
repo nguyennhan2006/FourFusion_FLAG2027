@@ -1,0 +1,18 @@
+SEEDREP-01 (01/12 22:04), ước lượng official, bootstrap người mặt
+L30 (OOF4): SD 0.037, Δ̄ +1.710, khoảng gộp [0.973, 2.447], giữ 'mất': True
+   seed A L30   − L00   +1.743 [0.923, 2.568] harm
+   seed B L30b  − L01   +1.670 [0.877, 2.414] harm
+   seed C L30c  − L02   +1.717 [0.978, 2.492] harm
+L23 (OOF4): SD 0.029, Δ̄ +0.293, khoảng gộp [-0.027, 0.613], giữ 'mất': False
+   seed A L23   − L00   +0.327 [0.008, 0.566] harm
+   seed B L23b  − L01   +0.280 [-0.112, 0.627] inconcl
+   seed C L23c  − L02   +0.273 [-0.17, 0.65] inconcl
+C11 (OOF4): SD 0.055, Δ̄ +0.959, khoảng gộp [0.338, 1.579], giữ 'mất': True
+   seed A C11   − L00   +0.903 [0.266, 1.524] harm
+   seed B C11b  − L01   +1.013 [0.296, 1.55] harm
+   seed C C11c  − L02   +0.960 [0.339, 1.6] harm
+Q1 (M_MAV): SD 0.017, Δ̄ +1.049, khoảng gộp [0.576, 1.521], giữ 'mất': True
+   seed A IF2   − IF0   +1.033 [0.546, 1.52] harm
+   seed B IF2b  − IF0b  +1.067 [0.603, 1.554] harm
+   seed C IF2c  − IF0c  +1.047 [0.591, 1.529] harm
+Luật: R1 (SD lớn nhất 0.055, ngưỡng 0.15)

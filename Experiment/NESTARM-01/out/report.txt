@@ -1,0 +1,28 @@
+NESTARM-01 (09/12 12:50), ước lượng official; kiểm L00 lồng 0.0e+00; nối dây trượt []
+Q1   IF2-IF0    M_MAV * chéo +1.03 [0.654, 1.339] dy [0.39, 1.55] có tác động | lồng +1.00 [0.614, 1.353] dy [0.372, 1.584] có tác động
+Q1   IF2-IF0    M_HI    chéo +1.19 [0.62, 1.638] dy [0.194, 1.963] có tác động | lồng +1.18 [0.628, 1.659] dy [0.234, 1.965] có tác động
+Q1   IF2-IF0    M_OOF4  chéo +0.50 [0.144, 0.947] dy [-0.084, 1.241] chưa kết luận (nhạy với cách rút / người trùng) | lồng +0.64 [0.147, 1.007] dy [-0.142, 1.294] chưa kết luận (nhạy với cách rút / người trùng)
+Q2   IF1-IF0    M_MAV * chéo -0.10 [-0.348, 0.12] dy [-0.504, 0.232] chưa kết luận | lồng -0.17 [-0.375, 0.098] dy [-0.575, 0.25] chưa kết luận
+Q2   IF1-IF0    M_HI    chéo +0.25 [-0.194, 0.522] dy [-0.485, 0.749] chưa kết luận | lồng +0.17 [-0.236, 0.583] dy [-0.571, 0.855] chưa kết luận
+Q2   IF1-IF0    M_OOF4  chéo -0.16 [-0.379, 0.115] dy [-0.527, 0.273] chưa kết luận | lồng -0.05 [-0.324, 0.279] dy [-0.526, 0.366] không tác động (tương đương ±0.3)
+Q3   IF3-L0x    M_MAV * chéo -0.50 [-1.006, -0.019] dy [-1.389, 0.351] chưa kết luận (nhạy với cách rút / người trùng) | lồng -0.59 [-1.023, -0.07] dy [-1.353, 0.359] chưa kết luận (nhạy với cách rút / người trùng)
+Q3   IF3-L0x    M_HI    chéo -0.55 [-1.307, 0.252] dy [-1.943, 0.925] chưa kết luận | lồng -0.54 [-1.276, 0.284] dy [-1.931, 0.98] chưa kết luận
+Q3   IF3-L0x    M_OOF4  chéo +0.10 [-0.463, 0.535] dy [-0.791, 0.785] chưa kết luận | lồng +0.06 [-0.435, 0.496] dy [-0.759, 0.771] chưa kết luận
+Q4   IF4a-IF0   M_MAV   chéo -0.03 [-0.177, 0.05] dy [-0.251, 0.119] không tác động (tương đương ±0.3) | lồng -0.08 [-0.206, 0.035] dy [-0.289, 0.113] không tác động (tương đương ±0.3)
+Q4   IF4a-IF0   M_HI  * chéo -0.16 [-0.408, -0.033] dy [-0.524, 0.067] chưa kết luận | lồng -0.25 [-0.457, -0.055] dy [-0.596, 0.083] chưa kết luận
+Q4   IF4a-IF0   M_OOF4  chéo +0.08 [-0.027, 0.183] dy [-0.089, 0.226] không tác động (tương đương ±0.3) | lồng +0.07 [-0.021, 0.189] dy [-0.084, 0.238] không tác động (tương đương ±0.3)
+Q4'  IF4b-IF0   M_MAV   chéo -0.18 [-0.341, -0.073] dy [-0.425, 0.014] chưa kết luận | lồng -0.20 [-0.332, -0.053] dy [-0.404, 0.031] chưa kết luận
+Q4'  IF4b-IF0   M_HI  * chéo -0.28 [-0.513, -0.102] dy [-0.696, 0.007] chưa kết luận | lồng -0.33 [-0.556, -0.097] dy [-0.728, 0.067] chưa kết luận (nhạy với cách rút / người trùng)
+Q4'  IF4b-IF0   M_OOF4  chéo -0.04 [-0.174, 0.191] dy [-0.252, 0.208] không tác động (tương đương ±0.3) | lồng +0.02 [-0.152, 0.201] dy [-0.231, 0.224] không tác động (tương đương ±0.3)
+R M_MAV: chéo 1.21 (tử +1.39 [0.732, 1.802]) | lồng 1.28 (tử +1.36 [0.753, 1.826])
+R M_OOF4: chéo 0.74 (tử +0.54 [-0.055, 1.188]) | lồng 0.73 (tử +0.56 [-0.026, 1.174])
+quét L30-L00   OOF4 * chéo +1.74 [0.923, 2.568] harm | lồng +1.62 [0.903, 2.333] harm
+quét L30-L00   M_MAV  chéo +0.84 [-0.232, 1.87] inconcl | lồng +0.79 [-0.197, 1.723] inconcl
+quét L32-L00   OOF4 * chéo +0.45 [0.185, 0.721] harm | lồng +0.51 [0.186, 0.713] harm
+quét L32-L00   M_MAV  chéo +0.13 [-0.118, 0.387] inconcl | lồng +0.16 [-0.11, 0.393] inconcl
+quét I20-I00   OOF4   chéo +0.60 [0.134, 1.135] harm | lồng +0.68 [0.242, 1.224] harm
+quét I20-I00   M_MAV* chéo +0.62 [0.238, 0.956] harm | lồng +0.65 [0.331, 1.052] harm
+quét I33-I00   OOF4   chéo +0.25 [0.02, 0.469] inconcl | lồng +0.26 [0.023, 0.487] inconcl
+quét I33-I00   M_MAV* chéo +0.43 [0.235, 0.61] harm | lồng +0.43 [0.211, 0.632] harm
+r_a: {'L30': {'d_str': 3.707, 'cross': 0.4702814495099359, 'nest': 0.4379102598687173}, 'L32': {'d_str': 1.23, 'cross': 0.3658536585365848, 'nest': 0.41192411924119327}, 'I20': {'d_str': 8.663, 'cross': 0.06887529339335842, 'nest': 0.07887952595328837}, 'I33': {'d_str': 1.047, 'cross': 0.2419611588666035, 'nest': 0.24832855778414328}}
+đọc: A1 False; Q đổi (chính) ['IF4b-IF0']; quét đổi (chính) []; A3 True
