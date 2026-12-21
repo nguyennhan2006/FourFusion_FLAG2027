@@ -67,7 +67,10 @@ def load_nb32():
 def arm_folder(tag, head):
     hits = sorted(OUTPUTS.glob(f"*/abl_{tag}/streams_{head}_oof.csv"))
     # bỏ thư mục smoke (5 bước học, cùng tên nhánh); trước 29/11 17:30 thiếu dòng này, không ảnh hưởng các nhánh ISPA-FACTOR-01
-    hits = [h for h in hits if (h.parent / f"streams_{head}_dev.csv").exists() and "smoke" not in h.parent.parent.name]
+    # 13/12: bỏ cả lượt chạy lại SpeakingFaces (slug `-r01-sf-`, từ 05/12): tên xếp sau nên sorted()[-1] chọn nhầm
+    # (IF2: <account>__flag-2027-r01-sf-if2-r2 thay <account>__flag-2027-ifac-if2); số trong bài (eerpin.json 01/12) không bị
+    hits = [h for h in hits if (h.parent / f"streams_{head}_dev.csv").exists() and "smoke" not in h.parent.parent.name
+            and "-r01-sf-" not in h.parent.parent.name]
     return hits[-1].parent if hits else None
 
 
