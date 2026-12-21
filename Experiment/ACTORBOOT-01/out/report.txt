@@ -1,0 +1,11 @@
+bảng OOF: 108095 cặp, 196 người (hợp mặt và giọng), 196 người mặt
+drop LPCA                              OOF4: Δ +1.15  mặt [0.637, 1.756]  dyadic [0.245, 2.162]  theo người [0.278, 2.151]  → bền
+drop ISPA                              M_MAV: Δ +0.97  mặt [0.485, 1.488]  dyadic [0.063, 1.915]  theo người [0.09, 1.861]  → bền
+LPCA without auxiliary identities      OOF4: Δ +1.74  mặt [0.923, 2.568]  dyadic [0.456, 2.975]  theo người [0.567, 2.997]  → bền
+Q1 labelled share                      M_MAV: Δ +1.03  mặt [0.546, 1.52]  dyadic [0.093, 1.976]  theo người [0.195, 1.813]  → bền
+CLOOB                                  OOF4: Δ +0.90  mặt [0.266, 1.524]  dyadic [-0.121, 1.917]  theo người [-0.052, 1.93]  → phụ thuộc cách rút
+InfoLOOB                               OOF4: Δ +0.86  mặt [0.254, 1.504]  dyadic [-0.087, 1.934]  theo người [-0.024, 1.905]  → phụ thuộc cách rút
+drop Whisper                           OOF4: Δ +0.33  mặt [0.008, 0.566]  dyadic [-0.23, 0.741]  theo người [-0.187, 0.737]  → phụ thuộc cách rút
+drop ResNet293+ECAPA1024 from ISPA     M_MAV: Δ +0.43  mặt [0.235, 0.61]  dyadic [0.084, 0.814]  theo người [0.119, 0.723]  → bền
+trung vị tỉ số độ lệch chuẩn so với rút theo người mặt: {'dyad': 1.7405304869171223, 'actor': 1.6379576556120106}
+xong (315 s)

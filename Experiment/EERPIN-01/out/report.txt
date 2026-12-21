@@ -1,0 +1,28 @@
+kiểm bản bước so với results.json cũ: sai khác lớn nhất 5.30e-02
+OOF4: 1/66 phép so đổi nhãn: drop:ISPA inconcl→harm (Δ +0.60→+0.60)
+M_MAV: 0/66 phép so đổi nhãn: 
+VAL4: 1/66 phép so đổi nhãn: I40 inconcl→equiv (Δ -0.13→-0.12)
+H7s: bước {'OOF4': 21.153333333333332, 'M_MAV': 24.79, 'VAL4': 20.084678423884966}; chính thức {'OOF4': 21.153333333333332, 'M_MAV': 24.790000000000003, 'VAL4': 20.079428790215974}
+chênh trung bình |Δ_chính thức − Δ_bước|: {'OOF4': 1.7225278442669096e-15, 'M_MAV': 3.552713678800501e-15, 'VAL4': 0.012625529934067424}
+(1253 s)
+ISPA-FACTOR-01 (thước đo chính của từng câu):
+  IF0f − I00 [kiểm nối dây 21] M_OOF4: bước Δ +0.00 không tác động (tương đương ±0.3) | chính thức Δ +0.00 CI95 [0.0, 0.0] dyad [0.0, 0.0] không tác động (tương đương ±0.3)
+  L0f − L00 [kiểm nối dây 20] M_OOF4: bước Δ +0.00 không tác động (tương đương ±0.3) | chính thức Δ +0.00 CI95 [0.0, 0.0] dyad [0.0, 0.0] không tác động (tương đương ±0.3)
+  IF0 − IF0f [mô tả: bỏ người phụ trùng (21)] M_MAV: bước Δ +0.03 không tác động (tương đương ±0.3) | chính thức Δ +0.03 CI95 [-0.05, 0.127] dyad [-0.089, 0.165] không tác động (tương đương ±0.3)
+  L0x − L00 [mô tả: bỏ người phụ trùng (20)] M_MAV: bước Δ -0.08 không tác động (tương đương ±0.3) | chính thức Δ -0.08 CI95 [-0.192, 0.104] dyad [-0.281, 0.218] không tác động (tương đương ±0.3)
+  IF2 − IF0 [Q1 tỉ trọng người có nhãn] M_MAV: bước Δ +1.03 có tác động | chính thức Δ +1.03 CI95 [0.654, 1.339] dyad [0.39, 1.55] có tác động
+  IF1 − IF0 [Q2 khối encoder] M_MAV: bước Δ -0.10 chưa kết luận | chính thức Δ -0.10 CI95 [-0.348, 0.12] dyad [-0.504, 0.232] chưa kết luận
+  IF3 − L0x [Q3 LPCA có lô người có nhãn] M_MAV: bước Δ -0.50 chưa kết luận (nhạy với cách rút / người trùng) | chính thức Δ -0.50 CI95 [-1.006, -0.019] dyad [-1.389, 0.351] chưa kết luận (nhạy với cách rút / người trùng)
+  IF4a − IF0 [Q4 Urdu → Hindi chưa nghe] M_HI: bước Δ -0.16 chưa kết luận | chính thức Δ -0.16 CI95 [-0.408, -0.033] dyad [-0.524, 0.067] chưa kết luận
+  IF0 − IF4cU [Q4 phân rã: file tiếng Anh v1 khác nhau] M_MAV: bước Δ -0.02 không tác động (tương đương ±0.3) | chính thức Δ -0.02 CI95 [-0.093, 0.042] dyad [-0.125, 0.072] không tác động (tương đương ±0.3)
+  IF4a − IF4cU [Q4 phân rã: file Urdu so với lặp] M_HI: bước Δ -0.20 chưa kết luận | chính thức Δ -0.20 CI95 [-0.416, -0.05] dyad [-0.526, 0.064] chưa kết luận
+  IF4b − IF0 [Q4' Hindi đã nghe] M_HI: bước Δ -0.28 chưa kết luận | chính thức Δ -0.28 CI95 [-0.513, -0.102] dyad [-0.696, 0.007] chưa kết luận
+  IF4b − IF4cH [Q4' so với lặp tiếng Anh v2] M_HI: bước Δ -0.32 chưa kết luận (nhạy với cách rút / người trùng) | chính thức Δ -0.32 CI95 [-0.512, -0.135] dyad [-0.665, 0.008] chưa kết luận (nhạy với cách rút / người trùng)
+  IF0 − IF4cH [Q4' phân rã: file tiếng Anh v2 khác nhau] M_MAV: bước Δ -0.04 không tác động (tương đương ±0.3) | chính thức Δ -0.04 CI95 [-0.081, 0.063] dyad [-0.112, 0.103] không tác động (tương đương ±0.3)
+  I01 − I00 [sàn seed 21] M_MAV: bước Δ +0.01 không tác động (tương đương ±0.3) | chính thức Δ +0.01 CI95 [-0.113, 0.06] dyad [-0.139, 0.099] không tác động (tương đương ±0.3)
+  L01 − L00 [sàn seed 20] M_MAV: bước Δ -0.02 không tác động (tương đương ±0.3) | chính thức Δ -0.02 CI95 [-0.159, 0.15] dyad [-0.256, 0.272] không tác động (tương đương ±0.3)
+kiểm bản bước so với score.json: sai khác lớn nhất 0.00e+00
+R chính thức: R_M_MAV 1.21 (tử +1.39 [0.732, 1.802]), R_M_OOF4 0.74 (tử +0.54 [-0.055, 1.188])
+ISPA-FACTOR-01: 0/15 phép so đổi nhãn ở thước đo chính
+kiểm phép so cũ không đổi: sai khác lớn nhất 0.0e+00; phép so mới: IF0-IF4cU, IF4a-IF0, IF4a-IF4cU
+xong phần ISPA (482 s)

@@ -1,0 +1,288 @@
+{
+ "N": 10000,
+ "p_floor": 0.00019998000199980003,
+ "alpha": 0.05,
+ "family": "7 phép bỏ nhóm của một thước đo (lồng, 10 000 lần rút theo người mặt)",
+ "measures": {
+  "OOF4": {
+   "LPCA": {
+    "delta": 1.2033333333333331,
+    "ci95": [
+     0.683,
+     1.717
+    ],
+    "verdict": "harm",
+    "p": 0.00019998000199980003,
+    "p_holm": 0.0013998600139986002,
+    "p_bh": 0.0013998600139986002,
+    "p_holm14": 0.0027997200279972004,
+    "p_bh14": 0.0014,
+    "loss_holm": true,
+    "loss_bh": true,
+    "loss_holm14": true,
+    "loss_bh14": true
+   },
+   "ISPA": {
+    "delta": 0.7333333333333343,
+    "ci95": [
+     0.102,
+     1.36
+    ],
+    "verdict": "harm",
+    "p": 0.0204,
+    "p_holm": 0.12240000000000001,
+    "p_bh": 0.0714,
+    "p_holm14": 0.2424,
+    "p_bh14": 0.0714,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "LPCA norms": {
+    "delta": -0.026666666666667282,
+    "ci95": [
+     -0.154,
+     0.14
+    ],
+    "verdict": "equiv",
+    "p": 0.9538,
+    "p_holm": 1.0,
+    "p_bh": 0.9538,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "XALL": {
+    "delta": 0.03333333333333499,
+    "ci95": [
+     -0.073,
+     0.195
+    ],
+    "verdict": "equiv",
+    "p": 0.3768,
+    "p_holm": 1.0,
+    "p_bh": 0.6797000000000001,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9062666666666668,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "T3": {
+    "delta": 0.023333333333333428,
+    "ci95": [
+     -0.695,
+     0.533
+    ],
+    "verdict": "inconcl",
+    "p": 0.9242,
+    "p_holm": 1.0,
+    "p_bh": 0.9538,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "CCA": {
+    "delta": 0.13666666666666671,
+    "ci95": [
+     -0.129,
+     0.295
+    ],
+    "verdict": "equiv",
+    "p": 0.5062,
+    "p_holm": 1.0,
+    "p_bh": 0.70868,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "age": {
+    "delta": 0.043333333333336554,
+    "ci95": [
+     -0.133,
+     0.367
+    ],
+    "verdict": "inconcl",
+    "p": 0.3884,
+    "p_holm": 1.0,
+    "p_bh": 0.6797000000000001,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9062666666666668,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   }
+  },
+  "M_MAV": {
+   "LPCA": {
+    "delta": 0.7700000000000031,
+    "ci95": [
+     0.115,
+     1.464
+    ],
+    "verdict": "harm",
+    "p": 0.0202,
+    "p_holm": 0.1212,
+    "p_bh": 0.0707,
+    "p_holm14": 0.2424,
+    "p_bh14": 0.0714,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "ISPA": {
+    "delta": 0.9699999999999989,
+    "ci95": [
+     0.466,
+     1.53
+    ],
+    "verdict": "harm",
+    "p": 0.0002,
+    "p_holm": 0.0014,
+    "p_bh": 0.0014,
+    "p_holm14": 0.0027997200279972004,
+    "p_bh14": 0.0014,
+    "loss_holm": true,
+    "loss_bh": true,
+    "loss_holm14": true,
+    "loss_bh14": true
+   },
+   "LPCA norms": {
+    "delta": 3.552713678800501e-15,
+    "ci95": [
+     -0.136,
+     0.145
+    ],
+    "verdict": "equiv",
+    "p": 0.8968,
+    "p_holm": 1.0,
+    "p_bh": 0.9846,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "XALL": {
+    "delta": -0.043333333333336554,
+    "ci95": [
+     -0.157,
+     0.158
+    ],
+    "verdict": "equiv",
+    "p": 0.9846,
+    "p_holm": 1.0,
+    "p_bh": 0.9846,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "T3": {
+    "delta": 0.02666666666666373,
+    "ci95": [
+     -0.299,
+     0.31
+    ],
+    "verdict": "equiv",
+    "p": 0.9392,
+    "p_holm": 1.0,
+    "p_bh": 0.9846,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "CCA": {
+    "delta": -0.003333333333337407,
+    "ci95": [
+     -0.216,
+     0.133
+    ],
+    "verdict": "equiv",
+    "p": 0.6168,
+    "p_holm": 1.0,
+    "p_bh": 0.9846,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   },
+   "age": {
+    "delta": 0.006666666666660603,
+    "ci95": [
+     -0.195,
+     0.206
+    ],
+    "verdict": "equiv",
+    "p": 0.9188,
+    "p_holm": 1.0,
+    "p_bh": 0.9846,
+    "p_holm14": 1.0,
+    "p_bh14": 0.9846,
+    "loss_holm": false,
+    "loss_bh": false,
+    "loss_holm14": false,
+    "loss_bh14": false
+   }
+  }
+ },
+ "summary": {
+  "OOF4": {
+   "loss_holm": [
+    "LPCA"
+   ],
+   "loss_bh": [
+    "LPCA"
+   ],
+   "loss_holm14": [
+    "LPCA"
+   ],
+   "loss_bh14": [
+    "LPCA"
+   ],
+   "loss_raw": [
+    "LPCA",
+    "ISPA"
+   ]
+  },
+  "M_MAV": {
+   "loss_holm": [
+    "ISPA"
+   ],
+   "loss_bh": [
+    "ISPA"
+   ],
+   "loss_holm14": [
+    "ISPA"
+   ],
+   "loss_bh14": [
+    "ISPA"
+   ],
+   "loss_raw": [
+    "LPCA",
+    "ISPA"
+   ]
+  }
+ }
+}

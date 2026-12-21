@@ -1,0 +1,124 @@
+{
+ "n": 10000,
+ "seed": 1,
+ "estimator": "official",
+ "rows": {
+  "sBase": {
+   "files": [
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-fulltrain-10-s1\\scores_row1_btc_s1.csv",
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-fulltrain-10-s2\\scores_row1_btc_s2.csv",
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-fulltrain-10-s3\\scores_row1_btc_s3.csv"
+   ],
+   "cells": {
+    "ng/En": 35.43165467625899,
+    "g/En": 45.08050089445438,
+    "ng/Ur": 28.214285714285715,
+    "g/Ur": 43.214285714285715,
+    "VAL4": 37.9851817498212
+   },
+   "ci95": [
+    33.5167608502005,
+    41.52759693123914
+   ],
+   "seed_val4": [
+    42.60405960945529,
+    37.671235615647525,
+    37.51156217882837
+   ],
+   "seed_mean": 39.26228580131039,
+   "seed_sd": 2.8951620058657923
+  },
+  "sIB": {
+   "files": [
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-r01-12-ib-zeroshot-b\\scores_row3_ib.csv"
+   ],
+   "cells": {
+    "ng/En": 26.42857142857143,
+    "g/En": 40.250447227191415,
+    "ng/Ur": 33.92857142857143,
+    "g/Ur": 42.14285714285713,
+    "VAL4": 35.687611806797854
+   },
+   "ci95": [
+    32.969212022123685,
+    38.31578204404292
+   ],
+   "seed_val4": [
+    35.687611806797854
+   ],
+   "seed_mean": 35.687611806797854,
+   "seed_sd": null
+  },
+  "sXM": {
+   "files": [
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-r01-13-xmalign-s1\\scores_row4_s1.csv",
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-r01-13-xmalign-s2\\scores_row4_s2.csv",
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-r01-13-xmalign-s3\\scores_row4_s3.csv"
+   ],
+   "cells": {
+    "ng/En": 30.714285714285715,
+    "g/En": 46.94244604316547,
+    "ng/Ur": 33.92857142857143,
+    "g/Ur": 50.0,
+    "VAL4": 40.39632579650565
+   },
+   "ci95": [
+    37.47763194996344,
+    43.622439895421074
+   ],
+   "seed_val4": [
+    40.477232320966635,
+    39.96081706063721,
+    40.825134168157426
+   ],
+   "seed_mean": 40.421061183253755,
+   "seed_sd": 0.43488781670908755
+  },
+  "sLoRA": {
+   "files": [
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-fulltrain-lora1-h02\\scores_row5_s1.csv",
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-fulltrain-lora2-h03\\scores_row5_s2.csv",
+    "E:\\FLAG2027_r01_outputs\\<account>__flag-2027-fulltrain-lora3-h02\\scores_row5_s3.csv"
+   ],
+   "cells": {
+    "ng/En": 21.428571428571427,
+    "g/En": 35.79136690647482,
+    "ng/Ur": 22.5,
+    "g/Ur": 35.35714285714285,
+    "VAL4": 28.769270298047275
+   },
+   "ci95": [
+    25.401684999432092,
+    32.72410975983422
+   ],
+   "seed_val4": [
+    30.995702160479645,
+    30.865464477383078,
+    30.233968077263206
+   ],
+   "seed_mean": 30.698378238375312,
+   "seed_sd": 0.40742859722007474
+  },
+  "sHseven": {
+   "files": [
+    "pack:scores_dev.parquet[base]"
+   ],
+   "cells": {
+    "ng/En": 13.129496402877697,
+    "g/En": 25.402504472271914,
+    "ng/Ur": 15.714285714285714,
+    "g/Ur": 26.071428571428573,
+    "VAL4": 20.079428790215974
+   },
+   "ci95": [
+    17.350233234609206,
+    23.573684625331282
+   ],
+   "seed_val4": [
+    20.079428790215974
+   ],
+   "seed_mean": 20.079428790215974,
+   "seed_sd": null
+  }
+ }
+}

@@ -1,0 +1,263 @@
+REVSTAT-01: 10000 lần rút seed 1 (smoke False); 10028 s; kiểm cột {'nest_vs_pack': 0.0, 'fuser_vs_pack': 0.0, 'fuser_base': 0.0, 'fuser_dev_vs_pack': 0.0}
+lệch so với BOOT10K-01: 0
+
+Q-B độ lệch và BCa:
+  VAL4 {'n': 101, 'share_negative': 0.801980198019802, 'median': -0.1446513533592224, 'median_abs': 0.15781420469284058}
+  OOF {'n': 218, 'share_negative': 0.481651376146789, 'median': 7.838010787963867e-05, 'median_abs': 0.019502582028508186}
+  luật R2 cho VAL4: True
+  nhãn đổi dưới BCa: [('T2 drop LPCA norms', 'VAL4'), ('T2 drop T3', 'VAL4'), ('T2 drop age', 'OOF4'), ('T4 F3', 'OOF4'), ('arm I01', 'VAL4'), ('arm I15', 'OOF4'), ('arm I16', 'M_MAV'), ('arm I20', 'VAL4'), ('arm I21', 'OOF4'), ('arm I22', 'OOF4'), ('arm I32', 'VAL4'), ('arm I40', 'VAL4'), ('arm L10', 'OOF4'), ('arm L11', 'OOF4'), ('arm L11', 'M_MAV'), ('arm L12', 'OOF4'), ('arm L12', 'M_MAV'), ('arm L20', 'OOF4'), ('arm L20', 'VAL4'), ('arm L21', 'VAL4'), ('arm L22', 'OOF4'), ('arm L23', 'OOF4'), ('arm L24', 'M_MAV'), ('arm L24', 'VAL4'), ('arm L26', 'VAL4'), ('arm L27', 'VAL4'), ('arm L32', 'VAL4'), ('arm L34', 'VAL4'), ('arm L41', 'VAL4'), ('arm L42', 'OOF4'), ('arm X21', 'VAL4'), ('arm X23', 'VAL4'), ('arm A10', 'M_MAV'), ('arm A12', 'OOF4'), ('arm C10', 'VAL4'), ('arm C11', 'VAL4'), ('arm IF0', 'VAL4'), ('arm IF2', 'OOF4'), ('nest − cross', 'OOF4'), ('frozen XALL', 'OOF4'), ('frozen XALL', 'VAL4'), ('nest drop T3', 'M_MAV'), ('frozen T3', 'OOF4'), ('frozen T3', 'VAL4'), ('nest drop CCA', 'OOF4'), ('nest drop age', 'OOF4'), ('sens w0.7', 'OOF4'), ('sens C10.0', 'VAL4'), ('sens oracle', 'VAL4')]
+  nhãn giữ riêng lồng đổi dưới BCa: []
+
+Trò chơi N OOF4: M đủ 21.04, chỉ điều kiện 32.83, v(N) 11.79 [10.161, 13.481]; tổng giữ riêng 33.51, LOO 2.15; tỉ số 2.84 [2.558, 3.112], 0.182 [0.102, 0.263]
+  LPCA        giữ riêng  10.42 [9.069, 11.895]  Shapley   4.26 [3.649, 4.889]  LOO +1.20 [0.683, 1.717] harm
+  ISPA        giữ riêng   9.60 [7.833, 11.406]  Shapley   3.68 [2.79, 4.57]  LOO +0.73 [0.102, 1.36] harm
+  LPCA norms  giữ riêng  -0.03 [-0.14, 0.119]  Shapley  -0.01 [-0.062, 0.054]  LOO -0.03 [-0.154, 0.14] equiv
+  XALL        giữ riêng   1.99 [0.811, 3.174]  Shapley   0.46 [0.163, 0.795]  LOO +0.03 [-0.073, 0.195] equiv
+  T3          giữ riêng   7.51 [5.799, 9.173]  Shapley   2.36 [1.521, 3.085]  LOO +0.02 [-0.695, 0.533] inconcl
+  CCA         giữ riêng   2.69 [1.317, 3.987]  Shapley   0.70 [0.336, 1.018]  LOO +0.14 [-0.129, 0.295] equiv
+  age         giữ riêng   1.33 [0.346, 2.368]  Shapley   0.34 [0.019, 0.674]  LOO +0.04 [-0.133, 0.367] inconcl
+  giữ K1 LPCA                +1.37 [0.506, 2.113] harm (BCa harm)
+  giữ K1 ISPA                +2.19 [1.327, 3.04] harm (BCa harm)
+  giữ K1 LPCA norms          +11.83 [10.183, 13.483] harm (BCa harm)
+  giữ K1 XALL                +9.80 [8.505, 11.127] harm (BCa harm)
+  giữ K1 T3                  +4.29 [2.959, 5.676] harm (BCa harm)
+  giữ K1 CCA                 +9.10 [7.695, 10.622] harm (BCa harm)
+  giữ K1 age                 +10.47 [8.842, 12.053] harm (BCa harm)
+  giữ K2 P                   +1.32 [0.551, 2.056] harm (BCa harm)
+  giữ K2 I                   +1.35 [0.789, 1.835] harm (BCa harm)
+  giữ K2 P_age               +1.14 [0.419, 1.956] harm (BCa harm)
+  giữ K2 I_age               +1.26 [0.725, 1.712] harm (BCa harm)
+  giữ K3 pair                +0.24 [-0.219, 0.745] inconcl (BCa inconcl)
+  giữ J2 pair+norms          +0.35 [-0.2, 0.755] inconcl (BCa inconcl)
+  giữ J1 keep LPCA ISPA T3   +0.27 [-0.113, 0.641] inconcl (BCa inconcl)
+  thêm pair-LPCA             -1.13 [-1.842, -0.253] help
+  thêm pair-ISPA             -1.95 [-2.526, -1.277] help
+  tốt nhất cỡ 1: LPCA +1.37
+  tốt nhất cỡ 2: LPCA+ISPA +0.24
+  tốt nhất cỡ 3: LPCA+ISPA+XALL +0.14
+  tốt nhất cỡ 4: LPCA+ISPA+XALL+CCA +0.03
+  tốt nhất cỡ 5: LPCA+ISPA+XALL+CCA+age -0.02
+  tốt nhất cỡ 6: LPCA+ISPA+XALL+T3+CCA+age -0.03
+  tốt nhất cỡ 7: LPCA+ISPA+LPCA norms+XALL+T3+CCA+age +0.00
+  tương tác (I, CI95, nhãn, p BH):
+    LPCA|ISPA                -4.28 [-5.046, -3.578] redundancy p_BH 0.000
+    LPCA|T3                  -3.18 [-3.72, -2.72] redundancy p_BH 0.000
+    ISPA|T3                  -3.04 [-3.648, -2.459] redundancy p_BH 0.000
+    LPCA|CCA                 -0.87 [-1.19, -0.546] redundancy p_BH 0.000
+    ISPA|CCA                 -0.69 [-1.092, -0.363] redundancy p_BH 0.000
+    ISPA|XALL                -0.56 [-0.952, -0.131] redundancy p_BH 0.021
+    LPCA|XALL                -0.54 [-0.804, -0.279] redundancy p_BH 0.000
+    XALL|T3                  -0.52 [-0.844, -0.196] redundancy p_BH 0.003
+    T3|CCA                   -0.50 [-1.049, 0.137] inconcl p_BH 0.180
+    LPCA|age                 -0.34 [-0.624, -0.029] redundancy p_BH 0.063
+    CCA|age                  -0.31 [-0.504, -0.077] redundancy p_BH 0.021
+    T3|age                   -0.30 [-0.579, 0.017] inconcl p_BH 0.123
+    ISPA|age                 -0.25 [-0.605, 0.077] inconcl p_BH 0.207
+    XALL|CCA                 -0.22 [-0.462, 0.023] inconcl p_BH 0.134
+    XALL|age                 -0.10 [-0.278, 0.051] equiv p_BH 0.246
+    ISPA|LPCA norms          -0.05 [-0.099, 0.06] equiv p_BH 0.526
+    LPCA norms|XALL          -0.02 [-0.046, 0.035] equiv p_BH 0.773
+    LPCA|LPCA norms          -0.02 [-0.168, 0.128] equiv p_BH 0.846
+    LPCA norms|age           +0.02 [-0.023, 0.07] equiv p_BH 0.417
+    LPCA norms|CCA           +0.02 [-0.043, 0.061] equiv p_BH 0.773
+    LPCA norms|T3            +0.05 [-0.031, 0.09] equiv p_BH 0.517
+
+Trò chơi N M_MAV: M đủ 24.72, chỉ điều kiện 35.78, v(N) 11.07 [9.315, 12.893]; tổng giữ riêng 33.13, LOO 1.73; tỉ số 2.99 [2.749, 3.252], 0.156 [0.079, 0.232]
+  LPCA        giữ riêng   9.23 [7.783, 10.668]  Shapley   3.48 [2.666, 4.304]  LOO +0.77 [0.115, 1.464] harm
+  ISPA        giữ riêng  10.08 [8.225, 12.016]  Shapley   3.99 [3.128, 4.894]  LOO +0.97 [0.466, 1.53] harm
+  LPCA norms  giữ riêng  -0.02 [-0.123, 0.089]  Shapley  -0.01 [-0.062, 0.043]  LOO +0.00 [-0.136, 0.145] equiv
+  XALL        giữ riêng   2.27 [1.03, 3.619]  Shapley   0.56 [0.229, 0.926]  LOO -0.04 [-0.157, 0.158] equiv
+  T3          giữ riêng   7.64 [6.267, 9.083]  Shapley   2.34 [1.799, 2.881]  LOO +0.03 [-0.299, 0.31] equiv
+  CCA         giữ riêng   2.95 [1.755, 4.228]  Shapley   0.65 [0.274, 0.989]  LOO -0.00 [-0.216, 0.133] equiv
+  age         giữ riêng   0.97 [0.174, 1.807]  Shapley   0.06 [-0.221, 0.349]  LOO +0.01 [-0.195, 0.206] equiv
+  giữ K1 LPCA                +1.83 [1.135, 2.585] harm (BCa harm)
+  giữ K1 ISPA                +0.99 [0.098, 1.845] harm (BCa harm)
+  giữ K1 LPCA norms          +11.09 [9.319, 12.917] harm (BCa harm)
+  giữ K1 XALL                +8.79 [7.158, 10.439] harm (BCa harm)
+  giữ K1 T3                  +3.42 [2.253, 4.661] harm (BCa harm)
+  giữ K1 CCA                 +8.11 [6.516, 9.716] harm (BCa harm)
+  giữ K1 age                 +10.09 [8.371, 11.859] harm (BCa harm)
+  giữ K2 P                   +1.78 [1.082, 2.507] harm (BCa harm)
+  giữ K2 I                   +0.46 [-0.171, 1.085] inconcl (BCa inconcl)
+  giữ K2 P_age               +2.14 [1.405, 2.877] harm (BCa harm)
+  giữ K2 I_age               +0.78 [0.072, 1.396] harm (BCa harm)
+  giữ K3 pair                -0.04 [-0.429, 0.323] inconcl (BCa inconcl)
+  giữ J2 pair+norms          -0.00 [-0.404, 0.364] inconcl (BCa inconcl)
+  giữ J1 keep LPCA ISPA T3   -0.04 [-0.359, 0.272] inconcl (BCa inconcl)
+  thêm pair-LPCA             -1.88 [-2.724, -1.105] help
+  thêm pair-ISPA             -1.03 [-1.778, -0.271] help
+  tốt nhất cỡ 1: ISPA +0.99
+  tốt nhất cỡ 2: LPCA+ISPA -0.04
+  tốt nhất cỡ 3: LPCA+ISPA+XALL -0.08
+  tốt nhất cỡ 4: LPCA+ISPA+XALL+T3 -0.09
+  tốt nhất cỡ 5: LPCA+ISPA+XALL+T3+age -0.07
+  tốt nhất cỡ 6: LPCA+ISPA+LPCA norms+T3+CCA+age -0.04
+  tốt nhất cỡ 7: LPCA+ISPA+LPCA norms+XALL+T3+CCA+age +0.00
+  tương tác (I, CI95, nhãn, p BH):
+    LPCA|ISPA                -4.12 [-4.794, -3.44] redundancy p_BH 0.000
+    ISPA|T3                  -3.11 [-3.74, -2.511] redundancy p_BH 0.000
+    LPCA|T3                  -2.89 [-3.327, -2.44] redundancy p_BH 0.000
+    ISPA|CCA                 -0.86 [-1.218, -0.506] redundancy p_BH 0.000
+    LPCA|CCA                 -0.79 [-1.074, -0.523] redundancy p_BH 0.000
+    T3|CCA                   -0.75 [-1.208, -0.34] redundancy p_BH 0.001
+    ISPA|XALL                -0.75 [-1.256, -0.257] redundancy p_BH 0.009
+    LPCA|XALL                -0.62 [-0.862, -0.357] redundancy p_BH 0.000
+    XALL|T3                  -0.54 [-0.841, -0.266] redundancy p_BH 0.000
+    T3|age                   -0.33 [-0.549, -0.089] redundancy p_BH 0.011
+    XALL|CCA                 -0.32 [-0.599, -0.05] redundancy p_BH 0.036
+    CCA|age                  -0.29 [-0.455, -0.139] inconcl p_BH 0.001
+    ISPA|age                 -0.24 [-0.503, 0.018] inconcl p_BH 0.117
+    XALL|age                 -0.07 [-0.211, 0.087] equiv p_BH 0.568
+    LPCA|age                 -0.07 [-0.341, 0.184] inconcl p_BH 0.650
+    ISPA|LPCA norms          -0.04 [-0.092, 0.011] equiv p_BH 0.190
+    LPCA norms|XALL          -0.02 [-0.04, 0.032] equiv p_BH 0.829
+    LPCA norms|T3            +0.00 [-0.035, 0.044] equiv p_BH 0.829
+    LPCA|LPCA norms          +0.02 [-0.101, 0.17] equiv p_BH 0.676
+    LPCA norms|age           +0.02 [-0.031, 0.058] equiv p_BH 0.650
+    LPCA norms|CCA           +0.05 [-0.027, 0.058] equiv p_BH 0.568
+
+Trò chơi C OOF4: M đủ 21.15, chỉ điều kiện 32.86, v(N) 11.70 [10.057, 13.464]; tổng giữ riêng 33.34, LOO 2.17; tỉ số 2.85 [2.56, 3.124], 0.185 [0.096, 0.256]
+  LPCA        giữ riêng  10.33 [8.961, 11.836]  Shapley   4.23 [3.623, 4.881]  LOO +1.15 [0.648, 1.754] harm
+  ISPA        giữ riêng   9.31 [7.585, 11.139]  Shapley   3.55 [2.695, 4.417]  LOO +0.60 [-0.009, 1.218] inconcl
+  LPCA norms  giữ riêng  -0.02 [-0.122, 0.111]  Shapley  -0.01 [-0.06, 0.056]  LOO +0.02 [-0.198, 0.145] equiv
+  XALL        giữ riêng   2.13 [0.896, 3.448]  Shapley   0.50 [0.184, 0.864]  LOO +0.01 [-0.079, 0.214] equiv
+  T3          giữ riêng   7.51 [5.776, 9.118]  Shapley   2.39 [1.619, 3.046]  LOO +0.21 [-0.46, 0.559] inconcl
+  CCA         giữ riêng   2.75 [1.464, 4.152]  Shapley   0.72 [0.382, 1.058]  LOO +0.06 [-0.139, 0.265] equiv
+  age         giữ riêng   1.34 [0.314, 2.377]  Shapley   0.33 [-0.008, 0.635]  LOO +0.13 [-0.162, 0.306] equiv
+  giữ K1 LPCA                +1.37 [0.566, 2.113] harm (BCa harm)
+  giữ K1 ISPA                +2.40 [1.481, 3.327] harm (BCa harm)
+  giữ K1 LPCA norms          +11.72 [10.062, 13.46] harm (BCa harm)
+  giữ K1 XALL                +9.57 [8.238, 10.937] harm (BCa harm)
+  giữ K1 T3                  +4.20 [2.999, 5.595] harm (BCa harm)
+  giữ K1 CCA                 +8.95 [7.499, 10.387] harm (BCa harm)
+  giữ K1 age                 +10.37 [8.769, 12.023] harm (BCa harm)
+  giữ K2 P                   +1.34 [0.658, 2.07] harm (BCa harm)
+  giữ K2 I                   +1.34 [0.752, 1.818] harm (BCa harm)
+  giữ K2 P_age               +1.12 [0.446, 1.965] harm (BCa harm)
+  giữ K2 I_age               +1.21 [0.688, 1.754] harm (BCa harm)
+  giữ K3 pair                +0.12 [-0.28, 0.745] inconcl (BCa inconcl)
+  giữ J2 pair+norms          +0.22 [-0.241, 0.692] inconcl (BCa inconcl)
+  giữ J1 keep LPCA ISPA T3   +0.21 [-0.143, 0.581] inconcl (BCa inconcl)
+  thêm pair-LPCA             -1.25 [-1.836, -0.375] help
+  thêm pair-ISPA             -2.27 [-2.859, -1.479] help
+  tốt nhất cỡ 1: LPCA +1.37
+  tốt nhất cỡ 2: LPCA+ISPA +0.12
+  tốt nhất cỡ 3: LPCA+ISPA+age +0.16
+  tốt nhất cỡ 4: LPCA+ISPA+T3+CCA +0.04
+  tốt nhất cỡ 5: LPCA+ISPA+XALL+T3+age -0.00
+  tốt nhất cỡ 6: LPCA+ISPA+LPCA norms+T3+CCA+age +0.01
+  tốt nhất cỡ 7: LPCA+ISPA+LPCA norms+XALL+T3+CCA+age +0.00
+  tương tác (I, CI95, nhãn, p BH):
+    LPCA|ISPA                -4.18 [-4.943, -3.465] redundancy p_BH 0.000
+    LPCA|T3                  -3.10 [-3.627, -2.644] redundancy p_BH 0.000
+    ISPA|T3                  -2.95 [-3.498, -2.38] redundancy p_BH 0.000
+    LPCA|CCA                 -0.92 [-1.238, -0.599] redundancy p_BH 0.000
+    ISPA|CCA                 -0.77 [-1.135, -0.411] redundancy p_BH 0.000
+    LPCA|XALL                -0.64 [-0.883, -0.315] redundancy p_BH 0.000
+    ISPA|XALL                -0.57 [-0.987, -0.161] redundancy p_BH 0.012
+    XALL|T3                  -0.55 [-0.938, -0.205] redundancy p_BH 0.005
+    T3|CCA                   -0.46 [-1.042, 0.166] inconcl p_BH 0.198
+    CCA|age                  -0.32 [-0.548, -0.115] redundancy p_BH 0.007
+    LPCA|age                 -0.31 [-0.595, -0.015] redundancy p_BH 0.088
+    T3|age                   -0.29 [-0.586, 0.017] inconcl p_BH 0.115
+    XALL|CCA                 -0.24 [-0.507, 0.005] inconcl p_BH 0.106
+    ISPA|age                 -0.20 [-0.557, 0.074] inconcl p_BH 0.207
+    XALL|age                 -0.12 [-0.308, 0.055] equiv p_BH 0.244
+    ISPA|LPCA norms          -0.03 [-0.09, 0.041] equiv p_BH 0.611
+    LPCA|LPCA norms          -0.03 [-0.169, 0.128] equiv p_BH 0.841
+    LPCA norms|XALL          -0.01 [-0.043, 0.058] equiv p_BH 0.921
+    LPCA norms|CCA           +0.02 [-0.042, 0.05] equiv p_BH 0.841
+    LPCA norms|age           +0.04 [-0.032, 0.063] equiv p_BH 0.611
+    LPCA norms|T3            +0.04 [-0.034, 0.083] equiv p_BH 0.611
+
+Trò chơi C M_MAV: M đủ 24.79, chỉ điều kiện 35.94, v(N) 11.15 [9.335, 12.942]; tổng giữ riêng 33.52, LOO 1.71; tỉ số 3.01 [2.746, 3.233], 0.153 [0.079, 0.236]
+  LPCA        giữ riêng   9.27 [7.79, 10.672]  Shapley   3.49 [2.675, 4.339]  LOO +0.79 [0.116, 1.54] harm
+  ISPA        giữ riêng   9.98 [8.141, 11.8]  Shapley   3.99 [3.144, 4.832]  LOO +0.97 [0.453, 1.506] harm
+  LPCA norms  giữ riêng  -0.01 [-0.106, 0.087]  Shapley   0.00 [-0.052, 0.044]  LOO +0.01 [-0.137, 0.136] equiv
+  XALL        giữ riêng   2.47 [1.11, 3.78]  Shapley   0.60 [0.219, 0.98]  LOO -0.06 [-0.176, 0.155] equiv
+  T3          giữ riêng   7.71 [6.253, 9.119]  Shapley   2.37 [1.842, 2.9]  LOO +0.07 [-0.228, 0.373] inconcl
+  CCA         giữ riêng   3.00 [1.743, 4.198]  Shapley   0.65 [0.266, 1.004]  LOO -0.04 [-0.238, 0.138] equiv
+  age         giữ riêng   1.09 [0.205, 1.883]  Shapley   0.04 [-0.239, 0.319]  LOO -0.04 [-0.219, 0.158] equiv
+  giữ K1 LPCA                +1.88 [1.147, 2.628] harm (BCa harm)
+  giữ K1 ISPA                +1.17 [0.257, 2.036] harm (BCa harm)
+  giữ K1 LPCA norms          +11.15 [9.329, 12.959] harm (BCa harm)
+  giữ K1 XALL                +8.68 [7.091, 10.366] harm (BCa harm)
+  giữ K1 T3                  +3.44 [2.23, 4.693] harm (BCa harm)
+  giữ K1 CCA                 +8.14 [6.607, 9.734] harm (BCa harm)
+  giữ K1 age                 +10.06 [8.318, 11.859] harm (BCa harm)
+  giữ K2 P                   +1.93 [1.162, 2.666] harm (BCa harm)
+  giữ K2 I                   +0.47 [-0.209, 1.105] inconcl (BCa inconcl)
+  giữ K2 P_age               +2.19 [1.411, 2.97] harm (BCa harm)
+  giữ K2 I_age               +0.81 [0.104, 1.508] harm (BCa harm)
+  giữ K3 pair                -0.10 [-0.467, 0.313] inconcl (BCa inconcl)
+  giữ J2 pair+norms          -0.10 [-0.478, 0.287] inconcl (BCa inconcl)
+  giữ J1 keep LPCA ISPA T3   -0.08 [-0.388, 0.256] inconcl (BCa inconcl)
+  thêm pair-LPCA             -1.97 [-2.754, -1.198] help
+  thêm pair-ISPA             -1.26 [-1.995, -0.451] help
+  tốt nhất cỡ 1: ISPA +1.17
+  tốt nhất cỡ 2: LPCA+ISPA -0.10
+  tốt nhất cỡ 3: LPCA+ISPA+LPCA norms -0.10
+  tốt nhất cỡ 4: LPCA+ISPA+XALL+age -0.12
+  tốt nhất cỡ 5: LPCA+ISPA+LPCA norms+XALL+age -0.12
+  tốt nhất cỡ 6: LPCA+ISPA+LPCA norms+T3+CCA+age -0.06
+  tốt nhất cỡ 7: LPCA+ISPA+LPCA norms+XALL+T3+CCA+age +0.00
+  tương tác (I, CI95, nhãn, p BH):
+    LPCA|ISPA                -4.00 [-4.679, -3.343] redundancy p_BH 0.000
+    ISPA|T3                  -3.07 [-3.667, -2.472] redundancy p_BH 0.000
+    LPCA|T3                  -2.89 [-3.315, -2.46] redundancy p_BH 0.000
+    ISPA|CCA                 -0.87 [-1.204, -0.528] redundancy p_BH 0.000
+    LPCA|CCA                 -0.83 [-1.092, -0.55] redundancy p_BH 0.000
+    ISPA|XALL                -0.80 [-1.307, -0.284] redundancy p_BH 0.007
+    LPCA|XALL                -0.69 [-0.932, -0.373] redundancy p_BH 0.000
+    T3|CCA                   -0.69 [-1.119, -0.258] redundancy p_BH 0.004
+    XALL|T3                  -0.62 [-0.923, -0.315] redundancy p_BH 0.000
+    T3|age                   -0.38 [-0.59, -0.108] redundancy p_BH 0.007
+    CCA|age                  -0.35 [-0.51, -0.15] redundancy p_BH 0.001
+    XALL|CCA                 -0.33 [-0.59, -0.034] redundancy p_BH 0.051
+    ISPA|age                 -0.24 [-0.504, -0.019] inconcl p_BH 0.059
+    XALL|age                 -0.09 [-0.223, 0.079] equiv p_BH 0.508
+    LPCA|age                 -0.08 [-0.348, 0.218] inconcl p_BH 0.771
+    ISPA|LPCA norms          -0.02 [-0.062, 0.02] equiv p_BH 0.472
+    LPCA norms|XALL          -0.00 [-0.035, 0.03] equiv p_BH 0.854
+    LPCA norms|age           +0.00 [-0.034, 0.049] equiv p_BH 0.821
+    LPCA|LPCA norms          +0.00 [-0.128, 0.143] equiv p_BH 0.854
+    LPCA norms|T3            +0.01 [-0.031, 0.047] equiv p_BH 0.771
+    LPCA norms|CCA           +0.03 [-0.022, 0.046] equiv p_BH 0.603
+
+Q-E thước đo vận hành (điểm; hiệu so với H7s, CI95):
+  OOF4     H7s               fnmr1 81.12 (+0.00 [0.0, 0.0])  fnmr5 58.70 (+0.00 [0.0, 0.0])  mindcf 0.94 (+0.00 [0.0, 0.0])
+  OOF4     no LPCA cos       fnmr1 83.27 (+2.15 [0.224, 3.901])  fnmr5 62.41 (+3.71 [1.863, 5.798])  mindcf 0.96 (+0.02 [0.001, 0.034])
+  OOF4     no ISPA cos       fnmr1 84.21 (+3.09 [0.591, 5.256])  fnmr5 61.04 (+2.34 [-0.021, 4.516])  mindcf 0.96 (+0.02 [-0.001, 0.042])
+  OOF4     pair only         fnmr1 82.71 (+1.59 [-0.46, 4.031])  fnmr5 59.31 (+0.61 [-1.273, 2.815])  mindcf 0.95 (+0.01 [-0.013, 0.031])
+  OOF4     LPCA family only  fnmr1 85.78 (+4.66 [2.113, 7.085])  fnmr5 64.22 (+5.53 [3.061, 8.073])  mindcf 0.97 (+0.03 [0.01, 0.051])
+  OOF4     conditions only   fnmr1 97.56 (+16.44 [12.225, 20.573])  fnmr5 88.01 (+29.32 [24.171, 34.743])  mindcf 1.00 (+0.06 [0.032, 0.102])
+  OOF4_NG  H7s               fnmr1 77.98 (+0.00 [0.0, 0.0])  fnmr5 52.71 (+0.00 [0.0, 0.0])  mindcf 0.93 (+0.00 [0.0, 0.0])
+  OOF4_NG  no LPCA cos       fnmr1 81.77 (+3.79 [0.404, 6.332])  fnmr5 58.02 (+5.31 [2.72, 8.172])  mindcf 0.95 (+0.03 [-0.0, 0.055])
+  OOF4_NG  no ISPA cos       fnmr1 81.55 (+3.57 [0.168, 6.007])  fnmr5 55.50 (+2.79 [0.267, 4.956])  mindcf 0.95 (+0.03 [-0.002, 0.05])
+  OOF4_NG  pair only         fnmr1 79.71 (+1.73 [-0.626, 4.743])  fnmr5 53.31 (+0.60 [-1.309, 2.834])  mindcf 0.94 (+0.01 [-0.016, 0.038])
+  OOF4_NG  LPCA family only  fnmr1 82.16 (+4.18 [0.777, 7.371])  fnmr5 57.63 (+4.93 [2.315, 7.657])  mindcf 0.95 (+0.03 [0.002, 0.063])
+  OOF4_NG  conditions only   fnmr1 96.95 (+18.97 [13.403, 23.445])  fnmr5 82.91 (+30.20 [24.055, 36.544])  mindcf 1.00 (+0.07 [0.039, 0.127])
+  OOF4_G   H7s               fnmr1 84.27 (+0.00 [0.0, 0.0])  fnmr5 64.69 (+0.00 [0.0, 0.0])  mindcf 0.96 (+0.00 [0.0, 0.0])
+  OOF4_G   no LPCA cos       fnmr1 84.77 (+0.51 [-1.041, 2.421])  fnmr5 66.80 (+2.11 [0.008, 4.465])  mindcf 0.96 (+0.01 [-0.004, 0.021])
+  OOF4_G   no ISPA cos       fnmr1 86.87 (+2.61 [0.261, 5.22])  fnmr5 66.58 (+1.89 [-0.801, 4.509])  mindcf 0.97 (+0.02 [-0.004, 0.037])
+  OOF4_G   pair only         fnmr1 85.71 (+1.45 [-0.613, 3.664])  fnmr5 65.31 (+0.63 [-1.579, 3.244])  mindcf 0.97 (+0.01 [-0.014, 0.028])
+  OOF4_G   LPCA family only  fnmr1 89.40 (+5.13 [2.746, 7.439])  fnmr5 70.81 (+6.13 [3.221, 9.074])  mindcf 0.98 (+0.03 [0.008, 0.049])
+  OOF4_G   conditions only   fnmr1 98.18 (+13.91 [10.475, 18.192])  fnmr5 93.12 (+28.43 [23.685, 33.676])  mindcf 1.00 (+0.04 [0.02, 0.084])
+  VAL4     H7s               fnmr1 89.10 (+0.00 [0.0, 0.0])  fnmr5 60.69 (+0.00 [0.0, 0.0])  mindcf 0.98 (+0.00 [0.0, 0.0])
+  VAL4     no LPCA cos       fnmr1 92.38 (+3.28 [-2.308, 8.362])  fnmr5 66.71 (+6.02 [0.403, 13.79])  mindcf 0.98 (+0.00 [-0.021, 0.08])
+  VAL4     no ISPA cos       fnmr1 94.44 (+5.34 [-1.099, 8.979])  fnmr5 62.05 (+1.36 [-4.19, 8.035])  mindcf 0.99 (+0.01 [-0.023, 0.071])
+  VAL4     pair only         fnmr1 90.94 (+1.84 [-5.484, 3.71])  fnmr5 59.25 (-1.44 [-6.298, 4.762])  mindcf 0.98 (-0.01 [-0.04, 0.021])
+  VAL4     LPCA family only  fnmr1 88.79 (-0.30 [-5.237, 6.739])  fnmr5 62.14 (+1.44 [-6.722, 9.288])  mindcf 0.96 (-0.02 [-0.046, 0.056])
+  VAL4     conditions only   fnmr1 98.61 (+9.51 [2.159, 22.813])  fnmr5 89.46 (+28.77 [15.838, 42.907])  mindcf 0.99 (+0.01 [-0.006, 0.166])
+  VAL4_NG  H7s               fnmr1 87.35 (+0.00 [0.0, 0.0])  fnmr5 50.08 (+0.00 [0.0, 0.0])  mindcf 0.97 (+0.00 [0.0, 0.0])
+  VAL4_NG  no LPCA cos       fnmr1 91.12 (+3.77 [-4.586, 10.793])  fnmr5 55.84 (+5.76 [-3.396, 20.048])  mindcf 0.98 (+0.01 [-0.031, 0.094])
+  VAL4_NG  no ISPA cos       fnmr1 92.92 (+5.56 [-4.014, 10.99])  fnmr5 46.43 (-3.65 [-9.204, 7.854])  mindcf 0.98 (+0.01 [-0.053, 0.07])
+  VAL4_NG  pair only         fnmr1 91.03 (+3.68 [-8.52, 5.527])  fnmr5 48.92 (-1.16 [-7.225, 9.311])  mindcf 0.96 (-0.01 [-0.065, 0.03])
+  VAL4_NG  LPCA family only  fnmr1 82.07 (-5.28 [-13.199, 6.451])  fnmr5 46.60 (-3.49 [-13.042, 12.717])  mindcf 0.93 (-0.05 [-0.115, 0.049])
+  VAL4_NG  conditions only   fnmr1 97.84 (+10.49 [2.43, 28.357])  fnmr5 84.75 (+34.66 [19.747, 53.431])  mindcf 0.99 (+0.02 [-0.009, 0.206])
+  VAL4_G   H7s               fnmr1 90.84 (+0.00 [0.0, 0.0])  fnmr5 71.30 (+0.00 [0.0, 0.0])  mindcf 0.99 (+0.00 [0.0, 0.0])
+  VAL4_G   no LPCA cos       fnmr1 93.63 (+2.79 [-3.856, 9.744])  fnmr5 77.58 (+6.28 [0.279, 13.539])  mindcf 0.98 (-0.01 [-0.023, 0.096])
+  VAL4_G   no ISPA cos       fnmr1 95.96 (+5.12 [-1.08, 12.19])  fnmr5 77.68 (+6.37 [-3.108, 12.331])  mindcf 1.00 (+0.00 [-0.005, 0.107])
+  VAL4_G   pair only         fnmr1 90.84 (+0.00 [-4.65, 3.532])  fnmr5 69.58 (-1.72 [-8.614, 3.311])  mindcf 0.99 (-0.00 [-0.032, 0.031])
+  VAL4_G   LPCA family only  fnmr1 95.52 (+4.68 [-2.195, 11.48])  fnmr5 77.67 (+6.37 [-4.722, 10.835])  mindcf 0.99 (-0.00 [-0.026, 0.121])
+  VAL4_G   conditions only   fnmr1 99.37 (+8.53 [0.272, 21.51])  fnmr5 94.17 (+22.87 [8.043, 35.802])  mindcf 1.00 (+0.01 [-0.007, 0.169])

@@ -1,0 +1,27 @@
+ISREV-01 phần B: trò chơi cốt lõi (học chéo), hệ tham chiếu so với hệ có LPCA (L0x) và ISPA (IF0) học lại không có 74 người phụ bị cờ
+thư mục: {'f1': 'E:\\FLAG2027_r01_relay\\abl\\merged\\abl\\abl_X00', 'ca': 'E:\\FLAG2027_r01_outputs\\<account>__flag-2027-ifac-if0\\abl_IF0', 'rfx': 'E:\\FLAG2027_r01_outputs\\<account>__flag-2027-ifac-l0x\\abl_L0x'}
+kiểm nối dây: SUBSET 0.0e+00; bộ rút REVSTAT Δ 0.0e+00, CI 0.000
+
+OOF4: M tham chiếu 21.15, M sạch 21.20; B1 Δ_sys +0.05 [-0.126, 0.244] equiv
+   bỏ LPCA        tham chiếu +1.15 [0.648, 1.754] harm              | sạch +1.20 [0.687, 1.701] harm
+   bỏ ISPA        tham chiếu +0.60 [-0.009, 1.218] inconcl          | sạch +0.64 [0.061, 1.271] harm
+   bỏ LPCA norms  tham chiếu +0.02 [-0.198, 0.145] equiv            | sạch -0.08 [-0.197, 0.146] equiv
+   bỏ XALL        tham chiếu +0.01 [-0.079, 0.214] equiv            | sạch -0.02 [-0.092, 0.212] equiv
+   bỏ T3          tham chiếu +0.21 [-0.46, 0.559] inconcl           | sạch +0.25 [-0.424, 0.641] inconcl
+   bỏ CCA         tham chiếu +0.06 [-0.139, 0.265] equiv            | sạch +0.15 [-0.124, 0.304] equiv
+   bỏ age         tham chiếu +0.13 [-0.162, 0.306] equiv            | sạch +0.20 [-0.13, 0.372] inconcl
+   ref   v(N) 11.70; R_alone 2.85 [2.56, 3.124]; R_rem 0.19 [0.096, 0.256]; cặp +0.12 [-0.28, 0.745] inconcl
+   clean v(N) 11.65; R_alone 2.85 [2.567, 3.137]; R_rem 0.20 [0.112, 0.279]; cặp +0.25 [-0.233, 0.834] inconcl
+
+M_MAV: M tham chiếu 24.79, M sạch 24.80; B1 Δ_sys +0.01 [-0.209, 0.224] equiv
+   bỏ LPCA        tham chiếu +0.79 [0.116, 1.54] harm               | sạch +0.91 [0.229, 1.644] harm
+   bỏ ISPA        tham chiếu +0.97 [0.453, 1.506] harm              | sạch +1.06 [0.504, 1.529] harm
+   bỏ LPCA norms  tham chiếu +0.01 [-0.137, 0.136] equiv            | sạch -0.04 [-0.141, 0.122] equiv
+   bỏ XALL        tham chiếu -0.06 [-0.176, 0.155] equiv            | sạch -0.09 [-0.187, 0.143] equiv
+   bỏ T3          tham chiếu +0.07 [-0.228, 0.373] inconcl          | sạch +0.12 [-0.191, 0.417] inconcl
+   bỏ CCA         tham chiếu -0.04 [-0.238, 0.138] equiv            | sạch +0.01 [-0.199, 0.168] equiv
+   bỏ age         tham chiếu -0.04 [-0.219, 0.158] equiv            | sạch +0.06 [-0.186, 0.222] equiv
+   ref   v(N) 11.15; R_alone 3.01 [2.746, 3.233]; R_rem 0.15 [0.079, 0.236]; cặp -0.10 [-0.467, 0.313] inconcl
+   clean v(N) 11.13; R_alone 3.00 [2.73, 3.22]; R_rem 0.18 [0.103, 0.262]; cặp -0.05 [-0.408, 0.353] inconcl
+
+luật đọc §3.6: {"removal_same": false, "ratios_same_side": true, "pair_same": true, "all": false}

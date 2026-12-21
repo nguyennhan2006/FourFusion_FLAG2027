@@ -1,0 +1,12 @@
+OOF4:
+  data      n 12  tệ hơn thô 5  BH 2  max-T 1  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: ['L30']
+  objective n 13  tệ hơn thô 2  BH 0  max-T 0  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: []
+  encoder   n 19  tệ hơn thô 1  BH 0  max-T 0  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: []
+  batching  n  4  tệ hơn thô 0  BH 0  max-T 0  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: []
+  câu 'dữ liệu có hiệu lớn nhất' sau BH: giữ
+M_MAV:
+  data      n 12  tệ hơn thô 2  BH 2  max-T 1  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: ['IF2']
+  objective n 13  tệ hơn thô 3  BH 0  max-T 0  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: []
+  encoder   n 19  tệ hơn thô 2  BH 1  max-T 1  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: []
+  batching  n  4  tệ hơn thô 0  BH 0  max-T 0  (tốt hơn thô 0 / BH 0 / max-T 0)  cận vượt biên: []
+  câu 'dữ liệu có hiệu lớn nhất' sau BH: giữ

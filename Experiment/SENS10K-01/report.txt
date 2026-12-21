@@ -1,0 +1,36 @@
+SENS10K-01, gộp 7 phần (13/12 00:41); phân tích ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'D']
+kiểm nối dây (1 000 lần, seed 0, so với số của nguồn; và bảng đủ / học chéo 10 000 lần so với BOOT10K-01): 623 nhóm so, lệch 0
+nhãn độ nhạy so được: 333, đổi khi lên 10 000 lần: 10
+  S1: 143 nhãn, đổi 1
+  S2: 25 nhãn, đổi 2
+  S3: 14 nhãn, đổi 1
+  S4: 42 nhãn, đổi 0
+  S5: 42 nhãn, đổi 5
+  S6: 67 nhãn, đổi 1
+  D: 0 nhãn, đổi 0
+   ĐỔI S1 oofclean drop:ISPA|base OOF4: {'ci95': [0.015, 1.313], 'ci90': [0.103, 1.207], 'verdict': 'harm'} → {'ci95': [-0.012, 1.348], 'ci90': [0.093, 1.228], 'verdict': 'inconcl'} | cách ngưỡng ở 1 000: {'ci95_excludes_0': 0.015}
+   ĐỔI S2 Q Q4' IF4b-IF0 M_MAV nested: {'ci95': [-0.332, -0.053], 'ci90': [-0.302, -0.079], 'ci95_dyad': [-0.404, 0.031], 'verdict': 'chưa kết luận'} → {'ci95': [-0.32, -0.053], 'ci90': [-0.299, -0.074], 'ci95_dyad': [-0.421, 0.038], 'verdict': 'không tác động (tương đương ±0.3)'} | cách ngưỡng ở 1 000: {'ci90_inside_margin': -0.002}
+   ĐỔI S2 R numerator M_OOF4 nest: {'ci95': [-0.026, 1.174], 'excl0': False} → {'ci95': [0.024, 1.199], 'excl0': True} | cách ngưỡng ở 1 000: {'ci95_excludes_0': -0.026}
+   ĐỔI S3 F3 nested M_MAV: {'ci95': [0.017, 0.328], 'ci90': [0.036, 0.302], 'verdict': 'inconcl'} → {'ci95': [0.008, 0.326], 'ci90': [0.032, 0.3], 'verdict': 'equiv'} | cách ngưỡng ở 1 000: {'ci95_excludes_0': 0.017, 'ci90_inside_margin': -0.002}
+   ĐỔI S5 frozen XALL OOF4: {'ci95': [-0.221, 0.342], 'ci90': [-0.152, 0.295], 'verdict': 'equiv'} → {'ci95': [-0.216, 0.353], 'ci90': [-0.155, 0.311], 'verdict': 'inconcl'} | cách ngưỡng ở 1 000: {'ci90_inside_margin': 0.005}
+   ĐỔI S5 reading XALL OOF4: {'ci95': [-0.255, 0.275], 'ci90': [-0.152, 0.295], 'reading': 'little use'} → {'ci95': [-0.265, 0.278], 'ci90': [-0.155, 0.311], 'reading': 'inconclusive'} | cách ngưỡng ở 1 000: {'ci90_inside_margin': 0.005}
+   ĐỔI S5 compensation XALL M_MAV: {'ci95': [-0.156, 0.321], 'ci90': [-0.115, 0.282], 'verdict': 'equiv'} → {'ci95': [-0.143, 0.345], 'ci90': [-0.103, 0.302], 'verdict': 'inconcl'} | cách ngưỡng ở 1 000: {'ci90_inside_margin': 0.018}
+   ĐỔI S5 compensation age M_MAV: {'ci95': [0.019, 0.817], 'ci90': [0.065, 0.756], 'verdict': 'harm'} → {'ci95': [-0.008, 0.81], 'ci90': [0.06, 0.74], 'verdict': 'inconcl'} | cách ngưỡng ở 1 000: {'ci95_excludes_0': 0.019}
+   ĐỔI S5 reading age M_MAV: {'ci95': [0.019, 0.817], 'ci90': [0.042, 0.775], 'reading': 'fuser recovers'} → {'ci95': [-0.008, 0.81], 'ci90': [0.024, 0.779], 'reading': 'inconclusive'} | cách ngưỡng ở 1 000: {'ci95_excludes_0': 0.019, 'comp_ci95_lo_above_0': 0.019}
+   ĐỔI S6 SFSUB age shapley: {'ci95': [0.005, 0.672], 'ci90': [0.062, 0.612], 'verdict': 'harm'} → {'ci95': [-0.001, 0.669], 'ci90': [0.057, 0.614], 'verdict': 'inconcl'} | cách ngưỡng ở 1 000: {'ci95_excludes_0': 0.005}
+S1 [1 000 / seed 0] đổi nhãn so với bảng đủ: VAL4-dup [] | OOF-clean [['drop:age|base', 'M_MAV', 'equiv', 'inconcl', -0.043, -0.105], ['fuser:F1|base', 'M_MAV', 'equiv', 'inconcl', 0.047, -0.14], ['fuser:F3|base', 'OOF4', 'equiv', 'inconcl', 0.09, 0.212], ['fuser:F3|base', 'M_MAV', 'inconcl', 'equiv', 0.157, 0.206], ['fuser:F7|base', 'M_MAV', 'inconcl', 'help', -0.17, -0.312]] → luật V2
+S1 [10 000 / seed 1] đổi nhãn so với bảng đủ: VAL4-dup [] | OOF-clean [['drop:age|base', 'M_MAV', 'equiv', 'inconcl', -0.043, -0.105], ['fuser:F1|base', 'M_MAV', 'equiv', 'inconcl', 0.047, -0.14], ['fuser:F3|base', 'OOF4', 'equiv', 'inconcl', 0.09, 0.212], ['fuser:F7|base', 'M_MAV', 'inconcl', 'help', -0.17, -0.312]] → luật V2
+S2 [1 000 / seed 0] {'A1': False, 'Q_flips_main': ['IF4b-IF0'], 'Q_flips_all': [['IF1-IF0', 'M_OOF4'], ['IF4b-IF0', 'M_HI']], 'scan_flips_main': [], 'scan_flips_all': [], 'A3_R_holds': True}
+S2 [10 000 / seed 1] {'A1': False, 'Q_flips_main': ['IF4b-IF0'], 'Q_flips_all': [['IF1-IF0', 'M_OOF4'], ['IF4b-IF0', 'M_MAV'], ['IF4b-IF0', 'M_HI']], 'scan_flips_main': [], 'scan_flips_all': [], 'A3_R_holds': True}
+S3 [1 000 / seed 0] {'changed_labels': [['F3', 'OOF4', 'equiv', 'inconcl']], 'rule': 'L2', 'L3_F4_harm_nested': False}
+S3 [10 000 / seed 1] {'changed_labels': [['F3', 'OOF4', 'equiv', 'inconcl']], 'rule': 'L2', 'L3_F4_harm_nested': False}
+S4 [1 000 / seed 0] nhãn trò chơi cũ = nhãn trò chơi C: True []; R5 ['LPCA', 'ISPA', 'LPCA norms', 'XALL', 'T3', 'CCA', 'age']; mọi CI95 của φC − φcũ loại 0 {'OOF4': True, 'M_MAV': True, 'G2': False, 'NG2': True} (200 lần rút)
+S4 [10 000 / seed 1] nhãn trò chơi cũ = nhãn trò chơi C: True []; R5 ['LPCA', 'ISPA', 'LPCA norms', 'XALL', 'T3', 'CCA', 'age']; mọi CI95 của φC − φcũ loại 0 {'OOF4': True, 'M_MAV': True, 'G2': False, 'NG2': True} (10000 lần rút)
+S5 [1 000 / seed 0] LPCA OOF4 inconclusive; LPCA M_MAV inconclusive; ISPA OOF4 inconclusive; ISPA M_MAV inconclusive; LPCA norms OOF4 inconclusive; LPCA norms M_MAV little use; XALL OOF4 little use; XALL M_MAV inconclusive; T3 OOF4 fuser recovers; T3 M_MAV fuser recovers; CCA OOF4 inconclusive; CCA M_MAV inconclusive; age OOF4 fuser recovers; age M_MAV fuser recovers
+S5 [10 000 / seed 1] LPCA OOF4 inconclusive; LPCA M_MAV inconclusive; ISPA OOF4 inconclusive; ISPA M_MAV inconclusive; LPCA norms OOF4 inconclusive; LPCA norms M_MAV little use; XALL OOF4 inconclusive; XALL M_MAV inconclusive; T3 OOF4 fuser recovers; T3 M_MAV fuser recovers; CCA OOF4 inconclusive; CCA M_MAV inconclusive; age OOF4 fuser recovers; age M_MAV inconclusive
+S6 [1 000 / seed 0] E1a +2.81 [2.108, 3.495] tái lập; E1b -0.51 [-1.127, 0.093] chưa kết luận; E2 +3.88 [3.099, 4.659] tái lập; E3 +1.37 [0.762, 1.963] tái lập; E4 +0.70 [0.187, 1.347] chưa kết luận; E5 +0.37 [-0.271, 1.063] chưa kết luận; E6 +0.44 [0.1, 0.801] chưa kết luận; E7 +0.87 [0.408, 1.278] tái lập
+S6 [1 000 / seed 0] H_src +2.17 [1.247, 3.26] được ủng hộ; SFSUB {'S1_pattern_recurs': True, 'S2_LPCA_ISPA': 'redundant', 'S3_two_cosines': 'help', 'n_redundant': 5, 'n_complementary': 0}; tỉ số {'point': 2.656796769851951, 'ci95': [2.389, 2.914]} {'point': 0.41117092866756366, 'ci95': [0.265, 0.559]}
+S6 [10 000 / seed 1] E1a +2.81 [2.15, 3.468] tái lập; E1b -0.51 [-1.157, 0.131] chưa kết luận; E2 +3.88 [3.115, 4.67] tái lập; E3 +1.37 [0.787, 1.939] tái lập; E4 +0.70 [0.188, 1.363] chưa kết luận; E5 +0.37 [-0.29, 1.075] chưa kết luận; E6 +0.44 [0.126, 0.835] chưa kết luận; E7 +0.87 [0.4, 1.274] tái lập
+S6 [10 000 / seed 1] H_src +2.17 [1.254, 3.254] được ủng hộ; SFSUB {'S1_pattern_recurs': True, 'S2_LPCA_ISPA': 'redundant', 'S3_two_cosines': 'help', 'n_redundant': 5, 'n_complementary': 0}; tỉ số {'point': 2.656796769851951, 'ci95': [2.389, 2.901]} {'point': 0.41117092866756366, 'ci95': [0.273, 0.556]}
+D ratio_alone: SF 2.657 [2.398, 2.902] − OOF 2.849 [2.56, 3.124] = -0.192 CI95 [-0.575, 0.175] → not detectably different (so lồng chính 2.841: -0.184, chỉ điểm)
+D ratio_loo: SF 0.411 [0.271, 0.557] − OOF 0.185 [0.096, 0.256] = +0.226 CI95 [0.073, 0.4] → weaker on SF (so lồng chính 0.182: +0.229, chỉ điểm)
