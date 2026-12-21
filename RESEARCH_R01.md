@@ -16,6 +16,7 @@ adds a single idea, its pre-registered rule and its aggregate results.
 | `kaggle/kapi.py` | Kaggle API wrapper. Credentials are read from a file outside the repository. |
 | `Experiment/ISPA-FACTOR-01/score.py`, `Experiment/SUBSET-01/run.py`, `paper/p2_analysis/estim.py` | Local scoring of the fused system H7s: cross-fitted fuser, official EER estimator, person-level bootstrap. |
 | `Experiment/ABL-01/` | Arms and rule of the component ablation that every `repro/*` branch is compared with. |
+| [`Experiment/README.md`](Experiment/README.md) | Component analysis of H7s after fusion: 28 experiments, their rules, code and aggregate results. |
 
 The README of `kaggle/clean_nb/` describes each notebook (in Vietnamese).
 
@@ -24,8 +25,8 @@ The README of `kaggle/clean_nb/` describes each notebook (in Vietnamese).
 r01 = organisers' training data + MAV-Celeb v1 / v2 + VoxCeleb2 + VoxBlink, with every speaker whose speech is Bengali removed
 (per-person language identification), 196 labelled identities and 17 801 auxiliary identities. External check set: SpeakingFaces
 (140 people, CC BY 4.0). The data and every derived feature live in **private** Kaggle datasets, because they contain the
-organisers' data and VoxBlink material (CC BY-NC-SA, no redistribution). Nothing derived from them is committed here; result files
-in `repro/*` branches hold aggregate numbers only.
+organisers' data and VoxBlink material (CC BY-NC-SA, no redistribution). None of it is committed; result files here
+and in the `repro/*` branches hold aggregate numbers only.
 
 ## Protocol shared by the `repro/*` branches
 
