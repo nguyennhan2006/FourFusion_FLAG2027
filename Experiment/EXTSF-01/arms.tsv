@@ -1,0 +1,10 @@
+tag	notebook	needs	abl
+L00	20_rfx_lpca.ipynb	adapt,hindi_c1	{}
+L01	20_rfx_lpca.ipynb	adapt,hindi_c1	"{""SEEDS"": [4, 5, 6]}"
+I00	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"": 5}"
+I01	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"": 5, ""SEED_OFFSET"": 5}"
+X00	22_xall_t3.ipynb	-	{}
+IF0	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"":5,""AUX_EXCLUDE"":""<list withheld>"",""DIAG"":true}"
+IF2	21_ca_ispa.ipynb	adapt	"{""N_SEEDS"":5,""AUX_EXCLUDE"":""<list withheld>"",""DIAG"":true,""MAIN_WEIGHT"":0.033}"
+L0x	20_rfx_lpca.ipynb	adapt	"{""AUX_EXCLUDE"":""<list withheld>"",""DIAG"":true}"
+IF3	20_rfx_lpca.ipynb	adapt	"{""AUX_EXCLUDE"":""<list withheld>"",""DIAG"":true,""LAB_PERSONS"":128,""LAB_WEIGHT"":1.0}"

@@ -1,0 +1,20 @@
+M_SF H7s 28.46, chỉ điều kiện 38.37; kiểm 0.0e+00; hiệu quả Shapley 1.8e-15
+LPCA        riêng +9.77 | Shapley +5.59 | bỏ +3.88 [3.099, 4.659] harm dyad [2.412, 5.134] | giữ riêng +0.14 [-0.55, 0.864] inconcl dyad [-0.98, 1.351]
+ISPA        riêng +6.97 | Shapley +2.99 | bỏ +1.37 [0.762, 1.963] harm dyad [0.335, 2.375] | giữ riêng +2.94 [1.905, 3.749] harm dyad [1.252, 4.657]
+LPCA norms  riêng +0.21 | Shapley +0.11 | bỏ +0.11 [-0.035, 0.308] equiv dyad [-0.147, 0.383] | giữ riêng +9.69 [8.208, 11.445] harm dyad [6.931, 12.359]
+XALL        riêng -0.01 | Shapley -0.02 | bỏ -0.04 [-0.2, 0.161] equiv dyad [-0.347, 0.329] | giữ riêng +9.92 [8.224, 11.567] harm dyad [7.031, 12.408]
+T3          riêng +5.85 | Shapley +1.21 | bỏ -0.60 [-1.108, -0.113] help dyad [-1.374, 0.247] | giữ riêng +4.05 [2.955, 5.218] harm dyad [2.01, 6.138]
+CCA         riêng +2.53 | Shapley -0.32 | bỏ -0.90 [-1.341, -0.463] help dyad [-1.61, -0.162] | giữ riêng +7.37 [5.912, 9.007] harm dyad [4.806, 9.956]
+age         riêng +1.00 | Shapley +0.34 | bỏ +0.26 [-0.054, 0.508] inconcl dyad [-0.246, 0.642] | giữ riêng +8.91 [7.318, 10.602] harm dyad [6.129, 11.475]
+tổng: alone 26.32 [21.544, 31.239], shapley 9.91 [8.381, 11.557], loo 4.07 [2.53, 5.644], ratio_alone 2.66 [2.389, 2.914], ratio_loo 0.41 [0.265, 0.559]
+LPCA family                          +0.13 [-0.569, 0.81] inconcl dyad [-1.097, 1.223]
+identity family                      +4.23 [3.362, 5.117] harm dyad [2.727, 5.662]
+two cosines                          -0.69 [-1.308, -0.181] help dyad [-1.744, 0.296]
+J2 (two cosines + LPCA norms)        -0.87 [-1.381, -0.27] help dyad [-1.829, 0.201]
+J1 removal (XALL, CCA, age, norms)   -0.81 [-1.268, -0.34] help dyad [-1.61, 0.014]
+add ISPA to LPCA                     -0.83 [-1.572, -0.249] help dyad [-2.081, 0.222]
+add LPCA to ISPA                     -3.63 [-4.466, -2.781] help dyad [-5.128, -2.159]
+conditions-only fuser                +9.91 [8.381, 11.557] harm
+tương tác: 5 redundant, 0 complementary; LPCA x ISPA -3.39 [-4.038, -2.781] redundant
+Kendall τ Shapley SF so với M_OOF4 lồng: 0.5238095238095238
+đọc: {'S1_pattern_recurs': True, 'S2_LPCA_ISPA': 'redundant', 'S3_two_cosines': 'help', 'n_redundant': 5, 'n_complementary': 0}; xong (271 s)

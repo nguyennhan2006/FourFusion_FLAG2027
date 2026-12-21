@@ -1,0 +1,54 @@
+K1 Spearman nhỏ nhất theo nhánh: L00 1.0000 (nv), L01 1.0000 (nf), L0x 1.0000 (nv), IF3 1.0000 (nv), I00 0.9991 (ca_s2), I01 0.9990 (ca_s1), IF0 0.9991 (ca_s2), IF2 0.9984 (ca_s3), X00 1.0000 (t3_deep)
+K1 ΔH7s M_OOF4 (v3 − gốc): base +0.013, L01 +0.027, L0x +0.023, IF3 +0.020, I01 +0.010, IF0 -0.027, IF2 +0.030 → ĐẠT
+K2 EER khác video: giọng ecapa_btc 12.74 % (2500 dương / 304 âm), mặt vggface 12.88 % → ĐẠT
+K3 người 32, hàng chấm 40000/40000, phủ thấp nhất voice_ecapa_btc 0.9997, tỉ lệ điểm hữu hạn thấp nhất 1.0000 → ĐẠT
+mức base|H7s: M_V3 25.61 | M_V3-En 22.98 | M_V3-De 28.24 | v3_en/ng 18.64 | v3_en/g 27.32 | v3_de/ng 23.20 | v3_de/g 33.28 | M_MAV 24.77 | M_OOF4 21.18 | M_V3all 26.15
+mức base|H6s: M_V3 26.29 | M_V3-En 23.00 | M_V3-De 29.58 | v3_en/ng 19.68 | v3_en/g 26.32 | v3_de/ng 24.64 | v3_de/g 34.52 | M_MAV 26.56 | M_OOF4 22.31 | M_V3all 26.59
+mức base|F1s: M_V3 27.38 | M_V3-En 24.44 | M_V3-De 30.32 | v3_en/ng 20.12 | v3_en/g 28.76 | v3_de/ng 25.44 | v3_de/g 35.20 | M_MAV 24.99 | M_OOF4 21.91 | M_V3all 27.95
+mức base|H7s-lpca: M_V3 28.81 | M_V3-En 26.50 | M_V3-De 31.12 | v3_en/ng 24.12 | v3_en/g 28.88 | v3_de/ng 27.08 | v3_de/g 35.16 | M_MAV 25.60 | M_OOF4 22.34 | M_V3all 28.91
+mức base|H7s-ca: M_V3 26.77 | M_V3-En 24.54 | M_V3-De 29.00 | v3_en/ng 20.12 | v3_en/g 28.96 | v3_de/ng 24.20 | v3_de/g 33.80 | M_MAV 25.76 | M_OOF4 21.75 | M_V3all 26.62
+mức L01|H7s: M_V3 25.74 | M_V3-En 23.04 | M_V3-De 28.44 | v3_en/ng 18.56 | v3_en/g 27.52 | v3_de/ng 23.32 | v3_de/g 33.56 | M_MAV 24.75 | M_OOF4 21.26 | M_V3all 26.35
+mức L01|H6s: M_V3 26.44 | M_V3-En 23.14 | M_V3-De 29.74 | v3_en/ng 19.96 | v3_en/g 26.32 | v3_de/ng 24.84 | v3_de/g 34.64 | M_MAV 26.62 | M_OOF4 22.56 | M_V3all 26.79
+mức L01|F1s: M_V3 27.38 | M_V3-En 24.44 | M_V3-De 30.32 | v3_en/ng 20.12 | v3_en/g 28.76 | v3_de/ng 25.44 | v3_de/g 35.20 | M_MAV 24.99 | M_OOF4 21.91 | M_V3all 27.95
+mức L01|H7s-lpca: M_V3 28.70 | M_V3-En 26.42 | M_V3-De 30.98 | v3_en/ng 24.04 | v3_en/g 28.80 | v3_de/ng 26.80 | v3_de/g 35.16 | M_MAV 25.63 | M_OOF4 22.36 | M_V3all 28.90
+mức L0x|H7s: M_V3 25.75 | M_V3-En 22.94 | M_V3-De 28.56 | v3_en/ng 18.72 | v3_en/g 27.16 | v3_de/ng 23.36 | v3_de/g 33.76 | M_MAV 24.72 | M_OOF4 21.13 | M_V3all 26.29
+mức L0x|H6s: M_V3 26.37 | M_V3-En 22.88 | M_V3-De 29.86 | v3_en/ng 19.80 | v3_en/g 25.96 | v3_de/ng 24.88 | v3_de/g 34.84 | M_MAV 26.48 | M_OOF4 22.36 | M_V3all 26.64
+mức L0x|F1s: M_V3 27.38 | M_V3-En 24.44 | M_V3-De 30.32 | v3_en/ng 20.12 | v3_en/g 28.76 | v3_de/ng 25.44 | v3_de/g 35.20 | M_MAV 24.99 | M_OOF4 21.91 | M_V3all 27.95
+mức IF3|H7s: M_V3 25.80 | M_V3-En 22.72 | M_V3-De 28.88 | v3_en/ng 18.44 | v3_en/g 27.00 | v3_de/ng 23.64 | v3_de/g 34.12 | M_MAV 24.21 | M_OOF4 21.22 | M_V3all 26.88
+mức IF3|H6s: M_V3 26.74 | M_V3-En 23.24 | M_V3-De 30.24 | v3_en/ng 19.28 | v3_en/g 27.20 | v3_de/ng 26.32 | v3_de/g 34.16 | M_MAV 25.01 | M_OOF4 22.34 | M_V3all 27.81
+mức IF3|F1s: M_V3 27.38 | M_V3-En 24.44 | M_V3-De 30.32 | v3_en/ng 20.12 | v3_en/g 28.76 | v3_de/ng 25.44 | v3_de/g 35.20 | M_MAV 24.99 | M_OOF4 21.91 | M_V3all 27.95
+mức I01|H7s: M_V3 25.65 | M_V3-En 22.98 | M_V3-De 28.32 | v3_en/ng 18.64 | v3_en/g 27.32 | v3_de/ng 23.20 | v3_de/g 33.44 | M_MAV 24.77 | M_OOF4 21.19 | M_V3all 26.15
+mức I01|H6s: M_V3 26.29 | M_V3-En 23.00 | M_V3-De 29.58 | v3_en/ng 19.68 | v3_en/g 26.32 | v3_de/ng 24.64 | v3_de/g 34.52 | M_MAV 26.56 | M_OOF4 22.31 | M_V3all 26.59
+mức I01|F1s: M_V3 27.34 | M_V3-En 24.48 | M_V3-De 30.20 | v3_en/ng 20.08 | v3_en/g 28.88 | v3_de/ng 25.32 | v3_de/g 35.08 | M_MAV 24.97 | M_OOF4 21.83 | M_V3all 27.88
+mức I01|H7s-ca: M_V3 26.77 | M_V3-En 24.54 | M_V3-De 29.00 | v3_en/ng 20.12 | v3_en/g 28.96 | v3_de/ng 24.20 | v3_de/g 33.80 | M_MAV 25.76 | M_OOF4 21.75 | M_V3all 26.62
+mức IF0|H7s: M_V3 25.64 | M_V3-En 22.96 | M_V3-De 28.32 | v3_en/ng 18.68 | v3_en/g 27.24 | v3_de/ng 23.20 | v3_de/g 33.44 | M_MAV 24.82 | M_OOF4 21.20 | M_V3all 26.15
+mức IF0|H6s: M_V3 26.29 | M_V3-En 23.00 | M_V3-De 29.58 | v3_en/ng 19.68 | v3_en/g 26.32 | v3_de/ng 24.64 | v3_de/g 34.52 | M_MAV 26.56 | M_OOF4 22.31 | M_V3all 26.59
+mức IF0|F1s: M_V3 27.34 | M_V3-En 24.46 | M_V3-De 30.22 | v3_en/ng 20.12 | v3_en/g 28.80 | v3_de/ng 25.40 | v3_de/g 35.04 | M_MAV 25.10 | M_OOF4 21.89 | M_V3all 27.78
+mức IF2|H7s: M_V3 26.29 | M_V3-En 23.90 | M_V3-De 28.68 | v3_en/ng 19.68 | v3_en/g 28.12 | v3_de/ng 23.56 | v3_de/g 33.80 | M_MAV 25.90 | M_OOF4 21.75 | M_V3all 26.03
+mức IF2|H6s: M_V3 26.29 | M_V3-En 23.00 | M_V3-De 29.58 | v3_en/ng 19.68 | v3_en/g 26.32 | v3_de/ng 24.64 | v3_de/g 34.52 | M_MAV 26.56 | M_OOF4 22.31 | M_V3all 26.59
+mức IF2|F1s: M_V3 28.79 | M_V3-En 27.08 | M_V3-De 30.50 | v3_en/ng 22.80 | v3_en/g 31.36 | v3_de/ng 26.24 | v3_de/g 34.76 | M_MAV 26.53 | M_OOF4 22.73 | M_V3all 28.31
+H7s CI95 (rút người mặt): M_V3 [23.363, 27.971], M_V3-En [19.671, 26.088], M_V3-De [25.17, 31.666], M_V3all [24.184, 28.045]
+sàn M_V3: H6s 0.15, F1s 0.04, H7s_rfx 0.13, H7s_ca 0.04, H7s-lpca 0.11, H7s 0.13
+E1a base|F1s − base|H7s: Δ +1.77 CI95 [+0.93, +2.29] dyad [+0.48, +2.74] CI90 [+1.03, +2.19] MDE 0.99 sàn 0.13 → có tác động → tái lập | v3_en/ng +1.48 v3_en/g +1.44 v3_de/ng +2.24 v3_de/g +1.92 | cùng lượt: M_MAV +0.22 M_OOF4 +0.73
+E1b base|H6s − base|H7s: Δ +0.68 CI95 [-0.20, +1.43] dyad [-0.77, +2.06] CI90 [-0.07, +1.31] MDE 1.17 sàn 0.15 → chưa kết luận → chưa kết luận | v3_en/ng +1.04 v3_en/g -1.00 v3_de/ng +1.44 v3_de/g +1.24 | cùng lượt: M_MAV +1.79 M_OOF4 +1.13
+E2 base|H7s-lpca − base|H7s: Δ +3.20 CI95 [+2.05, +3.97] dyad [+1.44, +4.58] CI90 [+2.20, +3.82] MDE 1.38 sàn 0.13 → có tác động → tái lập | v3_en/ng +5.48 v3_en/g +1.56 v3_de/ng +3.88 v3_de/g +1.88 | cùng lượt: M_MAV +0.83 M_OOF4 +1.16
+E3 base|H7s-ca − base|H7s: Δ +1.16 CI95 [+0.43, +1.69] dyad [-0.07, +2.03] CI90 [+0.54, +1.59] MDE 0.90 sàn 0.04 → chưa kết luận (nhạy với cách rút / người trùng) → chưa kết luận | v3_en/ng +1.48 v3_en/g +1.64 v3_de/ng +1.00 v3_de/g +0.52 | cùng lượt: M_MAV +0.99 M_OOF4 +0.57
+E4 IF3|H6s − L0x|H6s: Δ +0.37 CI95 [-0.49, +1.39] dyad [-1.19, +2.12] CI90 [-0.33, +1.23] MDE 1.33 sàn 0.15 → chưa kết luận → chưa kết luận | v3_en/ng -0.52 v3_en/g +1.24 v3_de/ng +1.44 v3_de/g -0.68 | cùng lượt: M_MAV -1.47 M_OOF4 -0.03
+E5 IF3|H6s − L0x|H7s: Δ +0.99 CI95 [-0.12, +2.25] dyad [-0.89, +3.11] CI90 [+0.08, +2.08] MDE 1.69 sàn 0.15 → chưa kết luận → chưa kết luận | v3_en/ng +0.56 v3_en/g +0.04 v3_de/ng +2.96 v3_de/g +0.40 | cùng lượt: M_MAV +0.29 M_OOF4 +1.20
+E6 IF3|H7s − L0x|H7s: Δ +0.05 CI95 [-0.44, +0.59] dyad [-0.76, +0.93] CI90 [-0.35, +0.52] MDE 0.74 sàn 0.13 → chưa kết luận → chưa kết luận | v3_en/ng -0.28 v3_en/g -0.16 v3_de/ng +0.28 v3_de/g +0.36 | cùng lượt: M_MAV -0.50 M_OOF4 +0.09
+E7 IF2|H7s − IF0|H7s: Δ +0.65 CI95 [+0.03, +1.13] dyad [-0.40, +1.41] CI90 [+0.12, +1.04] MDE 0.79 sàn 0.04 → chưa kết luận (nhạy với cách rút / người trùng) → chưa kết luận | v3_en/ng +1.00 v3_en/g +0.88 v3_de/ng +0.36 v3_de/g +0.36 | cùng lượt: M_MAV +1.08 M_OOF4 +0.55
+H_src: Δ_v3(E4) +0.37, Δ_MAV(E4, SOLO-01) -1.47 (README EXTSF: -1.47), hiệu +1.84 CI95 [0.707, 3.147] → được ủng hộ
+L1 Δ_lang = M_V3-De − M_V3-En (H7s) +5.26 (De 28.24, En 22.98) CI95 [0.989, 10.183] dyad [-2.319, 13.542] → German costs 5.26 points (rút độc lập theo ô)
+L2 E2 trên M_V3-De: Δ +2.88 CI95 [+1.14, +3.79] dyad [+0.27, +4.56] CI90 [+1.34, +3.57] MDE 1.89 sàn 0.20 → có tác động → tái lập
+L2 E3 trên M_V3-De: Δ +0.76 CI95 [-0.25, +1.44] dyad [-1.00, +2.03] CI90 [-0.10, +1.32] MDE 1.20 sàn 0.08 → chưa kết luận → chưa kết luận
+L2 E2 trên M_V3-En: Δ +3.52 CI95 [+2.15, +4.99] dyad [+1.35, +6.03] CI90 [+2.41, +4.77] MDE 2.01 sàn 0.08 → có tác động → tái lập
+L2 E3 trên M_V3-En: Δ +1.56 CI95 [+0.61, +2.48] dyad [-0.02, +2.95] CI90 [+0.75, +2.32] MDE 1.33 sàn 0.00 → chưa kết luận (nhạy với cách rút / người trùng) → chưa kết luận
+độ nhạy mọi người E1a: Δ +1.80 CI95 [+1.11, +2.41] dyad [+0.64, +2.88] CI90 [+1.21, +2.30] MDE 0.93 sàn 0.20 → có tác động → tái lập
+độ nhạy mọi người E1b: Δ +0.44 CI95 [-0.44, +1.17] dyad [-1.09, +1.76] CI90 [-0.31, +1.03] MDE 1.15 sàn 0.20 → chưa kết luận → chưa kết luận
+độ nhạy mọi người E2: Δ +2.76 CI95 [+1.86, +3.55] dyad [+1.32, +4.10] CI90 [+2.00, +3.40] MDE 1.20 sàn 0.20 → có tác động → tái lập
+độ nhạy mọi người E3: Δ +0.47 CI95 [-0.28, +0.93] dyad [-0.63, +1.31] CI90 [-0.19, +0.82] MDE 0.86 sàn 0.00 → chưa kết luận → chưa kết luận
+độ nhạy mọi người E4: Δ +1.17 CI95 [+0.59, +2.02] dyad [+0.15, +2.63] CI90 [+0.70, +1.90] MDE 1.02 sàn 0.20 → có tác động → trái chiều
+độ nhạy mọi người E5: Δ +1.52 CI95 [+0.82, +2.58] dyad [+0.26, +3.36] CI90 [+0.95, +2.44] MDE 1.27 sàn 0.20 → có tác động → tái lập
+độ nhạy mọi người E6: Δ +0.59 CI95 [+0.24, +1.07] dyad [-0.00, +1.42] CI90 [+0.30, +1.00] MDE 0.59 sàn 0.20 → chưa kết luận (nhạy với cách rút / người trùng) → chưa kết luận
+độ nhạy mọi người E7: Δ -0.12 CI95 [-0.44, +0.47] dyad [-0.76, +0.78] CI90 [-0.37, +0.39] MDE 0.65 sàn 0.00 → chưa kết luận → chưa kết luận
+(993 s)
