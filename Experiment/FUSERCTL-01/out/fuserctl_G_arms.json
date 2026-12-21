@@ -1,0 +1,555 @@
+{
+ "family": "G",
+ "smoke": false,
+ "nb": 10000,
+ "seed": 1,
+ "part": "arms",
+ "K4": null,
+ "arms": [
+  {
+   "tag": "A10",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": -0.326666666666668,
+   "system_h7s": -0.0766666666666644,
+   "system_F": -0.173333333333332
+  },
+  {
+   "tag": "A11",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": -0.1866666666666638,
+   "system_h7s": -0.0033333333333338,
+   "system_F": -0.11333333333332973
+  },
+  {
+   "tag": "A12",
+   "ref": "L01",
+   "in_scan": false,
+   "family": "LPCA",
+   "stream": -0.2766666666666708,
+   "system_h7s": -0.0233333333333369,
+   "system_F": -0.2033333333333367
+  },
+  {
+   "tag": "C10",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 5.08666666666667,
+   "system_h7s": 0.8566666666666656,
+   "system_F": 0.663333333333334
+  },
+  {
+   "tag": "C11",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 5.776666666666674,
+   "system_h7s": 0.9033333333333324,
+   "system_F": 0.740000000000002
+  },
+  {
+   "tag": "C12",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 2.1266666666666687,
+   "system_h7s": 0.196666666666669,
+   "system_F": 0.14333333333333442
+  },
+  {
+   "tag": "I01",
+   "ref": "I00",
+   "in_scan": false,
+   "family": "ISPA",
+   "stream": -0.120000000000001,
+   "system_h7s": 0.0266666666666708,
+   "system_F": -0.16999999999999815
+  },
+  {
+   "tag": "I10",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 3.523333333333333,
+   "system_h7s": 0.2600000000000015,
+   "system_F": 0.3100000000000023
+  },
+  {
+   "tag": "I11",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 0.5,
+   "system_h7s": 0.0600000000000022,
+   "system_F": -0.05666666666666487
+  },
+  {
+   "tag": "I12",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": -1.5933333333333302,
+   "system_h7s": -0.0833333333333321,
+   "system_F": -0.1599999999999966
+  },
+  {
+   "tag": "I13",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": -0.0966666666666675,
+   "system_h7s": 0.0666666666666699,
+   "system_F": -0.1599999999999966
+  },
+  {
+   "tag": "I14",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": -0.0533333333333345,
+   "system_h7s": 0.0300000000000011,
+   "system_F": -0.12999999999999545
+  },
+  {
+   "tag": "I15",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 0.0333333333333314,
+   "system_h7s": -0.1199999999999974,
+   "system_F": -0.21000000000000085
+  },
+  {
+   "tag": "I16",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": -0.9066666666666628,
+   "system_h7s": -0.1999999999999993,
+   "system_F": -0.34666666666666757
+  },
+  {
+   "tag": "I20",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 8.663333333333338,
+   "system_h7s": 0.596666666666664,
+   "system_F": 0.620000000000001
+  },
+  {
+   "tag": "I21",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 1.2699999999999996,
+   "system_h7s": -0.0266666666666637,
+   "system_F": 0.053333333333334565
+  },
+  {
+   "tag": "I22",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 2.5666666666666664,
+   "system_h7s": 0.1400000000000005,
+   "system_F": 0.21999999999999886
+  },
+  {
+   "tag": "I23",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 0.2466666666666732,
+   "system_h7s": 0.0933333333333337,
+   "system_F": 0.023333333333333428
+  },
+  {
+   "tag": "I30",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": -0.4333333333333335,
+   "system_h7s": -0.0566666666666684,
+   "system_F": -0.29999999999999716
+  },
+  {
+   "tag": "I31",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 1.5400000000000027,
+   "system_h7s": 0.2200000000000024,
+   "system_F": 0.2633333333333354
+  },
+  {
+   "tag": "I32",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 0.7366666666666681,
+   "system_h7s": 0.0733333333333305,
+   "system_F": 0.03000000000000469
+  },
+  {
+   "tag": "I33",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 1.0466666666666669,
+   "system_h7s": 0.2533333333333338,
+   "system_F": 0.303333333333331
+  },
+  {
+   "tag": "I40",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": -0.1100000000000029,
+   "system_h7s": 0.0199999999999995,
+   "system_F": -0.173333333333332
+  },
+  {
+   "tag": "I41",
+   "ref": "I00",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 1.063333333333336,
+   "system_h7s": -0.2266666666666665,
+   "system_F": -0.026666666666670835
+  },
+  {
+   "tag": "IF0",
+   "ref": "IF0f",
+   "in_scan": false,
+   "family": "ISPA",
+   "stream": 0.0700000000000002,
+   "system_h7s": 0.0733333333333341,
+   "system_F": -0.17666666666666586
+  },
+  {
+   "tag": "IF0f",
+   "ref": "I00",
+   "in_scan": false,
+   "family": "ISPA",
+   "stream": 0.0,
+   "system_h7s": 0.0,
+   "system_F": 0.0
+  },
+  {
+   "tag": "IF1",
+   "ref": "IF0",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 0.466666666666665,
+   "system_h7s": -0.1566666666666663,
+   "system_F": 0.0
+  },
+  {
+   "tag": "IF2",
+   "ref": "IF0",
+   "in_scan": true,
+   "family": "ISPA",
+   "stream": 0.1833333333333335,
+   "system_h7s": 0.4966666666666697,
+   "system_F": 0.7466666666666697
+  },
+  {
+   "tag": "IF3",
+   "ref": "L0x",
+   "in_scan": false,
+   "family": "ISPA",
+   "stream": NaN,
+   "system_h7s": 0.0966666666666711,
+   "system_F": 0.5066666666666642
+  },
+  {
+   "tag": "IF4a",
+   "ref": "IF0",
+   "in_scan": false,
+   "family": "ISPA",
+   "stream": 0.0700000000000038,
+   "system_h7s": 0.0800000000000018,
+   "system_F": 0.05000000000000071
+  },
+  {
+   "tag": "IF4b",
+   "ref": "IF0",
+   "in_scan": false,
+   "family": "ISPA",
+   "stream": -0.326666666666668,
+   "system_h7s": -0.0433333333333294,
+   "system_F": 0.15666666666666984
+  },
+  {
+   "tag": "IF4cH",
+   "ref": "IF0",
+   "in_scan": false,
+   "family": "ISPA",
+   "stream": -0.0700000000000038,
+   "system_h7s": 0.0033333333333338,
+   "system_F": 0.060000000000002274
+  },
+  {
+   "tag": "L01",
+   "ref": "L00",
+   "in_scan": false,
+   "family": "LPCA",
+   "stream": 0.3033333333333381,
+   "system_h7s": 0.0800000000000018,
+   "system_F": 0.21333333333333826
+  },
+  {
+   "tag": "L0f",
+   "ref": "L00",
+   "in_scan": false,
+   "family": "LPCA",
+   "stream": 0.0,
+   "system_h7s": 0.0,
+   "system_F": 0.0
+  },
+  {
+   "tag": "L0x",
+   "ref": "L00",
+   "in_scan": false,
+   "family": "LPCA",
+   "stream": 0.2566666666666712,
+   "system_h7s": -0.043333333333333,
+   "system_F": 0.04666666666667041
+  },
+  {
+   "tag": "L10",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.1433333333333379,
+   "system_h7s": 0.1300000000000025,
+   "system_F": -0.03999999999999915
+  },
+  {
+   "tag": "L11",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.3033333333333381,
+   "system_h7s": 0.1733333333333355,
+   "system_F": 0.27333333333333343
+  },
+  {
+   "tag": "L12",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.2233333333333362,
+   "system_h7s": 0.0333333333333349,
+   "system_F": 0.4266666666666694
+  },
+  {
+   "tag": "L20",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.2066666666666705,
+   "system_h7s": 0.0733333333333305,
+   "system_F": 0.20666666666667055
+  },
+  {
+   "tag": "L21",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.1099999999999994,
+   "system_h7s": 0.1133333333333368,
+   "system_F": 0.07666666666666799
+  },
+  {
+   "tag": "L22",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.2800000000000011,
+   "system_h7s": 0.1233333333333348,
+   "system_F": 0.03333333333333499
+  },
+  {
+   "tag": "L23",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.8300000000000018,
+   "system_h7s": 0.326666666666668,
+   "system_F": 0.4066666666666663
+  },
+  {
+   "tag": "L24",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.25,
+   "system_h7s": 0.1666666666666678,
+   "system_F": 0.0833333333333357
+  },
+  {
+   "tag": "L25",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.2133333333333311,
+   "system_h7s": 0.120000000000001,
+   "system_F": 0.1333333333333364
+  },
+  {
+   "tag": "L26",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.5933333333333373,
+   "system_h7s": 0.216666666666665,
+   "system_F": 0.07000000000000384
+  },
+  {
+   "tag": "L27",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 1.1000000000000014,
+   "system_h7s": 0.1600000000000001,
+   "system_F": 0.4966666666666697
+  },
+  {
+   "tag": "L30",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 8.41,
+   "system_h7s": 1.7433333333333323,
+   "system_F": 0.7899999999999991
+  },
+  {
+   "tag": "L31",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": -0.3866666666666631,
+   "system_h7s": -0.0433333333333294,
+   "system_F": -0.2633333333333283
+  },
+  {
+   "tag": "L32",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 1.623333333333342,
+   "system_h7s": 0.4499999999999993,
+   "system_F": 0.23333333333333428
+  },
+  {
+   "tag": "L33",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 1.5633333333333397,
+   "system_h7s": 0.4933333333333358,
+   "system_F": 0.19333333333333513
+  },
+  {
+   "tag": "L34",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 1.0200000000000031,
+   "system_h7s": 0.25,
+   "system_F": 0.5
+  },
+  {
+   "tag": "L40",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 1.6200000000000043,
+   "system_h7s": 0.2266666666666665,
+   "system_F": -0.16333333333333044
+  },
+  {
+   "tag": "L41",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.4900000000000091,
+   "system_h7s": 0.2199999999999988,
+   "system_F": 0.28333333333333144
+  },
+  {
+   "tag": "L42",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.2366666666666681,
+   "system_h7s": -0.1333333333333364,
+   "system_F": -0.16333333333333044
+  },
+  {
+   "tag": "L43",
+   "ref": "L00",
+   "in_scan": true,
+   "family": "LPCA",
+   "stream": 0.8366666666666696,
+   "system_h7s": -0.0033333333333338,
+   "system_F": 0.053333333333334565
+  },
+  {
+   "tag": "X20",
+   "ref": "X00",
+   "in_scan": true,
+   "family": "T3",
+   "stream": 10.006666666666671,
+   "system_h7s": 0.0033333333333338,
+   "system_F": 0.36666666666666714
+  },
+  {
+   "tag": "X21",
+   "ref": "X00",
+   "in_scan": true,
+   "family": "T3",
+   "stream": 2.2600000000000016,
+   "system_h7s": 0.1666666666666678,
+   "system_F": 0.22000000000000242
+  },
+  {
+   "tag": "X22",
+   "ref": "X00",
+   "in_scan": true,
+   "family": "T3",
+   "stream": 0.3766666666666651,
+   "system_h7s": -0.0199999999999995,
+   "system_F": -0.19333333333333158
+  },
+  {
+   "tag": "X23",
+   "ref": "X00",
+   "in_scan": true,
+   "family": "T3",
+   "stream": 0.7200000000000024,
+   "system_h7s": 0.0,
+   "system_F": 0.0833333333333357
+  }
+ ],
+ "atten": {
+  "n_scan": 48,
+  "rho": 0.6804549095041941,
+  "n_ratio": 33,
+  "median_ratio": 0.11574074074074364,
+  "median_ratio_h7s": 0.13076923076923472,
+  "median_ratio_family": {
+   "ISPA": 0.08571428571428528,
+   "LPCA": 0.13707172864059242,
+   "T3": 0.06699368562551271
+  },
+  "n_flip": 4
+ },
+ "seconds": 754.7587337493896
+}

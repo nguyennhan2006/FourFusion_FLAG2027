@@ -1,0 +1,30 @@
+[J = joint logistic] K1 2.0e-02 K2 None K4 0.006666666666667709; 2773 s
+  mức hệ − H7s: OOF4 +0.03 [-0.413, 0.421] inconcl; M_MAV -0.25 [-0.712, 0.244] inconcl; VAL4 +0.73 [-0.578, 1.429] inconcl
+  OOF4: v(N) 11.00 [9.196, 12.913] | giữ riêng / v(N) 2.99 [2.6018, 3.2926] | bỏ một / v(N) 0.113 [0.024, 0.2406] | R1 True
+     Shapley LPCA 3.73, ISPA 3.41, LPCA norms 0.02, XALL 0.50, T3 2.39, CCA 0.78, age 0.16 | R3 the ranking holds (τ 1.00, đầu ['LPCA', 'ISPA'], H7s ['LPCA', 'ISPA'])
+  M_MAV: v(N) 10.52 [8.6543, 12.3995] | giữ riêng / v(N) 3.02 [2.7235, 3.3109] | bỏ một / v(N) 0.125 [0.0267, 0.2072] | R1 True
+     Shapley LPCA 2.98, ISPA 4.00, LPCA norms 0.00, XALL 0.54, T3 2.32, CCA 0.61, age 0.07 | R3 the ranking holds (τ 1.00, đầu ['ISPA', 'LPCA'], H7s ['ISPA', 'LPCA'])
+  R1: recurs on both measures
+  cặp cosine − F đủ: OOF4 +0.16 [-0.232, 0.783] inconcl; M_MAV -0.06 [-0.605, 0.429] inconcl; VAL4 -0.05 [-1.297, 1.888] inconcl → R2 inconclusive ['inconcl', 'inconcl']
+  J1 {'OOF4': (0.11666666666666714, 'inconcl'), 'M_MAV': (-0.14666666666666828, 'inconcl'), 'VAL4': (-0.7614979445015422, 'inconcl')} | J2 {'OOF4': (0.22333333333333627, 'inconcl'), 'M_MAV': (-0.10666666666666558, 'inconcl'), 'VAL4': (-0.4820573645862254, 'inconcl')}
+  R4: strong attenuation recurs (trung vị 0.13040629095674972, H7s 0.13076923076923472, n 33, ρ 0.6784638372333559, đổi dấu 4, theo họ {'ISPA': 0.04193920738745669, 'LPCA': 0.21734763363976886, 'T3': 0.006162558294470249})
+[G = gradient boosting] K1 2.0e-02 K2 0.0 K4 None; 755 s
+  mức hệ − H7s: OOF4 +0.20 [-0.391, 0.748] inconcl; M_MAV +0.33 [-0.304, 0.825] inconcl; VAL4 +1.18 [-0.162, 2.622] inconcl
+  OOF4: v(N) 9.44 [8.2039, 10.8104] | giữ riêng / v(N) 2.87 [2.5818, 3.1673] | bỏ một / v(N) 0.101 [-0.0075, 0.2665] | R1 True
+     Shapley LPCA 3.32, ISPA 3.05, LPCA norms 0.16, XALL 0.31, T3 2.06, CCA 0.53, age 0.00 | R3 the ranking holds (τ 0.90, đầu ['LPCA', 'ISPA'], H7s ['LPCA', 'ISPA'])
+  M_MAV: v(N) 9.31 [7.8187, 11.0014] | giữ riêng / v(N) 2.99 [2.7273, 3.2157] | bỏ một / v(N) -0.003 [-0.0739, 0.1729] | R1 True
+     Shapley LPCA 2.57, ISPA 3.55, LPCA norms 0.19, XALL 0.34, T3 2.08, CCA 0.60, age -0.02 | R3 the ranking holds (τ 0.90, đầu ['ISPA', 'LPCA'], H7s ['ISPA', 'LPCA'])
+  R1: recurs on both measures
+  cặp cosine − F đủ: OOF4 +0.44 [-0.173, 0.932] inconcl; M_MAV +0.16 [-0.267, 0.706] inconcl; VAL4 -0.09 [-1.848, 0.887] inconcl → R2 inconclusive ['inconcl', 'inconcl']
+  J1 {'OOF4': (0.21999999999999886, 'inconcl'), 'M_MAV': (-0.13333333333333286, 'inconcl'), 'VAL4': (-0.4750289341744107, 'inconcl')} | J2 {'OOF4': (-0.09666666666666401, 'inconcl'), 'M_MAV': (-0.18666666666666387, 'inconcl'), 'VAL4': (-0.35770189113212325, 'inconcl')}
+  R4: strong attenuation recurs (trung vị 0.11574074074074364, H7s 0.13076923076923472, n 33, ρ 0.6804549095041941, đổi dấu 4, theo họ {'ISPA': 0.08571428571428528, 'LPCA': 0.13707172864059242, 'T3': 0.06699368562551271})
+[A = untrained average] K1 2.0e-02 K2 None K4 None; 20 s
+  mức hệ − H7s: OOF4 +3.54 [2.126, 4.957] harm; M_MAV +3.06 [2.035, 4.1] harm; VAL4 +2.19 [0.101, 3.772] harm
+  OOF4: v(N) 25.31 [23.3347, 27.2872] | giữ riêng / v(N) 4.89 [4.7095, 5.0798] | bỏ một / v(N) 0.132 [0.0694, 0.2182] | R1 True
+     Shapley LPCA 7.00, ISPA 6.66, LPCA norms -2.78, XALL 2.95, T3 6.19, CCA 4.18, age 1.11 | R3 the ranking holds (τ 1.00, đầu ['LPCA', 'ISPA'], H7s ['LPCA', 'ISPA'])
+  M_MAV: v(N) 22.15 [20.1506, 24.1627] | giữ riêng / v(N) 4.91 [4.7621, 5.0837] | bỏ một / v(N) 0.114 [0.0629, 0.1563] | R1 True
+     Shapley LPCA 5.78, ISPA 6.47, LPCA norms -2.63, XALL 2.86, T3 5.62, CCA 3.70, age 0.35 | R3 the ranking holds (τ 1.00, đầu ['ISPA', 'LPCA'], H7s ['ISPA', 'LPCA'])
+  R1: recurs on both measures
+  cặp cosine − F đủ: OOF4 -2.86 [-4.279, -1.589] help; M_MAV -2.85 [-3.999, -1.776] help; VAL4 -1.22 [-3.477, 1.755] inconcl → R2 inconclusive ['help', 'help']
+  J1 {'OOF4': (-3.0600000000000023, 'help'), 'M_MAV': (-3.139999999999997, 'help'), 'VAL4': (-2.1730403819035224, 'inconcl')} | J2 {'OOF4': (3.219999999999999, 'harm'), 'M_MAV': (2.989999999999995, 'harm'), 'VAL4': (4.207022064433815, 'harm')}
+  R4: strong attenuation recurs (trung vị 0.06623376623376413, H7s 0.13076923076923472, n 33, ρ 0.46571847965738544, đổi dấu 11, theo họ {'ISPA': 0.06623376623376413, 'LPCA': 0.025964783437373115, 'T3': 0.12697399264687664})

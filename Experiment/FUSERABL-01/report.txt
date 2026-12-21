@@ -1,0 +1,41 @@
+[cell] 1. chuẩn bị: thư viện, cấu hình, bảng luồng
+[boot] 32: ANINFO-01 ở mức hệ
+cặp thử OOF: {('en_ext', 'g'): 15000, ('en_ext', 'ng'): 15000, ('hi_ext', 'g'): 15000, ('hi_ext', 'ng'): 15000, ('v4_en', 'g'): 15000, ('v4_en', 'ng'): 15000}
+cặp thử dev: {('en_ext', 'g'): 558, ('en_ext', 'ng'): 559, ('urdu', 'g'): 560, ('urdu', 'ng'): 560, ('v4_en', 'g'): 557, ('v4_en', 'ng'): 557}
+bảng luồng gốc: {'f1': 'E:\\FLAG2027_r01_relay\\abl\\merged\\abl\\abl_X00', 'ca': 'E:\\FLAG2027_r01_relay\\abl\\merged\\abl\\abl_I00', 'rfx': 'E:\\FLAG2027_r01_relay\\abl\\merged\\abl\\abl_L00'} | gốc là nhánh đối chứng mức B: True
+OOF 108095 dòng (có ô Hindi: True), dev 3351 dòng
+[cell] 2. công cụ: bộ trộn, học chéo, EER, bootstrap
+người thiếu giới: 3351
+nạp xong (5 s); H7s = ['xall_deep', 'xall_cca', 'xall_age', 't3_deep', 't3_cca', 'ca', 'lpca', 'rfx_nf', 'rfx_nv', 'rfx_age']
+kiểm gốc với SUBSET-01: 0.00e+00
+  F1 xong (14 s)
+  F2 xong (16 s)
+  F3 xong (22 s)
+  F4 xong (23 s)
+  F5 xong (31 s)
+  F6 xong (35 s)
+  F7 xong (39 s)
+  w0.3 xong (44 s)
+  w0.4 xong (51 s)
+  w0.6 xong (58 s)
+  w0.7 xong (63 s)
+  C0.1 xong (69 s)
+  C10.0 xong (75 s)
+  oracle xong (81 s)
+gốc: {'OOF4': 21.153333333333332, 'M_MAV': 24.790000000000003, 'OOF4_ng': 17.373333333333335, 'OOF4_g': 24.933333333333337, 'VAL4': 20.079428790215974}
+F1     I: no stream x condition products            OOF4 +0.12 [-0.147, 0.49] inconcl | MAV +0.05 [-0.25, 0.32] equiv | VAL4 -0.03 [-1.013, 0.466] inconcl | ng -0.05 g +0.29
+F2     I: no conditions                             OOF4 +0.36 [-0.141, 0.841] inconcl | MAV +0.00 [-0.346, 0.392] inconcl | VAL4 +0.04 [-0.995, 0.459] inconcl | ng +0.27 g +0.45
+F3     P: no conditions / products (NG)             OOF4 +0.09 [-0.104, 0.347] equiv | MAV +0.16 [-0.022, 0.325] inconcl | VAL4 +0.18 [-0.593, 0.698] inconcl | ng +0.18 g +0.00
+F4     no conditions in either logit                OOF4 +0.38 [-0.107, 1.015] inconcl | MAV +0.21 [-0.209, 0.629] inconcl | VAL4 +0.23 [-1.179, 0.943] inconcl | ng +0.31 g +0.45
+F5     one LPCA logit for both protocols            OOF4 +0.06 [-0.155, 0.351] inconcl | MAV +0.21 [-0.012, 0.384] inconcl | VAL4 -0.26 [-1.201, 0.276] inconcl | ng +0.13 g -0.01
+F6     I: no gender conditions                      OOF4 +0.19 [-0.106, 0.467] inconcl | MAV +0.04 [-0.15, 0.274] equiv | VAL4 +0.01 [-0.581, 0.651] inconcl | ng +0.17 g +0.21
+F7     I: no age conditions                         OOF4 +0.27 [-0.142, 0.526] inconcl | MAV -0.17 [-0.44, 0.106] inconcl | VAL4 -0.01 [-0.9, 0.616] inconcl | ng +0.15 g +0.39
+w0.3   LPCA logit weight 0.3                        OOF4 +0.10 [-0.206, 0.345] inconcl | MAV -0.19 [-0.5, 0.149] inconcl | VAL4 +0.58 [-0.492, 1.367] inconcl | ng +0.09 g +0.10
+w0.4   LPCA logit weight 0.4                        OOF4 +0.03 [-0.171, 0.163] equiv | MAV -0.13 [-0.311, 0.053] equiv | VAL4 +0.13 [-0.519, 0.678] inconcl | ng +0.09 g -0.03
+w0.6   LPCA logit weight 0.6                        OOF4 +0.04 [-0.094, 0.251] equiv | MAV +0.22 [0.033, 0.408] inconcl | VAL4 -0.02 [-0.71, 0.488] inconcl | ng -0.08 g +0.16
+w0.7   LPCA logit weight 0.7                        OOF4 +0.10 [-0.103, 0.469] inconcl | MAV +0.46 [0.168, 0.794] harm | VAL4 +0.22 [-0.855, 0.779] inconcl | ng -0.03 g +0.23
+C0.1   regularisation C = 0.1                       OOF4 -0.01 [-0.063, 0.053] equiv | MAV -0.03 [-0.067, 0.043] equiv | VAL4 -0.03 [-0.268, 0.151] equiv | ng -0.05 g +0.02
+C10.0  regularisation C = 10.0                      OOF4 -0.01 [-0.03, 0.038] equiv | MAV -0.00 [-0.029, 0.033] equiv | VAL4 +0.04 [-0.105, 0.167] equiv | ng -0.03 g +0.02
+oracle true gender instead of estimated (diagnostic) OOF4 -0.30 [-0.502, -0.096] help | MAV -0.39 [-0.588, -0.186] help | VAL4 +0.99 [-0.241, 1.63] inconcl | ng -0.51 g -0.09
+đọc: {'conditions': "not established ['inconcl', 'inconcl']", 'products': "inconclusive ['inconcl', 'equiv']", 'protocol_split': "inconclusive ['inconcl', 'inconcl']"}
+xong (174 s)

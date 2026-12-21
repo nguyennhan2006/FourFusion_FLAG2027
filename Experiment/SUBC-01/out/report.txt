@@ -1,0 +1,74 @@
+SUBC-01 (smoke False): lưới [0.01, 0.1, 1.0, 10.0, 100.0]; kiểm C1 logit 1.5e-01, |ΔK| 0.003, nhãn khác []; 5020 s
+Ctu chọn C ≠ 1: {'1': 114, '2': 106, '3': 110, '4': 104, '5': 103, 'full': 112} / 128 tập con; theo C: {'0.01': {'1': 41, '2': 40, '3': 37, '4': 35, '5': 33, 'full': 30}, '0.1': {'1': 29, '2': 29, '3': 27, '4': 37, '5': 36, 'full': 45}, '1.0': {'1': 14, '2': 22, '3': 18, '4': 24, '5': 25, 'full': 16}, '10.0': {'1': 24, '2': 17, '3': 22, '4': 18, '5': 19, 'full': 19}, '100.0': {'1': 20, '2': 20, '3': 24, '4': 14, '5': 15, 'full': 18}}
+C chọn cho tập giữ riêng: {'K1:LPCA': {'1': 0.01, '2': 1.0, '3': 10.0, '4': 1.0, '5': 10.0, 'full': 0.1}, 'K1:ISPA': {'1': 0.01, '2': 0.01, '3': 1.0, '4': 0.01, '5': 1.0, 'full': 0.01}, 'K1:LPCA norms': {'1': 100.0, '2': 100.0, '3': 10.0, '4': 10.0, '5': 100.0, 'full': 100.0}, 'K1:XALL': {'1': 0.01, '2': 0.01, '3': 0.01, '4': 100.0, '5': 0.1, 'full': 0.1}, 'K1:T3': {'1': 0.01, '2': 0.01, '3': 0.01, '4': 0.01, '5': 0.01, 'full': 0.01}, 'K1:CCA': {'1': 0.01, '2': 0.01, '3': 0.01, '4': 0.01, '5': 1.0, 'full': 0.01}, 'K1:age': {'1': 0.1, '2': 10.0, '3': 0.1, '4': 1.0, '5': 10.0, 'full': 100.0}, 'K2:P': {'1': 0.1, '2': 1.0, '3': 100.0, '4': 1.0, '5': 1.0, 'full': 0.1}, 'K2:I': {'1': 0.1, '2': 0.1, '3': 10.0, '4': 0.01, '5': 0.1, 'full': 0.1}, 'K2:P_age': {'1': 0.1, '2': 10.0, '3': 1.0, '4': 1.0, '5': 1.0, 'full': 1.0}, 'K2:I_age': {'1': 0.01, '2': 0.01, '3': 0.1, '4': 0.01, '5': 0.01, 'full': 0.01}, 'K3': {'1': 0.1, '2': 0.1, '3': 10.0, '4': 10.0, '5': 0.1, 'full': 10.0}, 'full': {'1': 1.0, '2': 10.0, '3': 10.0, '4': 0.1, '5': 10.0, 'full': 0.1}}
+[C1] hệ đầy đủ − H7s: OOF4 +0.00 [-0.007, 0.008] equiv, M_MAV +0.00 [-0.007, 0.007] equiv, VAL4 +0.00 [0.0, 0.0] equiv
+  K1:LPCA    OOF4 +1.37 [0.569, 2.132] harm | M_MAV +1.88 [1.143, 2.602] harm | VAL4 +0.84 [-0.624, 2.929] inconcl
+  K1:ISPA    OOF4 +2.40 [1.49, 3.32] harm | M_MAV +1.17 [0.276, 2.041] harm | VAL4 +3.99 [1.383, 5.714] harm
+  K1:LPCA norms OOF4 +11.72 [10.057, 13.293] harm | M_MAV +11.15 [9.36, 12.961] harm | VAL4 +11.24 [7.454, 15.109] harm
+  K1:XALL    OOF4 +9.57 [8.256, 10.873] harm | M_MAV +8.68 [7.098, 10.352] harm | VAL4 +10.83 [7.174, 14.751] harm
+  K1:T3      OOF4 +4.20 [3.039, 5.657] harm | M_MAV +3.44 [2.296, 4.677] harm | VAL4 +4.57 [1.633, 7.027] harm
+  K1:CCA     OOF4 +8.95 [7.458, 10.258] harm | M_MAV +8.14 [6.641, 9.709] harm | VAL4 +9.62 [5.242, 13.306] harm
+  K1:age     OOF4 +10.37 [8.812, 11.869] harm | M_MAV +10.06 [8.298, 11.741] harm | VAL4 +8.69 [4.733, 12.056] harm
+  K2:P       OOF4 +1.34 [0.64, 2.083] harm | M_MAV +1.93 [1.205, 2.626] harm | VAL4 +0.72 [-0.814, 2.508] inconcl
+  K2:I       OOF4 +1.34 [0.758, 1.805] harm | M_MAV +0.47 [-0.219, 1.127] inconcl | VAL4 +2.69 [0.734, 4.185] harm
+  K2:P_age   OOF4 +1.12 [0.495, 1.929] harm | M_MAV +2.19 [1.379, 2.957] harm | VAL4 +0.53 [-1.281, 2.248] inconcl
+  K2:I_age   OOF4 +1.21 [0.692, 1.749] harm | M_MAV +0.81 [0.122, 1.477] harm | VAL4 +2.78 [1.259, 4.159] harm
+  K3         OOF4 +0.12 [-0.269, 0.733] inconcl | M_MAV -0.10 [-0.494, 0.338] inconcl | VAL4 +0.60 [-0.505, 1.549] inconcl
+  pair_minus_LPCA  OOF4 -1.25 [-1.808, -0.349] help | M_MAV -1.97 [-2.714, -1.251] help | VAL4 -0.24 [-2.299, 1.058] inconcl
+  pair_minus_ISPA  OOF4 -2.27 [-2.856, -1.493] help | M_MAV -1.26 [-2.01, -0.474] help | VAL4 -3.39 [-5.01, -1.063] help
+  tổng OOF4: giữ riêng 33.34, Shapley 11.70, LOO 2.17; giữ riêng/LOO 15.4; giữ riêng/Shapley 2.85; LOO/Shapley 0.185; top2 ['LPCA', 'ISPA']
+  tổng M_MAV: giữ riêng 33.52, Shapley 11.15, LOO 1.71; giữ riêng/LOO 19.6; giữ riêng/Shapley 3.01; LOO/Shapley 0.154; top2 ['ISPA', 'LPCA']
+[Clo] hệ đầy đủ − H7s: OOF4 -0.07 [-0.125, 0.057] equiv, M_MAV -0.03 [-0.08, 0.042] equiv, VAL4 +0.03 [-0.313, 0.201] equiv
+  K1:LPCA    OOF4 +1.43 [0.579, 2.154] harm | M_MAV +1.89 [1.173, 2.633] harm | VAL4 +0.89 [-0.578, 2.966] inconcl
+  K1:ISPA    OOF4 +2.48 [1.497, 3.32] harm | M_MAV +1.16 [0.287, 2.023] harm | VAL4 +3.91 [1.372, 5.762] harm
+  K1:LPCA norms OOF4 +11.81 [10.078, 13.361] harm | M_MAV +11.22 [9.32, 12.999] harm | VAL4 +11.11 [7.493, 15.155] harm
+  K1:XALL    OOF4 +9.61 [8.252, 10.879] harm | M_MAV +8.68 [7.111, 10.315] harm | VAL4 +10.84 [7.288, 14.673] harm
+  K1:T3      OOF4 +4.29 [3.054, 5.66] harm | M_MAV +3.49 [2.338, 4.74] harm | VAL4 +4.63 [1.722, 6.957] harm
+  K1:CCA     OOF4 +8.98 [7.482, 10.237] harm | M_MAV +8.16 [6.716, 9.71] harm | VAL4 +9.37 [5.279, 13.152] harm
+  K1:age     OOF4 +10.48 [8.836, 11.945] harm | M_MAV +10.13 [8.315, 11.834] harm | VAL4 +8.47 [4.841, 12.021] harm
+  K2:P       OOF4 +1.40 [0.667, 2.095] harm | M_MAV +1.96 [1.199, 2.644] harm | VAL4 +0.69 [-0.735, 2.597] inconcl
+  K2:I       OOF4 +1.37 [0.776, 1.77] harm | M_MAV +0.50 [-0.237, 1.132] inconcl | VAL4 +2.76 [0.802, 4.146] harm
+  K2:P_age   OOF4 +1.23 [0.512, 1.954] harm | M_MAV +2.22 [1.419, 3.001] harm | VAL4 +0.63 [-1.228, 2.363] inconcl
+  K2:I_age   OOF4 +1.23 [0.663, 1.723] harm | M_MAV +0.81 [0.102, 1.496] harm | VAL4 +2.84 [1.26, 4.023] harm
+  K3         OOF4 +0.23 [-0.257, 0.74] inconcl | M_MAV -0.05 [-0.44, 0.351] inconcl | VAL4 +0.57 [-0.494, 1.557] inconcl
+  pair_minus_LPCA  OOF4 -1.19 [-1.816, -0.344] help | M_MAV -1.94 [-2.716, -1.233] help | VAL4 -0.33 [-2.322, 1.052] inconcl
+  pair_minus_ISPA  OOF4 -2.25 [-2.811, -1.497] help | M_MAV -1.21 [-2.005, -0.476] help | VAL4 -3.34 [-4.977, -1.112] help
+  tổng OOF4: giữ riêng 33.32, Shapley 11.77, LOO 2.51; giữ riêng/LOO 13.3; giữ riêng/Shapley 2.83; LOO/Shapley 0.214; top2 ['LPCA', 'ISPA']
+  tổng M_MAV: giữ riêng 33.45, Shapley 11.17, LOO 1.93; giữ riêng/LOO 17.3; giữ riêng/Shapley 2.99; LOO/Shapley 0.173; top2 ['ISPA', 'LPCA']
+[Chi] hệ đầy đủ − H7s: OOF4 +0.05 [-0.047, 0.062] equiv, M_MAV +0.04 [-0.043, 0.066] equiv, VAL4 +0.09 [-0.289, 0.261] equiv
+  K1:LPCA    OOF4 +1.34 [0.559, 2.135] harm | M_MAV +1.84 [1.149, 2.611] harm | VAL4 +0.75 [-0.633, 2.929] inconcl
+  K1:ISPA    OOF4 +2.35 [1.474, 3.302] harm | M_MAV +1.12 [0.252, 2.014] harm | VAL4 +3.90 [1.326, 5.769] harm
+  K1:LPCA norms OOF4 +11.64 [9.982, 13.297] harm | M_MAV +11.09 [9.331, 12.937] harm | VAL4 +11.10 [7.429, 15.19] harm
+  K1:XALL    OOF4 +9.53 [8.23, 10.872] harm | M_MAV +8.63 [7.086, 10.373] harm | VAL4 +10.74 [7.183, 14.751] harm
+  K1:T3      OOF4 +4.16 [3.052, 5.628] harm | M_MAV +3.40 [2.292, 4.654] harm | VAL4 +4.48 [1.659, 7.032] harm
+  K1:CCA     OOF4 +8.90 [7.417, 10.287] harm | M_MAV +8.10 [6.632, 9.71] harm | VAL4 +9.49 [5.208, 13.23] harm
+  K1:age     OOF4 +10.32 [8.792, 11.872] harm | M_MAV +10.02 [8.272, 11.75] harm | VAL4 +8.60 [4.691, 12.061] harm
+  K2:P       OOF4 +1.30 [0.658, 2.11] harm | M_MAV +1.88 [1.182, 2.631] harm | VAL4 +0.63 [-0.76, 2.45] inconcl
+  K2:I       OOF4 +1.27 [0.749, 1.812] harm | M_MAV +0.44 [-0.249, 1.104] inconcl | VAL4 +2.72 [0.817, 4.15] harm
+  K2:P_age   OOF4 +1.11 [0.488, 1.939] harm | M_MAV +2.14 [1.375, 2.969] harm | VAL4 +0.32 [-1.294, 2.295] inconcl
+  K2:I_age   OOF4 +1.20 [0.711, 1.752] harm | M_MAV +0.79 [0.1, 1.466] harm | VAL4 +2.86 [1.251, 4.219] harm
+  K3         OOF4 +0.06 [-0.288, 0.742] inconcl | M_MAV -0.15 [-0.503, 0.332] inconcl | VAL4 +0.51 [-0.513, 1.577] inconcl
+  pair_minus_LPCA  OOF4 -1.27 [-1.832, -0.344] help | M_MAV -1.98 [-2.717, -1.244] help | VAL4 -0.24 [-2.324, 1.058] inconcl
+  pair_minus_ISPA  OOF4 -2.29 [-2.848, -1.485] help | M_MAV -1.27 [-2.008, -0.479] help | VAL4 -3.39 [-5.03, -1.063] help
+  tổng OOF4: giữ riêng 33.33, Shapley 11.65, LOO 1.81; giữ riêng/LOO 18.5; giữ riêng/Shapley 2.86; LOO/Shapley 0.155; top2 ['LPCA', 'ISPA']
+  tổng M_MAV: giữ riêng 33.53, Shapley 11.10, LOO 1.48; giữ riêng/LOO 22.6; giữ riêng/Shapley 3.02; LOO/Shapley 0.134; top2 ['ISPA', 'LPCA']
+[Ctu] hệ đầy đủ − H7s: OOF4 +0.02 [-0.04, 0.055] equiv, M_MAV +0.02 [-0.047, 0.047] equiv, VAL4 +0.03 [-0.313, 0.201] equiv
+  K1:LPCA    OOF4 +1.34 [0.545, 2.109] harm | M_MAV +1.82 [1.149, 2.596] harm | VAL4 +0.89 [-0.578, 2.966] inconcl
+  K1:ISPA    OOF4 +2.37 [1.421, 3.27] harm | M_MAV +1.09 [0.206, 1.977] harm | VAL4 +3.87 [1.349, 5.674] harm
+  K1:LPCA norms OOF4 +11.67 [10.02, 13.269] harm | M_MAV +11.11 [9.334, 12.956] harm | VAL4 +11.02 [7.341, 15.144] harm
+  K1:XALL    OOF4 +9.59 [8.393, 10.9] harm | M_MAV +8.63 [7.095, 10.301] harm | VAL4 +10.84 [7.288, 14.673] harm
+  K1:T3      OOF4 +4.11 [3.023, 5.562] harm | M_MAV +3.41 [2.271, 4.581] harm | VAL4 +4.36 [1.628, 6.893] harm
+  K1:CCA     OOF4 +8.80 [7.406, 10.192] harm | M_MAV +8.01 [6.53, 9.554] harm | VAL4 +8.78 [4.985, 12.546] harm
+  K1:age     OOF4 +10.36 [8.785, 11.88] harm | M_MAV +10.06 [8.282, 11.755] harm | VAL4 +8.66 [4.779, 12.066] harm
+  K2:P       OOF4 +1.32 [0.619, 2.073] harm | M_MAV +1.92 [1.169, 2.601] harm | VAL4 +0.69 [-0.735, 2.597] inconcl
+  K2:I       OOF4 +1.27 [0.754, 1.749] harm | M_MAV +0.43 [-0.292, 1.092] inconcl | VAL4 +2.76 [0.802, 4.146] harm
+  K2:P_age   OOF4 +1.11 [0.469, 1.922] harm | M_MAV +2.15 [1.356, 2.954] harm | VAL4 +0.49 [-1.283, 2.269] inconcl
+  K2:I_age   OOF4 +1.10 [0.608, 1.645] harm | M_MAV +0.74 [0.078, 1.409] harm | VAL4 +2.49 [1.187, 3.78] harm
+  K3         OOF4 +0.14 [-0.276, 0.739] inconcl | M_MAV -0.11 [-0.49, 0.34] inconcl | VAL4 +0.57 [-0.501, 1.659] inconcl
+  pair_minus_LPCA  OOF4 -1.21 [-1.784, -0.33] help | M_MAV -1.93 [-2.694, -1.225] help | VAL4 -0.33 [-2.299, 1.066] inconcl
+  pair_minus_ISPA  OOF4 -2.23 [-2.792, -1.462] help | M_MAV -1.20 [-1.962, -0.423] help | VAL4 -3.30 [-4.928, -1.146] help
+  tổng OOF4: giữ riêng 33.54, Shapley 11.68, LOO 1.98; giữ riêng/LOO 16.9; giữ riêng/Shapley 2.87; LOO/Shapley 0.170; top2 ['LPCA', 'ISPA']
+  tổng M_MAV: giữ riêng 33.71, Shapley 11.12, LOO 1.50; giữ riêng/LOO 22.5; giữ riêng/Shapley 3.03; LOO/Shapley 0.135; top2 ['ISPA', 'LPCA']
+đổi nhãn so với C1: {'Clo': [], 'Chi': [], 'Ctu': []}
+độ dịch khoảng giữ riêng lớn nhất: {'Clo': 0.11333333333332973, 'Chi': 0.0833333333333286, 'Ctu': 0.15333333333333243}; thu hẹp lớn nhất: {'Clo': -0.0033333333333303017, 'Chi': -0.0833333333333286, 'Ctu': -0.15333333333333243}
+luật: S1; S4 cần điều kiện: False
