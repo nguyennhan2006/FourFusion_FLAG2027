@@ -5,7 +5,7 @@
 #
 # Hệ gốc 16.99 dùng một bản LoRA bị lỗi chỉ mục: khoá video của VoxCeleb2 không khớp với bộ đệm âm thanh, nên LoRA chỉ thấy 210 đoạn của 70 người MAV-Celeb. Notebook này là bản đã sửa, học trên cả VoxCeleb2 và MAV-Celeb như thiết kế, và là bản mà dòng "IC-Fusion (Full, đã sửa lỗi indexing)" dùng.
 #
-# Cần gắn dataset `ngnnguynchn/flag2027-1354-traindev-p` và output của notebook 01 (`face_imagebind`). Bật Internet. Học 1 200 bước mất khoảng 1 giờ trên T4, trích đặc trưng khoảng 30 phút.
+# Cần gắn dataset `<owner>/flag2027-1354-traindev-p` và output của notebook 01 (`face_imagebind`). Bật Internet. Học 1 200 bước mất khoảng 1 giờ trên T4, trích đặc trưng khoảng 30 phút.
 
 # %% [markdown]
 # ## Cell 1. Chuẩn bị
@@ -37,7 +37,7 @@ CLIP_SAMPLES = 48000          # 3 giây ở 16 kHz
 SEED = 1
 LORA_SOURCES = ("voxceleb2", "mavceleb_v1", "mavceleb_v2")
 EXTRACT_SOURCES = ("btc_v4", "mavceleb_v1", "mavceleb_v2")
-EXTRACT_SOURCES += ("speakingfaces",)   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01); manifest chính không có, lượt chính không đổi
+EXTRACT_SOURCES += ("speakingfaces", "mavceleb_v3")   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01, EXTV3-01); manifest chính không có, lượt chính không đổi
 MAV_TRAIN_WINDOW_SEC = 12
 SMOKE = os.environ.get("SMOKE", "0") == "1"
 LORA_FROM = os.environ.get("LORA_FROM", "0") == "1"    # 1: không học, nạp lora_c1.pt của lượt 05 chính rồi chỉ trích (ABL-01 mức D)

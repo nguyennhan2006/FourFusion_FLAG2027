@@ -5,7 +5,7 @@
 #
 # Từ ba lớp chiếu (ba seed) ta lấy bốn luồng điểm: cos trong không gian chung (`t3`), log độ dài vector mặt và vector giọng trước khi chuẩn hoá (`nf`, `nv`), và luồng `ib` so mặt ImageBind với giọng ImageBind có LoRA C1. Thêm luồng tuổi và bốn điều kiện về giới. Một hồi quy logistic trộn các luồng thành điểm cuối; ở file "ng" bộ trộn có thêm tích luồng × điều kiện. Bộ trộn học trên điểm OOF của người train theo 5 fold của notebook 09, không nhìn dev.
 #
-# Cần gắn dataset `ngnnguynchn/flag2027-1354-traindev-p` và output của notebook 01, 02, 03, 04, 05, 09. Chạy trên GPU khoảng 30 phút. Kết quả: `scores_row6_rfx.csv`, `results_row6_rfx.json`, và bảng luồng `streams_rfx_oof.csv`, `streams_rfx_dev.csv` cho notebook 23 và 30.
+# Cần gắn dataset `<owner>/flag2027-1354-traindev-p` và output của notebook 01, 02, 03, 04, 05, 09. Chạy trên GPU khoảng 30 phút. Kết quả: `scores_row6_rfx.csv`, `results_row6_rfx.json`, và bảng luồng `streams_rfx_oof.csv`, `streams_rfx_dev.csv` cho notebook 23 và 30.
 
 # %% [markdown]
 # ## Cell 1. Chuẩn bị
@@ -48,6 +48,7 @@ PAIR_SEED = 20261103
 V4_SAME_GENDER_PERSONS, V4_SAME_GENDER_WEIGHT = 32, 0.5
 AUX_SOURCES = ["voxceleb2", "voxblink"]  # nguồn người phụ được dùng
 AUX_FRACTION, AUX_SEED = 1.0, 7           # tỉ lệ người phụ giữ lại (rút theo người, seed cố định)
+AUX_HALF, LAB_HALF, LAB_HALF_SEED = 0, 0, 11   # DIVMECH-01 (06/12): 1 / 2 = chỉ học trên nửa thứ nhất / thứ hai (rời nhau) của người phụ / người có nhãn; 0 = tắt, đường gốc không đổi
 NEST_OUTER = 0                            # NESTSTACK-01: fold ngoài k (1–5) bị bỏ khỏi mọi phần học; chỉ chấm 4 fold trong. 0 = tắt
 FUSER_CELLS = ["v4_en", "en_ext"]        # bộ trộn chỉ học trên các ô tiếng Anh của OOF
 FACE_BLOCKS = ["clip", "imagebind", "clipc5s"]
@@ -56,7 +57,11 @@ STREAMS_G = ["t3", "ib", "nf", "nv"]
 # ISPA-FACTOR-01 (29/11). Mặc định tắt: không đặt thì đường gốc không đổi, kể cả bộ sinh số.
 AUX_EXCLUDE = []                      # người phụ bỏ khỏi kho học ("<nguồn>|<id>"; nghi trùng danh tính người có nhãn)
 LAB_PERSONS, LAB_WEIGHT = 0, 1.0      # IF3: mỗi bước thêm InfoNCE trên LAB_PERSONS người có nhãn (bộ sinh số riêng)
-DIAG, DIAG_POINTS = False, 20         # ghi chuẩn gradient từng số hạng và số người đã thấy (diag_rfx.csv)
+DISTILL, DISTILL_W, KD_T, KD_BATCH, HEADS = "", 1.0, 0.2, 1024, 1   # DISTILL-02 (07/12): "d1" / "d3a" / "d3b" chưng cất điểm thầy học chéo lồng (distill_teacher.csv); HEADS 2 = hai đầu chiếu, điểm = trung bình cos hai đầu. Mặc định tắt: đường gốc không đổi
+OBS, OBS_W, OBS_EVERY, OBS_START, OBS_EMA = "", 0.3, 250, 500, 0.99   # OBSDISTILL-01 (07/12): "voice_other" / "face_other" / "both_var" / "joint" kéo z của một quan sát về prototype nhiều quan sát (bản EMA). Mặc định tắt
+DIAG, DIAG_POINTS = False, 20        # ghi chuẩn gradient từng số hạng và số người đã thấy (diag_rfx.csv)
+# IDEAREPRO-01 B8 (05/12). Mặc định 0: đường gốc không đổi, kể cả bộ sinh số.
+HARD_NEG, HARD_K = 0.0, 2048          # tỉ lệ bước dùng lô láng giềng: neo một người, lấy HARD_K người có tâm mặt gần nhất, bốc lô trong số đó (HARDNEG-RFS)
 # NLREG-01 / SHARE-01 (29/11). Mặc định "linear" / False: đường gốc giữ nguyên lớp chiếu và bộ sinh số.
 ARCH = "linear"                       # "res": Linear rồi cộng nhánh MLP (lớp cuối khởi tạo 0); "tower": Linear→GELU→Dropout→Linear
 HIDDEN, DROPOUT_HIDDEN = 1024, 0.5
@@ -119,7 +124,7 @@ def video_of(relpath, source):
 
 
 manifest = pd.read_csv(find_file("MANIFEST.csv"))
-for extra in find_all("MANIFEST_hi.csv") + find_all("MANIFEST_sf.csv"):   # + EXTSF-01: SpeakingFaces, split "sf", chỉ để chấm        # ABL-01 mức D: giọng Hindi của người train MAV v2, split "hindi", chỉ để chấm
+for extra in find_all("MANIFEST_hi.csv") + find_all("MANIFEST_sf.csv") + find_all("MANIFEST_v3.csv"):   # + EXTSF-01: SpeakingFaces, split "sf"; EXTV3-01: MAV-Celeb v3, split "v3"; chỉ để chấm        # ABL-01 mức D: giọng Hindi của người train MAV v2, split "hindi", chỉ để chấm
     manifest = pd.concat([manifest, pd.read_csv(extra)], ignore_index=True)
 manifest = manifest[manifest["kind"].isin(["face", "voice"])].reset_index(drop=True)
 manifest["pid"] = np.where(manifest["source"].isin(LABELLED), manifest["person"],
@@ -134,7 +139,7 @@ folds = pd.read_csv(find_file("folds.csv"))
 fold_of = dict(zip(folds["person"], folds["fold"]))
 gender_of = dict(zip(folds["person"], folds["gender"]))
 oof_trials = pd.read_csv(find_file("oof_trials.csv"))
-for extra in find_all("oof_trials_hi.csv") + find_all("oof_trials_sf.csv"):   # + ô sf_en (EXTSF-01)      # ô hi_ext: giọng Hindi chấm bằng mô hình của các fold khác; không bộ trộn nào học trên ô này
+for extra in find_all("oof_trials_hi.csv") + find_all("oof_trials_sf.csv") + find_all("oof_trials_v3.csv"):   # + ô sf_en (EXTSF-01), v3_en / v3_de (EXTV3-01)      # ô hi_ext: giọng Hindi chấm bằng mô hình của các fold khác; không bộ trộn nào học trên ô này
     oof_trials = pd.concat([oof_trials, pd.read_csv(extra)], ignore_index=True)
     print("thêm ô hi_ext:", int((oof_trials["cell"] == "hi_ext").sum()), "cặp thử", flush=True)
 dev_trials = pd.read_csv(find_file("dev_trials.csv"))
@@ -330,7 +335,157 @@ def diag_record(shared, seed, step, terms, seen):
     return rec
 
 
+class Heads(nn.Module):
+    # DISTILL-02: HEADS lớp chiếu tuyến tính học chung. f / v ghép các vector đã chuẩn hoá của từng đầu rồi chia √HEADS,
+    # nên cos của vector ghép đúng bằng trung bình cos của các đầu (phần chấm trial_streams giữ nguyên).
+    def __init__(self, heads):
+        super().__init__()
+        self.heads = nn.ModuleList(heads)
+        self.log_lam = None
+
+    def f(self, x):
+        return torch.cat([F.normalize(h.f(x), dim=-1) for h in self.heads], -1) / np.sqrt(len(self.heads))
+
+    def v(self, x):
+        return torch.cat([F.normalize(h.v(x), dim=-1) for h in self.heads], -1) / np.sqrt(len(self.heads))
+
+
+KD_TABLE, CURRENT_FOLD = {}, 0   # DISTILL-02: fold ngoài → (hàng mặt, hàng giọng, điểm thầy / KD_T); CURRENT_FOLD 0 = không chưng cất
+
+
+def kd_kl(teacher_logits, student_logits):
+    # KL(p_thầy ‖ p_trò) giữa hai phân phối softmax trên các cặp của lô chưng cất
+    return F.kl_div(F.log_softmax(student_logits, 0), F.log_softmax(teacher_logits, 0), log_target=True, reduction="sum")
+
+
+def train_projector_heads(names, PF, PV, seed):
+    # DISTILL-02: như train_projector (InfoNCE, lô chính, số hạng v4 cùng giới, LAB_PERSONS) cho từng đầu, cộng số hạng chưng cất.
+    assert LOSS == "infonce" and ARCH == "linear" and not HARD_NEG and not DIAG, "DISTILL-02 chỉ hỗ trợ đường LPCA tuyến tính gốc"
+    rng = np.random.default_rng(seed)
+    torch.manual_seed(seed)
+    model = Heads([Projector(X_face.shape[1], X_voice.shape[1]) for _ in range(HEADS)]).to(DEVICE)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
+    schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: min(1.0, (s + 1) / WARMUP))
+    v4_by_gender = {g: np.flatnonzero([n.startswith("v4|") and gender_of.get(n) == g for n in names]) for g in ("F", "M")}
+    batch = min(PERSONS_PER_STEP, len(names))
+    lab_idx = np.flatnonzero([not is_aux(n) for n in names])
+    lab_rng = np.random.default_rng(seed + 1_000_003) if LAB_PERSONS else None
+    kd = KD_TABLE.get(CURRENT_FOLD) if DISTILL else None
+    kd_rng = np.random.default_rng(seed + 3_000_003)
+    if DISTILL and CURRENT_FOLD:
+        assert kd is not None, f"thiếu điểm thầy cho fold {CURRENT_FOLD}"
+
+    def heads_loss(idx_f, idx_v):
+        fin = FACE_GPU[torch.from_numpy(idx_f).to(DEVICE)].float()
+        vin = VOICE_GPU[torch.from_numpy(idx_v).to(DEVICE)].float()
+        return sum(pair_loss(h.f(fin), h.v(vin)) for h in model.heads)
+
+    model.train()
+    for step in range(STEPS):
+        people = rng.choice(len(names), batch, replace=False)
+        k = rng.integers(0, PAIRS_PER_PERSON, batch)
+        loss = heads_loss(PF[people, k], PV[people, k])
+        group = v4_by_gender["F" if rng.random() < 0.5 else "M"]
+        if len(group) >= 2:
+            sub = rng.choice(group, min(V4_SAME_GENDER_PERSONS, len(group)), replace=False)
+            ks = rng.integers(0, PAIRS_PER_PERSON, len(sub))
+            loss = loss + V4_SAME_GENDER_WEIGHT * heads_loss(PF[sub, ks], PV[sub, ks])
+        if LAB_PERSONS:
+            sub = lab_rng.choice(lab_idx, min(LAB_PERSONS, len(lab_idx)), replace=False)
+            kl = lab_rng.integers(0, PAIRS_PER_PERSON, len(sub))
+            loss = loss + LAB_WEIGHT * heads_loss(PF[sub, kl], PV[sub, kl])
+        kd_term = torch.zeros((), device=DEVICE)
+        if kd is not None:
+            j = torch.from_numpy(kd_rng.choice(len(kd[0]), min(KD_BATCH, len(kd[0])), replace=False)).to(DEVICE)
+            fk, vk = FACE_GPU[kd[0][j]].float(), VOICE_GPU[kd[1][j]].float()
+            s = [(F.normalize(h.f(fk), dim=-1) * F.normalize(h.v(vk), dim=-1)).sum(1) / TAU for h in model.heads]
+            if DISTILL in ("d1", "d3b"):
+                kd_term = kd_term + kd_kl(kd[2]["t_mix"][j], torch.stack(s).mean(0))
+            if DISTILL in ("d3a", "d3b"):
+                kd_term = kd_term + kd_kl(kd[2]["t_lpca"][j], s[0]) + kd_kl(kd[2]["t_ispa"][j], s[1])
+            loss = loss + DISTILL_W * kd_term
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        schedule.step()
+        if step % 500 == 0 or step == STEPS - 1:
+            print(f"    seed {seed} bước {step}/{STEPS}: loss {loss.item():.4f} | chưng cất {kd_term.item():.4f}", flush=True)
+    return model.eval()
+
+
+class ObsTargets:
+    # OBSDISTILL-01: đích prototype dừng gradient cho từng hàng mặt / giọng của kho học, tính từ bản EMA của lớp chiếu.
+    # "other" = trung bình embedding các quan sát cùng người ở video khác (cùng phía); "joint" = trung bình mọi quan sát mặt
+    # và giọng của người (cả hai phía), bỏ chính hàng đó.
+    def __init__(self, names):
+        keep = set(names)
+        self.rows = {}
+        for side, tab, ok in (("f", faces, face_ok), ("v", voices, voice_ok)):
+            r = tab.index[tab["pid"].isin(keep) & ok & (tab["split"] == "train")].to_numpy()
+            pos = np.full(len(tab), -1, dtype=np.int64); pos[r] = np.arange(len(r))
+            self.rows[side] = (r, torch.from_numpy(pos).to(DEVICE), tab.loc[r, "pid"].to_numpy(), tab.loc[r, "video"].astype(str).to_numpy())
+        pids = np.unique(np.concatenate([self.rows[s][2] for s in "fv"]))
+        self.pcode = {s: torch.from_numpy(np.searchsorted(pids, self.rows[s][2])).to(DEVICE) for s in "fv"}
+        self.n_persons = len(pids)
+        self.vcode = {}
+        for s in "fv":
+            pv = pd.factorize(pd.Series(self.rows[s][2]) + "|" + pd.Series(self.rows[s][3]))[0]
+            self.vcode[s] = torch.from_numpy(pv).to(DEVICE)
+        self.target, self.mask, self.weight = {}, {}, {"f": OBS_W, "v": OBS_W}
+
+    @torch.no_grad()
+    def refresh(self, ema):
+        E, S_p, n_p = {}, {}, {}
+        for s in "fv":
+            X, enc = (FACE_GPU, ema.f) if s == "f" else (VOICE_GPU, ema.v)
+            r = torch.from_numpy(self.rows[s][0]).to(DEVICE)
+            E[s] = torch.cat([F.normalize(enc(X[r[i:i + 8192]].float()), dim=-1) for i in range(0, len(r), 8192)])
+            pc = self.pcode[s]
+            S_p[s] = torch.zeros(self.n_persons, E[s].shape[1], device=DEVICE).index_add_(0, pc, E[s])
+            n_p[s] = torch.zeros(self.n_persons, device=DEVICE).index_add_(0, pc, torch.ones(len(pc), device=DEVICE))
+        ratio = {}
+        for s in "fv":
+            pc, vc = self.pcode[s], self.vcode[s]
+            nv = int(vc.max()) + 1
+            S_v = torch.zeros(nv, E[s].shape[1], device=DEVICE).index_add_(0, vc, E[s])
+            n_v = torch.zeros(nv, device=DEVICE).index_add_(0, vc, torch.ones(len(vc), device=DEVICE))
+            if OBS == "joint":
+                den = (n_p["f"] + n_p["v"])[pc] - 1
+                tgt = (S_p["f"] + S_p["v"])[pc] - E[s]
+            else:
+                den = n_p[s][pc] - n_v[vc]
+                tgt = S_p[s][pc] - S_v[vc]
+            self.mask[s] = den > 0
+            self.target[s] = F.normalize(tgt, dim=-1)
+            # phân rã phương sai trên embedding EMA: σ²E trong video, σ²V giữa video cùng người, σ²P giữa người
+            m_v, m_p = S_v / n_v.clamp(min=1)[:, None], S_p[s] / n_p[s].clamp(min=1)[:, None]
+            vp = torch.zeros(nv, dtype=torch.long, device=DEVICE).index_copy_(0, vc, pc)
+            has = n_p[s] > 0
+            s2e = ((E[s] - m_v[vc]) ** 2).sum(1).mean()
+            s2v = ((m_v - m_p[vp]) ** 2).sum(1).mean()
+            s2p = ((m_p[has] - m_p[has].mean(0)) ** 2).sum(1).mean()
+            ratio[s] = float((s2v + s2e) / s2p.clamp(min=1e-8))
+        if OBS == "both_var":
+            self.weight = {s: OBS_W * 2 * ratio[s] / (ratio["f"] + ratio["v"]) for s in "fv"}
+        return ratio
+
+    def loss(self, side, rows, z):
+        pos = self.rows[side][1][rows]
+        ok = (pos >= 0)
+        ok = ok & self.mask[side][pos.clamp(min=0)]
+        if not bool(ok.any()):
+            return torch.zeros((), device=DEVICE)
+        tgt = self.target[side][pos[ok]]
+        return self.weight[side] * (1 - (F.normalize(z[ok], dim=-1) * tgt).sum(1)).mean()
+
+
+OBS_SIDES = {"voice_other": "v", "face_other": "f", "both_var": "fv", "joint": "fv"}
+
+
 def train_projector(names, PF, PV, seed):
+    assert not (OBS and (HEADS > 1 or DISTILL)), "OBS chỉ có ở đường một đầu"
+    if HEADS > 1 or DISTILL:
+        return train_projector_heads(names, PF, PV, seed)
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
     model = Projector(X_face.shape[1], X_voice.shape[1]).to(DEVICE)
@@ -345,16 +500,41 @@ def train_projector(names, PF, PV, seed):
     batch = min(PERSONS_PER_STEP, len(names))
     lab_idx = np.flatnonzero([not is_aux(n) for n in names])
     lab_rng = np.random.default_rng(seed + 1_000_003) if LAB_PERSONS else None   # bộ sinh riêng: lô chính giữ nguyên
+    hard_rng = np.random.default_rng(seed + 2_000_003) if HARD_NEG else None      # B8: bộ sinh riêng cho lô láng giềng
+    if HARD_NEG:   # tâm mặt của mỗi người: trung bình 8 hàng mặt đầu trong bảng cặp, trên đặc trưng thô (cố định suốt quá trình học)
+        centre = torch.cat([F.normalize(FACE_GPU[torch.from_numpy(PF[i:i + 2048, :8]).to(DEVICE)].float().mean(1), dim=1)
+                            for i in range(0, len(names), 2048)])
     diag_at = set(np.linspace(0, STEPS - 1, DIAG_POINTS).astype(int).tolist()) if DIAG else set()
     seen = {"main": 0, "lab_in_main": 0, "v4_same_gender": 0, "lab_term": 0}
+    obs = None
+    if OBS:   # OBSDISTILL-01
+        import copy
+        assert OBS in OBS_SIDES and LOSS == "infonce", OBS
+        obs = ObsTargets(names)
+        ema = copy.deepcopy(model).eval()
+        for p in ema.parameters():
+            p.requires_grad_(False)
     model.train()
     for step in range(STEPS):
         people = rng.choice(len(names), batch, replace=False)
         k = rng.integers(0, PAIRS_PER_PERSON, batch)
+        if HARD_NEG and hard_rng.random() < HARD_NEG:
+            near = torch.topk(centre @ centre[int(hard_rng.integers(len(names)))], min(HARD_K, len(names))).indices.cpu().numpy()
+            people = hard_rng.choice(near, batch, replace=False)
         f = model.f(FACE_GPU[torch.from_numpy(PF[people, k]).to(DEVICE)].float())
         v = model.v(VOICE_GPU[torch.from_numpy(PV[people, k]).to(DEVICE)].float())
         lam = lam_of(model) if LOSS == "aninfonce" else None
         loss = pair_loss(f, v, lam)
+        if obs is not None and step >= OBS_START:
+            if (step - OBS_START) % OBS_EVERY == 0:
+                ratio = obs.refresh(ema)
+                if step == OBS_START or step % 1000 == 0:
+                    print(f"    seed {seed} bước {step}: prototype mới, (σ²V+σ²E)/σ²P mặt {ratio['f']:.3f} giọng {ratio['v']:.3f}, "
+                          f"trọng số {obs.weight['f']:.3f} / {obs.weight['v']:.3f}", flush=True)
+            if "f" in OBS_SIDES[OBS]:
+                loss = loss + obs.loss("f", torch.from_numpy(PF[people, k]).to(DEVICE), f)
+            if "v" in OBS_SIDES[OBS]:
+                loss = loss + obs.loss("v", torch.from_numpy(PV[people, k]).to(DEVICE), v)
         terms = {"main": loss} if step in diag_at else None
         seen["main"] += batch
         seen["lab_in_main"] += int(np.isin(people, lab_idx).sum()) if DIAG else 0
@@ -385,6 +565,10 @@ def train_projector(names, PF, PV, seed):
         loss.backward()
         optimizer.step()
         schedule.step()
+        if obs is not None:
+            with torch.no_grad():
+                for pe, pm in zip(ema.parameters(), model.parameters()):
+                    pe.mul_(OBS_EMA).add_(pm.detach(), alpha=1 - OBS_EMA)
         if step % 500 == 0 or step == STEPS - 1:
             extra = ""
             if lam is not None:
@@ -615,6 +799,18 @@ if AUX_FRACTION < 1:
     aux_people = [p for p in all_train_persons if is_aux(p)]
     kept = set(np.random.default_rng(AUX_SEED).choice(aux_people, int(round(len(aux_people) * AUX_FRACTION)), replace=False))
     all_train_persons = [p for p in all_train_persons if not is_aux(p) or p in kept]
+if AUX_HALF:   # DIVMECH-01 M2a: hai nửa rời nhau của người phụ (hoán vị cố định theo AUX_SEED)
+    aux_people = [p for p in all_train_persons if is_aux(p)]
+    perm = np.random.default_rng(AUX_SEED + 101).permutation(len(aux_people))
+    half = {aux_people[i] for i in perm[AUX_HALF - 1::2]}
+    all_train_persons = [p for p in all_train_persons if not is_aux(p) or p in half]
+    print(f"AUX_HALF = {AUX_HALF}: giữ {len(half)} / {len(aux_people)} người phụ", flush=True)
+if LAB_HALF:   # DIVMECH-01 M2b: học trên một nửa người có nhãn; người nửa kia vẫn được chấm ở fold của họ
+    lab_people = sorted(p for p in all_train_persons if not is_aux(p))
+    perm = np.random.default_rng(LAB_HALF_SEED).permutation(len(lab_people))
+    keep = {lab_people[i] for i in perm[LAB_HALF - 1::2]}
+    all_train_persons = [p for p in all_train_persons if is_aux(p) or p in keep]
+    print(f"LAB_HALF = {LAB_HALF}: giữ {len(keep)} / {len(lab_people)} người có nhãn", flush=True)
 if AUX_EXCLUDE:
     n_before = len(all_train_persons)
     all_train_persons = [p for p in all_train_persons if p not in set(AUX_EXCLUDE)]
@@ -628,9 +824,20 @@ print("người trong kho train:", len(all_train_persons))
 
 # %%
 print("[cell] 5. điểm OOF theo fold", flush=True)
+if DISTILL:   # DISTILL-02: điểm thầy học chéo lồng (Experiment/DISTILL-02/make_teacher.py), chỉ ô v4_en / en_ext của fold trong
+    assert DISTILL in ("d1", "d3a", "d3b") and HEADS == 2 and not NEST_OUTER, (DISTILL, HEADS)
+    teacher = pd.read_csv(find_file("distill_teacher.csv")).merge(oof_trials[["key", "face", "voice", "fold", "cell"]], on="key")
+    for outer, d in teacher.groupby("outer"):
+        assert not (d["fold"] == outer).any() and set(d["cell"]) <= {"v4_en", "en_ext"}
+        tz = {c: torch.tensor(((d[c] - d[c].mean()) / d[c].std()).to_numpy() / KD_T, device=DEVICE, dtype=torch.float32)
+              for c in ("t_mix", "t_lpca", "t_ispa")}
+        KD_TABLE[int(outer)] = (torch.tensor(d["face"].map(face_row).to_numpy(), device=DEVICE),
+                                torch.tensor(d["voice"].map(voice_row).to_numpy(), device=DEVICE), tz)
+        print(f"  thầy fold ngoài {outer}: {len(d)} cặp đích", flush=True)
 oof_parts = []
 for fold in [f for f in sorted(oof_trials["fold"].unique()) if not NEST_OUTER or f != NEST_OUTER]:
     t0 = time.time()
+    CURRENT_FOLD = int(fold)
     held = {p for p, k in fold_of.items() if k == fold or (NEST_OUTER and k == NEST_OUTER)}
     train_persons = [p for p in all_train_persons if p not in held]
     names, PF, PV = pair_table(train_persons, PAIR_SEED)
@@ -688,6 +895,7 @@ for p in ("g", "ng"):
     d = oof_streams[(oof_streams["protocol"] == p) & oof_streams["cell"].isin(["v4_en", "en_ext"])]
     print(f"  OOF {p}: EER t3 {compute_eer(d['t3'], d['label']):.2f} | sau bộ trộn {compute_eer(d['logit'], d['label']):.2f}")
 
+CURRENT_FOLD = 0   # DISTILL-02: mô hình cuối (chấm dev) không có điểm thầy, nên không chưng cất
 names, PF, PV = pair_table(all_train_persons, PAIR_SEED)
 DIAG_PART = "final"
 if NEST_OUTER:      # chế độ lồng chỉ cần điểm OOF trong; điểm dev dưới đây dùng lại mô hình fold cuối, không có nghĩa

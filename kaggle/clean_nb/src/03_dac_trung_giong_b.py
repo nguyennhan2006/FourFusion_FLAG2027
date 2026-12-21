@@ -5,7 +5,7 @@
 #
 # Cửa sổ âm thanh giống notebook 02: file MAV-Celeb của train lấy 12 giây giữa, file VoxCeleb2 và VoxBlink là đoạn 3 giây sẵn có, file bản 4 và file dev dùng nguyên.
 #
-# Cần gắn dataset `ngnnguynchn/flag2027-1354-traindev-p` và bật Internet. Mỗi encoder mất khoảng 20–40 phút trên T4 cho 165 nghìn file; biến môi trường `ENCODERS` cho phép mỗi encoder chạy trong một notebook riêng, còn `SHARD` và `NSHARD` chia danh sách file thành nhiều phần. Mỗi encoder ghi vào thư mục `voice_<tên>/`.
+# Cần gắn dataset `<owner>/flag2027-1354-traindev-p` và bật Internet. Mỗi encoder mất khoảng 20–40 phút trên T4 cho 165 nghìn file; biến môi trường `ENCODERS` cho phép mỗi encoder chạy trong một notebook riêng, còn `SHARD` và `NSHARD` chia danh sách file thành nhiều phần. Mỗi encoder ghi vào thư mục `voice_<tên>/`.
 
 # %% [markdown]
 # ## Cell 1. Chuẩn bị
@@ -41,6 +41,7 @@ MAV_SOURCES = ("mavceleb_v1", "mavceleb_v2")
 
 # nguồn trọng số: (zip trên ModelScope, số byte) hoặc (url file .pt, url file .yaml) trên Hugging Face
 MODELSCOPE_TREE = "https://modelscope.cn/api/v1/datasets/wenet/wespeaker_pretrained_models/oss/tree"
+MODELSCOPE_FILE = "https://modelscope.cn/api/v1/datasets/wenet/wespeaker_pretrained_models/repo?Revision=master&FilePath="
 CHECKPOINTS = {
     "sam100p": ("modelscope", "voxblink2_samresnet100.zip", 186890339),
     "sam100f": ("modelscope", "voxblink2_samresnet100_ft.zip", 186890839),
@@ -139,7 +140,9 @@ def model_folder(name):
         download(b, folder / "config.yaml")
         return folder
     tree = requests.get(MODELSCOPE_TREE, timeout=120).json()["Data"]
-    url = [item["Url"] for item in tree if item.get("Key") == a][0]
+    urls = [item["Url"] for item in tree if item.get("Key") == a]
+    # 13/12: API tree của ModelScope trả danh sách rỗng; tải thẳng theo tên file (cùng số byte, kiểm ở download)
+    url = urls[0] if urls else MODELSCOPE_FILE + a
     archive = download(url, folder / a, b)
     with zipfile.ZipFile(archive) as z:
         for member in z.namelist():

@@ -5,7 +5,7 @@
 #
 # ImageBind được lưu hai bản. Bản `imagebind` lấy đúng 3 đoạn 2 giây trải đều trên file, như cách dùng mặc định, và là đầu vào của dòng ImageBind zero-shot. Bản `imagebind_full` lấy đủ số đoạn để phủ cả file (ít nhất 3), như đầu XALL của hệ gốc.
 #
-# Cần gắn dataset `ngnnguynchn/flag2027-1354-traindev-p` và bật Internet. Whisper là phần nặng nhất (khoảng 4–5 giờ trên T4 cho 165 nghìn file); biến môi trường `ENCODERS` cho phép mỗi encoder chạy trong một notebook riêng, còn `SHARD` và `NSHARD` chia danh sách file thành nhiều phần chạy song song (các phần được ghép lại theo `relpath` trước khi vào notebook sau). Mỗi encoder ghi vào thư mục `voice_<tên>/` gồm `voice_<tên>.npy` và `voices_index.csv`.
+# Cần gắn dataset `<owner>/flag2027-1354-traindev-p` và bật Internet. Whisper là phần nặng nhất (khoảng 4–5 giờ trên T4 cho 165 nghìn file); biến môi trường `ENCODERS` cho phép mỗi encoder chạy trong một notebook riêng, còn `SHARD` và `NSHARD` chia danh sách file thành nhiều phần chạy song song (các phần được ghép lại theo `relpath` trước khi vào notebook sau). Mỗi encoder ghi vào thư mục `voice_<tên>/` gồm `voice_<tên>.npy` và `voices_index.csv`.
 
 # %% [markdown]
 # ## Cell 1. Chuẩn bị
@@ -31,7 +31,7 @@ ENCODERS = os.environ.get("ENCODERS", "ecapa_btc,imagebind,imagebind_full,age_ge
 SHARD = int(os.environ.get("SHARD", "0"))       # chia danh sách file thành NSHARD phần, lượt này chạy phần SHARD
 NSHARD = int(os.environ.get("NSHARD", "1"))
 LABELLED = ["btc_v4", "mavceleb_v1", "mavceleb_v2"]
-TEST_ONLY = ["speakingfaces"]   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01); manifest chính không có, lượt chính không đổi
+TEST_ONLY = ["speakingfaces", "mavceleb_v3"]   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01, EXTV3-01); manifest chính không có, lượt chính không đổi
 SOURCES = {"ecapa_btc": None, "whisper": None,
            "imagebind": LABELLED + TEST_ONLY, "imagebind_full": LABELLED + TEST_ONLY, "age_gender": LABELLED + TEST_ONLY}
 MAV_TRAIN_WINDOW_SEC = 12        # file MAV-Celeb của train: lấy 12 giây ở giữa

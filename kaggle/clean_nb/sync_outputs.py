@@ -71,7 +71,7 @@ def executed_notebook(folder, kernel):
 
 def main():
     STORE.mkdir(parents=True, exist_ok=True)
-    log = [json.loads(l) for l in open(ROOT / "kaggle/kapi_runs.jsonl", encoding="utf-8") if "flag-2027-r01-" in l]
+    log = [json.loads(l) for l in open(ROOT / "kaggle/kapi_runs.jsonl", encoding="utf-8") if "flag-2027-r01-" in l or "flag-2027-idearepro-" in l]
     kernels = {}
     for e in log:
         if e.get("ok"):

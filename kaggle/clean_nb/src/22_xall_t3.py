@@ -8,7 +8,7 @@
 #
 # Notebook cũng tính bốn biến điều kiện cho bộ trộn có tương tác (CAIF) ở notebook 23: xác suất mặt là nam, xác suất giọng là nam, tuổi mặt, tuổi giọng.
 #
-# Cần gắn dataset `ngnnguynchn/flag2027-1354-traindev-p` và output của notebook 01, 02, 03, 09. GPU khoảng 20 phút. Kết quả: `streams_f1_oof.csv`, `streams_f1_dev.csv`, `results_xall_t3.json`.
+# Cần gắn dataset `<owner>/flag2027-1354-traindev-p` và output của notebook 01, 02, 03, 09. GPU khoảng 20 phút. Kết quả: `streams_f1_oof.csv`, `streams_f1_dev.csv`, `results_xall_t3.json`.
 
 # %% [markdown]
 # ## Cell 1. Chuẩn bị
@@ -58,7 +58,7 @@ for abl_key, abl_value in ABL.items():
     globals()[abl_key] = abl_value
 
 LABELLED = ["btc_v4", "mavceleb_v1", "mavceleb_v2"]
-TEST_ONLY = ["speakingfaces"]   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01); hàng nằm cuối bảng nên chỉ số hàng học không đổi
+TEST_ONLY = ["speakingfaces", "mavceleb_v3"]   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01, EXTV3-01); hàng nằm cuối bảng nên chỉ số hàng học không đổi
 OUT = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path("out_22")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -92,13 +92,13 @@ def find_all(name):
 
 
 manifest = pd.read_csv(find_file("MANIFEST.csv"))
-for extra in find_all("MANIFEST_hi.csv") + find_all("MANIFEST_sf.csv"):   # + EXTSF-01: SpeakingFaces, split "sf", chỉ để chấm        # ABL-01 mức D: giọng Hindi của người train MAV v2, split "hindi", chỉ để chấm
+for extra in find_all("MANIFEST_hi.csv") + find_all("MANIFEST_sf.csv") + find_all("MANIFEST_v3.csv"):   # + EXTSF-01: SpeakingFaces, split "sf"; EXTV3-01: MAV-Celeb v3, split "v3"; chỉ để chấm        # ABL-01 mức D: giọng Hindi của người train MAV v2, split "hindi", chỉ để chấm
     manifest = pd.concat([manifest, pd.read_csv(extra)], ignore_index=True)
 manifest = manifest[manifest["kind"].isin(["face", "voice"])].reset_index(drop=True)
 folds = pd.read_csv(find_file("folds.csv"))
 gender_of = dict(zip(folds["person"], folds["gender"]))
 oof_trials = pd.read_csv(find_file("oof_trials.csv"))
-for extra in find_all("oof_trials_hi.csv") + find_all("oof_trials_sf.csv"):   # + ô sf_en (EXTSF-01)      # ô hi_ext: giọng Hindi chấm bằng mô hình của các fold khác; không bộ trộn nào học trên ô này
+for extra in find_all("oof_trials_hi.csv") + find_all("oof_trials_sf.csv") + find_all("oof_trials_v3.csv"):   # + ô sf_en (EXTSF-01), v3_en / v3_de (EXTV3-01)      # ô hi_ext: giọng Hindi chấm bằng mô hình của các fold khác; không bộ trộn nào học trên ô này
     oof_trials = pd.concat([oof_trials, pd.read_csv(extra)], ignore_index=True)
     print("thêm ô hi_ext:", int((oof_trials["cell"] == "hi_ext").sum()), "cặp thử", flush=True)
 dev_trials = pd.read_csv(find_file("dev_trials.csv"))

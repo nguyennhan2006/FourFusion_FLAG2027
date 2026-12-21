@@ -5,7 +5,7 @@
 #
 # Năm encoder là VGG-Face (lớp fc7, đặc trưng của Ban tổ chức), ImageBind-huge nhánh ảnh, CLIP ViT-L/14, FaRL ViT-B/16 bản ep16 và bộ ước tuổi ViT của nateraw. Ô cuối dùng đặc trưng ImageBind để học một bộ đoán giới từ người train có nhãn, rồi gán giới cho người VoxCeleb2 và VoxBlink, vốn không có nhãn trong dataset.
 #
-# Cần gắn dataset `ngnnguynchn/flag2027-1354-traindev-p` và bật Internet để tải trọng số. Trên một GPU T4, cả notebook mất khoảng 3 giờ. Mỗi encoder ghi vào một thư mục con `face_<tên>/` gồm `face_<tên>.npy` và `faces_index.csv`, dòng thứ *i* của ma trận ứng với dòng thứ *i* của file chỉ mục.
+# Cần gắn dataset `<owner>/flag2027-1354-traindev-p` và bật Internet để tải trọng số. Trên một GPU T4, cả notebook mất khoảng 3 giờ. Mỗi encoder ghi vào một thư mục con `face_<tên>/` gồm `face_<tên>.npy` và `faces_index.csv`, dòng thứ *i* của ma trận ứng với dòng thứ *i* của file chỉ mục.
 
 # %% [markdown]
 # ## Cell 1. Chuẩn bị
@@ -30,7 +30,7 @@ ENCODERS = os.environ.get("ENCODERS", "vggface,imagebind,clip,farl16,age").split
 SHARD = int(os.environ.get("SHARD", "0"))       # chia danh sách file thành NSHARD phần, lượt này chạy phần SHARD
 NSHARD = int(os.environ.get("NSHARD", "1"))
 LABELLED = ["btc_v4", "mavceleb_v1", "mavceleb_v2"]             # nguồn có nhãn người và giới
-TEST_ONLY = ["speakingfaces"]   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01); manifest chính không có, lượt chính không đổi
+TEST_ONLY = ["speakingfaces", "mavceleb_v3"]   # nguồn chỉ có trong manifest phụ để chấm (EXTSF-01, EXTV3-01); manifest chính không có, lượt chính không đổi
 SOURCES = {"vggface": None, "age": LABELLED + TEST_ONLY,
            "imagebind": None, "clip": None, "farl16": None}       # None = mọi nguồn
 BATCH_SIZE = 64

@@ -5,7 +5,7 @@
 #
 # Danh tính chính là người train có nhãn (bản 4 và MAV-Celeb), lô luôn cân nam nữ, và có thêm số hạng tương phản bên trong từng giới. Người VoxCeleb2 và VoxBlink vào với vai trò phụ: mỗi nguồn có bộ nguyên mẫu riêng và cùng hàm mất mát. Điểm của một cặp thử là cos trong không gian chung, chuẩn hoá bằng hằng số đo trên người bản 4, rồi lấy trung bình trên 10 seed.
 #
-# Cần gắn dataset `ngnnguynchn/flag2027-1354-traindev-p` và output của notebook 01, 03, 04, 09. Chạy trên GPU khoảng 1–1,5 giờ (60 lần học: 10 seed × 5 fold + 10 seed cho mô hình cuối). Kết quả: bảng luồng `streams_ca_oof.csv`, `streams_ca_dev.csv` cho notebook 23 và 30, và `results_ca.json`.
+# Cần gắn dataset `<owner>/flag2027-1354-traindev-p` và output của notebook 01, 03, 04, 09. Chạy trên GPU khoảng 1–1,5 giờ (60 lần học: 10 seed × 5 fold + 10 seed cho mô hình cuối). Kết quả: bảng luồng `streams_ca_oof.csv`, `streams_ca_dev.csv` cho notebook 23 và 30, và `results_ca.json`.
 
 # %% [markdown]
 # ## Cell 1. Chuẩn bị
@@ -52,6 +52,11 @@ AUX_EXCLUDE = []                        # người phụ bỏ khỏi kho học (
 MAIN_WEIGHT = 1.0                       # IF2: nhân mọi số hạng của lô người có nhãn (AAM, tương phản, nguyên mẫu, trong giới)
 SWAP_SOURCE, SWAP_MODE, SWAP_SEED = "", "bonus", 4001   # IF4: đổi giọng của một phần hàng MAV v1 / v2 (cell 2)
 DIAG, DIAG_POINTS = False, 20           # ghi chuẩn gradient từng số hạng và số hàng đã thấy (diag_ca.csv)
+# IDEAREPRO-01 B4 (05/12). Mặc định rỗng: đường gốc không đổi.
+AUX_PROMOTE = {}                        # {"<nguồn>|<id>": "M"/"F"}: người phụ chuyển sang tập người chính (fold 0: luôn ở phần học)
+# IDEAREPRO-01 B9 (05/12, UTTSTAB-01 thầy "video"): với hàng phụ, cộng UTT_W × (1 − cos) giữa vector giọng của hàng và trung bình
+# vector giọng (không gradient, không dropout) của tối đa UTT_PEERS đoạn khác cùng video. 0: tắt, đường gốc không đổi.
+UTT_W, UTT_PEERS = 0.0, 8
 N_BOOTSTRAP = 1000
 SMOKE = os.environ.get("SMOKE", "0") == "1"
 MAX_STEPS = 5 if SMOKE else None
@@ -99,7 +104,7 @@ def find_all(name):
 
 
 manifest = pd.read_csv(find_file("MANIFEST.csv"))
-for extra in find_all("MANIFEST_hi.csv") + find_all("MANIFEST_sf.csv"):   # + EXTSF-01: SpeakingFaces, split "sf", chỉ để chấm        # ABL-01 mức D: giọng Hindi của người train MAV v2, split "hindi", chỉ để chấm
+for extra in find_all("MANIFEST_hi.csv") + find_all("MANIFEST_sf.csv") + find_all("MANIFEST_v3.csv"):   # + EXTSF-01: SpeakingFaces, split "sf"; EXTV3-01: MAV-Celeb v3, split "v3"; chỉ để chấm        # ABL-01 mức D: giọng Hindi của người train MAV v2, split "hindi", chỉ để chấm
     manifest = pd.concat([manifest, pd.read_csv(extra)], ignore_index=True)
 for extra in find_all("MANIFEST_ur.csv"):        # ISPA-FACTOR-01: giọng Urdu của người train MAV v1, split "urdu", chỉ học khi SWAP_SOURCE = mavceleb_v1
     manifest = pd.concat([manifest, pd.read_csv(extra)], ignore_index=True)
@@ -113,7 +118,7 @@ folds = pd.read_csv(find_file("folds.csv"))
 fold_of = dict(zip(folds["person"], folds["fold"]))
 gender_of = dict(zip(folds["person"], folds["gender"]))
 oof_trials = pd.read_csv(find_file("oof_trials.csv"))
-for extra in find_all("oof_trials_hi.csv") + find_all("oof_trials_sf.csv"):   # + ô sf_en (EXTSF-01)      # ô hi_ext: giọng Hindi chấm bằng mô hình của các fold khác; không bộ trộn nào học trên ô này
+for extra in find_all("oof_trials_hi.csv") + find_all("oof_trials_sf.csv") + find_all("oof_trials_v3.csv"):   # + ô sf_en (EXTSF-01), v3_en / v3_de (EXTV3-01)      # ô hi_ext: giọng Hindi chấm bằng mô hình của các fold khác; không bộ trộn nào học trên ô này
     oof_trials = pd.concat([oof_trials, pd.read_csv(extra)], ignore_index=True)
     print("thêm ô hi_ext:", int((oof_trials["cell"] == "hi_ext").sum()), "cặp thử", flush=True)
 dev_trials = pd.read_csv(find_file("dev_trials.csv"))
@@ -189,6 +194,14 @@ if AUX_EXCLUDE:
     n_before = aux_rows["id"].nunique()
     aux_rows = aux_rows[~aux_rows["id"].isin(set(AUX_EXCLUDE))]
     print(f"AUX_EXCLUDE: bỏ {n_before - aux_rows['id'].nunique()} người phụ (danh sách {len(AUX_EXCLUDE)})", flush=True)
+if AUX_PROMOTE:   # B4: hàng của họ rời kho phụ, vào tập người chính với giới cho trước; fold 0 không trùng fold chấm nào
+    moved = aux_rows[aux_rows["id"].isin(set(AUX_PROMOTE))].copy()
+    aux_rows = aux_rows[~aux_rows["id"].isin(set(AUX_PROMOTE))]
+    moved = moved.assign(person=moved["id"], group=moved["id"], gender=moved["id"].map(AUX_PROMOTE), fold=0)
+    main_rows = pd.concat([main_rows, moved[main_rows.columns]], ignore_index=True)
+    gender_of.update(AUX_PROMOTE)
+    print(f"AUX_PROMOTE: {moved['person'].nunique()} người / {len(moved)} hàng sang tập chính "
+          f"(danh sách {len(AUX_PROMOTE)}, giới {moved.drop_duplicates('person')['gender'].value_counts().to_dict()})", flush=True)
 
 # ISPA-FACTOR-01 IF4: với mỗi người của SWAP_SOURCE, chọn s = min(số giọng bonus dùng được, số hàng // 2) hàng; giữ mặt, thay
 # giọng bằng s giọng bonus khác nhau của chính người đó ("bonus": Urdu cho v1, Hindi cho v2) hoặc bằng s giọng tiếng Anh khác
@@ -301,13 +314,25 @@ print("[cell] 4. nguồn hàng, lớp chiếu, vòng học", flush=True)
 
 
 class Source:
-    def __init__(self, rows, label_column):
+    def __init__(self, rows, label_column, peers=False):
         labels = rows[label_column].astype(str).to_numpy()
         order = np.argsort(labels, kind="mergesort")
         self.ids, self.start, self.count = np.unique(labels[order], return_index=True, return_counts=True)
         self.face_index = torch.tensor(rows["fi"].to_numpy()[order], device=DEVICE)
         self.voice_index = torch.tensor(rows["vi"].to_numpy()[order], device=DEVICE)
         self.n_rows = len(rows)
+        if peers:      # B9: chỉ số giọng của các đoạn khác cùng (người, video), −1 nếu thiếu
+            vi = rows["vi"].to_numpy()[order]
+            groups = labels[order] + "|" + rows["video"].astype(str).to_numpy()[order]
+            table = np.full((len(rows), UTT_PEERS), -1, np.int64)
+            for members in pd.Series(np.arange(len(rows))).groupby(groups).indices.values():
+                voices = np.unique(vi[members])
+                if len(voices) > 1:
+                    for r in members:
+                        others = voices[voices != vi[r]][:UTT_PEERS]
+                        table[r, :len(others)] = others
+            self.peers = torch.tensor(table, device=DEVICE)
+            print(f"  đoạn cùng video: {(table >= 0).any(1).mean():.1%} hàng có ít nhất một đoạn khác", flush=True)
 
     def batch(self, ids, rng):
         count, start = self.count[ids], self.start[ids]
@@ -316,6 +341,7 @@ class Source:
         second = np.where(count > 1, second + (second >= first), first)
         rows = torch.tensor(np.stack([start + first, start + second], 1).reshape(-1), device=DEVICE)
         labels = torch.tensor(np.repeat(ids, 2), device=DEVICE)
+        self.last_rows = rows
         return FACE_GPU[self.face_index[rows]].float(), VOICE_GPU[self.voice_index[rows]].float(), labels
 
 
@@ -399,7 +425,10 @@ def train_ca(main, aux_sources, seed):
         for source, source_prototypes in zip(aux_sources, aux_prototypes):
             ids = rng.choice(len(source.ids), min(AUX_IDS, len(source.ids)), replace=False)
             fa, va, la = source.batch(ids, rng)
-            term = AUX_WEIGHT * ispa_loss(model.face(fa), model.voice(va), la, source_prototypes, tau)
+            vo = model.voice(va)
+            term = AUX_WEIGHT * ispa_loss(model.face(fa), vo, la, source_prototypes, tau)
+            if UTT_W:
+                term = term + UTT_W * utt_loss(model, source, vo)
             loss = loss + term
             aux_seen += len(la)
             if step in diag_at:
@@ -418,13 +447,29 @@ def train_ca(main, aux_sources, seed):
     return model.eval()
 
 
+def utt_loss(model, source, student):
+    # B9: 1 − cos(giọng của hàng, trung bình giọng các đoạn khác cùng video); thầy không gradient, không dropout
+    P = source.peers[source.last_rows]
+    has = (P >= 0).any(1)
+    if not bool(has.any()):
+        return student.sum() * 0
+    P = P[has]
+    r, c = (P >= 0).nonzero(as_tuple=True)
+    with torch.no_grad():
+        model.voice.eval()
+        T = model.voice(VOICE_GPU[P[r, c]].float())
+        model.voice.train()
+        T = F.normalize(torch.zeros(len(P), T.shape[1], device=T.device, dtype=T.dtype).index_add_(0, r, T), dim=1)
+    return (1 - (student[has] * T).sum(1)).mean()
+
+
 def main_source(rows):
     source = Source(rows, "person")
     source.male = np.array([gender_of[p] == "M" for p in source.ids])
     return source
 
 
-aux_sources = [Source(aux_rows[aux_rows["source"] == s], "id") for s in AUX_SOURCES]
+aux_sources = [Source(aux_rows[aux_rows["source"] == s], "id", peers=bool(UTT_W)) for s in AUX_SOURCES]
 aux_sources = [a for a in aux_sources if a.n_rows > 0]
 print("nguồn phụ:", [(len(a.ids), a.n_rows) for a in aux_sources])
 
